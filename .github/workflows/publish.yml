@@ -1,0 +1,75 @@
+# Publishes the site to its own git-pages instance on the MacServer, on every push to main.
+#
+# The instance publishes on the loopback port 3513 of the server, so the site reaches it before
+# Caddy points the host at it. The Host header names the site, and the password whose hash stands
+# in the TXT record _git-pages-challenge.previous.li authorizes it. A dry run goes first and
+# changes nothing, and the instance answers ok for the host once the site is published on it.
+#
+# The job runs on the MacServer host runner, because a container cannot reach the server's loopback.
+
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two publishes at once would race on the same site, and cancelling one half way would leave
+# the site half replaced, so they queue.
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to git-pages
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      PAGES_PASSWORD: ${{ secrets.PAGES_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The files that GitHub Pages served from the repository, without the files that only
+      # GitHub or the repository itself read.
+      - name: Assemble the site
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/site"
+          rm -rf "$site" && mkdir -p "$site"
+          COPYFILE_DISABLE=1 tar --no-mac-metadata \
+            --exclude=./.git --exclude=./.github --exclude=./CNAME --exclude=./.nojekyll \
+            --exclude=./.gitignore --exclude=./.python-version \
+            -cf - . | tar -xf - -C "$site"
+
+      - name: Dry run
+        env:
+          SITE_DIR: ${{ runner.temp }}/site
+        run: |
+          set -euo pipefail
+          COPYFILE_DISABLE=1 tar --no-mac-metadata -C "$SITE_DIR" -cf - . |
+            curl --fail-with-body --silent --show-error -X PUT \
+              -H "Host: previous.li" -H "Dry-Run: yes" \
+              -H @<(printf 'Authorization: Pages %s\n' "$PAGES_PASSWORD") \
+              -H "Content-Type: application/x-tar" \
+              --data-binary @- http://127.0.0.1:3513/
+
+      - name: Publish
+        env:
+          SITE_DIR: ${{ runner.temp }}/site
+        run: |
+          set -euo pipefail
+          COPYFILE_DISABLE=1 tar --no-mac-metadata -C "$SITE_DIR" -cf - . |
+            curl --fail-with-body --silent --show-error -X PUT \
+              -H "Host: previous.li" \
+              -H @<(printf 'Authorization: Pages %s\n' "$PAGES_PASSWORD") \
+              -H "Content-Type: application/x-tar" \
+              --data-binary @- http://127.0.0.1:3513/
+
+      - name: Check the instance answers for the host
+        run: |
+          set -euo pipefail
+          test "$(curl --fail-with-body --silent --show-error -H "Host: previous.li" http://127.0.0.1:3513/.git-pages/health)" = "ok"
