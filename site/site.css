@@ -564,7 +564,10 @@ kbd {
   height: auto;
 }
 
-/* The headline runs across the whole column, as every heading does.
+/* The headline runs across the whole column, as every heading does. The
+   column centres its items, which would make the headline's box only as wide
+   as its longer line measures, and WebKit then breaks that line once more, so
+   the box is stretched to the column and the text is centred inside it.
 
    It breaks after the struck word, which is where the sentence corrects
    itself, and the markup makes that break so no width or face can move it into
@@ -574,6 +577,7 @@ kbd {
    the headline read as one opening and the prose beneath them as the answer to
    it. */
 .hero h1 {
+  align-self: stretch;
   margin-bottom: var(--space-8);
 }
 
