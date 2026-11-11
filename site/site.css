@@ -863,7 +863,10 @@ kbd {
    towards. The marker a browser draws in front of a summary goes, because the
    caret says the same. A question stands nearer its own answer than the
    answer above it, which is what tells the two apart without a rule. */
+/* A question is set a step larger than the other small headings, at the size
+   of a card's title, and the caret beside it takes the same size. */
 .answer {
+  --question-size: var(--text-xl);
   padding-block: var(--space-1);
 }
 
@@ -893,16 +896,16 @@ kbd {
   display: none;
 }
 
-/* A step heavier than the other headings, at the weight of the wordmark's P,
-   because a question is set smaller than they are and is what a reader scans
-   the list by. */
+/* Heavier than the other headings, because the questions are what a reader
+   scans the list by. */
 .answer__question h3 {
-  font-weight: 400;
+  font-size: var(--question-size);
+  font-weight: 420;
 }
 
 /* As large as the question it stands beside. */
 .answer__caret {
-  font-size: var(--text-lg);
+  font-size: var(--question-size);
   color: var(--ink-soft);
 }
 
