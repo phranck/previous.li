@@ -50,10 +50,12 @@ DESCENDER = 0.207
 #: rather than stated, by hero_shape below.
 HERO = {"file": "hero.svg", "width": 940}
 
-#: The name, in the face NeXTSTEP set its whole interface in. It is the one
-#: thing here in full white, so it is what the eye lands on.
-NAME = {"text": "Previously", "size": 78, "tracking": -2.3, "ink": "#ffffff",
-        "family": "Helvetica, Arial, sans-serif", "weight": "bold"}
+#: The name, as the wordmark that site/wordmark.py fetches, placed as hero.svg
+#: is. Its dots reach every edge of the drawing, so the picture's box is its
+#: ink. At nine pixels to a dot it stands 54 tall, as tall as the capitals of
+#: the name set at 78 stood here. Its shape is read out of the file by
+#: drawing_size below.
+NAME = {"file": "wordmark.svg", "dot": 9}
 
 #: And what the name is, with the word it nearly said struck through. It sits
 #: a step under the name and the struck word a step under that, so the three
@@ -92,16 +94,30 @@ def hero_shape():
     return height / float(root.get("width")), float(root.get("data-ink-height")) / height
 
 
+def drawing_size(file):
+    """The width and the height a drawing states for itself.
+
+    Args:
+        file: The SVG file's name, beside this script.
+
+    Returns:
+        Its width and its height, in the drawing's own units.
+    """
+    root = ElementTree.parse(HERE / file).getroot()
+    return float(root.get("width")), float(root.get("height"))
+
+
 def main():
     ratio, drawn = hero_shape()
     hero_height = HERO["width"] * ratio
     hero_ink = hero_height * drawn
+    dots_wide, dots_tall = drawing_size(NAME["file"])
+    name_width, name_height = dots_wide * NAME["dot"], dots_tall * NAME["dot"]
 
     # Every offset below is measured from the top of the hero, which is the top
     # of the group's ink. The group is placed afterwards, in one line.
-    name_base = hero_ink + GAP_HERO_NAME + NAME["size"] * CAP
-    claim_base = (name_base + NAME["size"] * DESCENDER
-                  + GAP_NAME_CLAIM + CLAIM["size"] * CAP)
+    name_top = hero_ink + GAP_HERO_NAME
+    claim_base = name_top + name_height + GAP_NAME_CLAIM + CLAIM["size"] * CAP
     claim_last = claim_base + CLAIM["size"] * CLAIM["leading"] * (len(CLAIM["lines"]) - 1)
     group = claim_last + CLAIM["size"] * DESCENDER
 
@@ -153,9 +169,8 @@ def main():
   <image x="{(WIDTH - HERO['width']) / 2:g}" y="{top:g}"
          width="{HERO['width']}" height="{hero_height:g}" xlink:href="{HERO['file']}"/>
 
-  <text x="{WIDTH / 2:g}" y="{top + name_base:g}" filter="url(#lift)"
-        font-family="{NAME['family']}" font-weight="{NAME['weight']}" font-size="{NAME['size']}"
-        letter-spacing="{NAME['tracking']}" fill="{NAME['ink']}" text-anchor="middle">{NAME['text']}</text>
+  <image x="{(WIDTH - name_width) / 2:g}" y="{top + name_top:g}" filter="url(#lift)"
+         width="{name_width:g}" height="{name_height:g}" xlink:href="{NAME['file']}"/>
 
 {lines}
 </svg>
