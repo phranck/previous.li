@@ -213,9 +213,10 @@
 
   --font: "Inter Tight Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  /* The headings, in the wordmark's face at the weight of its I. */
+  /* The headings, in the wordmark's face at the weight of its P, the heaviest
+     of its letters. */
   --heading-font: "Bitcount Grid Single", var(--font);
-  --heading-weight: 320;
+  --heading-weight: 400;
   --mono: ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", monospace;
 
   /* A mixed-case label inside a control sits a little above the cap midline,
