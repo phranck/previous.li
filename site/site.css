@@ -277,7 +277,9 @@ h3 {
   font-family: var(--heading-font);
   font-weight: var(--heading-weight);
   line-height: var(--line-tight);
-  text-wrap: balance;
+  /* Each line runs to the full width rather than balancing its lines shorter,
+     and still leaves no word alone on the last line. */
+  text-wrap: pretty;
 }
 
 h1 {
@@ -468,20 +470,12 @@ kbd {
   color: var(--next-white);
 }
 
-/* Two thirds of the column on a wide screen; the narrow block gives a phone
-   the whole of it. */
+/* The whole column, so the heading runs across all of it. */
 .section__head {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  max-width: calc(100% * 2 / 3);
   margin-bottom: var(--space-8);
-}
-
-/* Runs to that width rather than balancing its lines shorter, and still leaves
-   no word alone on its last line. */
-.section__head h2 {
-  text-wrap: pretty;
 }
 
 /* A heading standing above a card begins where that card's curve gives way to
@@ -517,7 +511,10 @@ kbd {
   color: var(--on-workspace-soft);
 }
 
+/* Two thirds of the column on a wide screen, because it is prose; the narrow
+   block gives a phone the whole of it. */
 .section__lead {
+  max-width: calc(100% * 2 / 3);
   font-size: var(--text-lg);
   color: var(--ink-soft);
 }
@@ -567,20 +564,16 @@ kbd {
   height: auto;
 }
 
-/* Both are held narrower than the page rather than the block around them, so
-   each breaks where its own type wants to. A headline set across 1120 pixels
-   is read in two movements of the head.
+/* The headline runs across the whole column, as every heading does.
 
-   The headline breaks after the struck word, which is where the sentence
-   corrects itself, and the markup makes that break so no width or face can
-   move it into the correction. The measure holds each half to one line where
-   the column has room for it.
+   It breaks after the struck word, which is where the sentence corrects
+   itself, and the markup makes that break so no width or face can move it into
+   the correction. Each half fits one line where the column is wide enough.
 
    Its own space stands under it, on top of the column's gap, so the mark and
    the headline read as one opening and the prose beneath them as the answer to
    it. */
 .hero h1 {
-  max-width: 21ch;
   margin-bottom: var(--space-8);
 }
 
@@ -1358,7 +1351,7 @@ kbd {
     padding-block: var(--space-8);
   }
 
-  .section__head {
+  .section__lead {
     max-width: none;
   }
 
