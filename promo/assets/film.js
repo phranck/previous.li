@@ -79,19 +79,68 @@ window.FILM = {
   },
 
   /**
-   * Splits a word into one span per letter, so the letters can rise in turn.
+   * The wordmark, site/wordmark.svg, by the grid its letters stand on: the
+   * word it draws, each letter five dots wide and six tall, and a letter
+   * every six dots, so the drawing is 59 dots wide. `wordmark` cuts the
+   * drawing into its letters by these, and tells check when the drawing's own
+   * size says otherwise.
+   */
+  WORDMARK: { file: "site/wordmark.svg", word: "PREVIOUSLY", columns: 5, rows: 6, advance: 6 },
+
+  /**
+   * Fills an element with the wordmark, one element to a letter, so its
+   * letters can rise or appear in turn as the letters of a set word do. Each
+   * letter is a window as large as one letter onto the whole drawing, moved
+   * along to that letter, so every letter is the drawing's own.
    *
-   * @param {Element} element Holds nothing but the word.
+   * @param {Element} element Where the letters go, in place of whatever it
+   *   holds. It lays them out in a row.
+   * @param {number} dot Film pixels to a dot. A whole number puts every dot on
+   *   whole pixels.
+   * @param {number} [spacing=1] Dots between two letters, where 1 is the
+   *   drawing's own spacing.
    * @returns {Element[]} The letters, in reading order.
    */
-  splitLetters(element) {
-    const letters = [...element.textContent].map((letter) => {
-      const span = document.createElement("span");
-      span.className = "letter";
-      span.textContent = letter;
-      return span;
+  wordmark(element, dot, spacing = 1) {
+    const { file, word, columns, rows, advance } = this.WORDMARK;
+    const drawingWidth = (word.length - 1) * advance + columns;
+    const letters = [...word].map((_, index) => {
+      const letter = document.createElement("span");
+      letter.className = "letter";
+      Object.assign(letter.style, {
+        position: "relative",
+        overflow: "hidden",
+        width: `${columns * dot}px`,
+        height: `${rows * dot}px`,
+        marginRight: index < word.length - 1 ? `${spacing * dot}px` : "0px",
+      });
+      const picture = document.createElement("img");
+      picture.src = file;
+      picture.alt = "";
+      // The drawing reaches past its letter's window on purpose, which check
+      // reports unless it is told so.
+      picture.dataset.layoutAllowOverflow = "";
+      Object.assign(picture.style, {
+        position: "absolute",
+        top: "0px",
+        left: `${-index * advance * dot}px`,
+        width: `${drawingWidth * dot}px`,
+        height: `${rows * dot}px`,
+        maxWidth: "none",
+      });
+      letter.append(picture);
+      return letter;
     });
     element.replaceChildren(...letters);
+    const picture = letters[0].firstChild;
+    picture
+      .decode()
+      .then(() => {
+        if (picture.naturalWidth !== drawingWidth || picture.naturalHeight !== rows) {
+          console.error(`${file} is ${picture.naturalWidth} by ${picture.naturalHeight} dots, and the film cuts it as ${drawingWidth} by ${rows}.`);
+        }
+      })
+      .catch(() => console.error(`${file} did not load.`));
     return letters;
   },
 
