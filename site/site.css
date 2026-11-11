@@ -900,7 +900,7 @@ kbd {
    scans the list by. */
 .answer__question h3 {
   font-size: var(--question-size);
-  font-weight: 410;
+  font-weight: 400;
 }
 
 /* As large as the question it stands beside. */
