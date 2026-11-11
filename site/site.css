@@ -893,6 +893,13 @@ kbd {
   display: none;
 }
 
+/* A step heavier than the other headings, at the weight of the wordmark's P,
+   because a question is set smaller than they are and is what a reader scans
+   the list by. */
+.answer__question h3 {
+  font-weight: 400;
+}
+
 /* As large as the question it stands beside. */
 .answer__caret {
   font-size: var(--text-lg);
