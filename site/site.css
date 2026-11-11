@@ -363,27 +363,31 @@ kbd {
 }
 
 .wordmark {
-  /* Stated rather than derived: the board stands a third taller than the name
-     set at 27 beside it, well inside the bar's 64. */
+  /* Stated rather than derived: the board stands half as tall again as the
+     name beside it, well inside the bar's 64. The name is wordmark.svg, six
+     rows of dots, at four pixels to a dot, so every dot lands on whole pixels
+     and the lightest letters keep a dot of more than two. */
   --mark-height: 36px;
+  --name-height: 24px;
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  font-size: var(--text-xl);
-  font-weight: 650;
   text-decoration: none;
 }
 
-/* No correction: on this face the midline between the baseline and the cap
-   line and the middle of the line box are 0.14px apart at 21px, and the board
-   reaches every edge of its picture. Centring the boxes lands on the
-   typographic line the board belongs on.
+/* Both pictures reach every edge of their drawing, so centring their boxes
+   centres what they draw.
 
-   Its height is stated and its width follows, because the bar is measured in
-   lines rather than in squares. It is the board's own drawing, so it is drawn
-   sharp at whatever size and on whatever display it lands. */
+   Their heights are stated and their widths follow, because the bar is
+   measured in lines rather than in squares. Both are drawings, so they are
+   drawn sharp at whatever size and on whatever display they land. */
 .wordmark__mark {
   height: var(--mark-height);
+  width: auto;
+}
+
+.wordmark__name {
+  height: var(--name-height);
   width: auto;
 }
 
@@ -420,10 +424,10 @@ kbd {
   color: var(--nav-hover-ink);
 }
 
-/* The wordmark and the four entries take 749 pixels with the bar's padding,
-   measured in Safari. Below that the entries go, and the page's own sections
+/* The wordmark and the four entries take 858 pixels with the bar's padding,
+   measured in Chrome. Below that the entries go, and the page's own sections
    are a scroll away in any case. */
-@media (max-width: 760px) {
+@media (max-width: 870px) {
   .bar__links {
     display: none;
   }
@@ -1323,6 +1327,13 @@ kbd {
     /* The prose steps down to the body's size, as the headings above it step
        down. */
     --text-prose: var(--text-base);
+  }
+
+  /* The name steps down with the headings, to three pixels to a dot, so the
+     board and the name take 287 pixels with the bar's padding and fit a
+     screen 320 wide. */
+  .wordmark {
+    --name-height: 18px;
   }
 
   .section {
