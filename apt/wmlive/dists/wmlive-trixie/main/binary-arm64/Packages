@@ -1020,6 +1020,28 @@ Description: Thematic.app is a theme editor for GNUstep.
  what it can do, or read the help file in Resources/ThematicHelp.rtf
 
 Package: wmlive-base
+Version: 1.460
+Architecture: all
+Maintainer: Paul Seelig <wmlive@rumbero.org>
+Installed-Size: 2525
+Depends: hwinfo, wmaker (>= 0.96.0), wmlive-theme-twostepsback, yad-gtk2, linux-vulnerability-mitigation
+Homepage: http://wmlive.rumbero.org
+Priority: optional
+Section: utils
+Filename: pool/main/w/wmlive-base/wmlive-base_1.460_all.deb
+Size: 515340
+SHA512: df0558bd8f0a71e31d4e6b747ce80dfd3410d6348ab187dc13e1a8b01feb189ed11097b8792fa59da031726a6761584c260c1a6634892e414262dc18005f3fa9
+SHA256: d36186cd047bd3660485932ddb8bda79ac04e25f20672b25eed5909abe0eb234
+SHA1: 1dd5a4a08af2f13c677d6dd371b8e2d45ee23803
+MD5sum: 608bca6254b0a1a005f61389be28318a
+Description: Window Maker Live docs like ChangeLog, KnownIssues, etc
+ Window Make Live is a Debian based Linux distribution and the files
+ in this package comprise docs such as the ChangeLog and KnownIssues.
+ .
+ Furthermore, it provides the base /etc/skel home directory layout
+ for new user accounts preconfigured for the Window Maker desktop.
+
+Package: wmlive-base
 Version: 1.459
 Architecture: all
 Maintainer: Paul Seelig <wmlive@rumbero.org>
