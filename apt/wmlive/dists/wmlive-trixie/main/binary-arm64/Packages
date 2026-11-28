@@ -656,23 +656,23 @@ Description: GNUstep web browser based on Netsurf
  This version uses the GNUstep toolkit.
 
 Package: palemoon
-Version: 35.0.2-0wmlive1
+Version: 35.0.3-0wmlive1.1
 Architecture: arm64
 Maintainer: Window Maker Live <wmlive@rumbero.org>
-Installed-Size: 112267
-Depends: libavcodec60 | libavcodec-extra60 | libavcodec61 | libavcodec-extra61, libasound2t64 (>= 1.0.16), libatk1.0-0t64 (>= 1.12.4), libc6 (>= 2.38), libcairo2 (>= 1.2.4), libdbus-1-3 (>= 1.10), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), libgcc-s1 (>= 4.2), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.24.0), libgtk2.0-0t64 (>= 2.24.0), libpango-1.0-0 (>= 1.22.0), libpangocairo-1.0-0 (>= 1.14.0), libstdc++6 (>= 12), libx11-6, libx11-xcb1, libxcb-shm0, libxcb1, libxext6, libxrender1 (>= 1:0.9.12), libxt6t64
+Installed-Size: 112332
+Depends: libavcodec60 | libavcodec-extra60 | libavcodec61 | libavcodec-extra61, yad-gtk2, libasound2t64 (>= 1.0.16), libatk1.0-0t64 (>= 1.12.4), libc6 (>= 2.38), libcairo2 (>= 1.2.4), libdbus-1-3 (>= 1.10), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), libgcc-s1 (>= 4.2), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.24.0), libgtk2.0-0t64 (>= 2.24.0), libpango-1.0-0 (>= 1.22.0), libpangocairo-1.0-0 (>= 1.14.0), libstdc++6 (>= 12), libx11-6, libx11-xcb1, libxcb-shm0, libxcb1, libxext6, libxrender1 (>= 1:0.9.12), libxt6t64
 Conflicts: palemoon-nonsse2
 Replaces: palemoon-nonsse2
 Provides: gnome-www-browser, www-browser, x-www-browser
 Homepage: http://www.palemoon.org/
 Priority: optional
 Section: web
-Filename: pool/main/p/palemoon/palemoon_35.0.2-0wmlive1_arm64.deb
-Size: 37571876
-SHA512: 40dfdb23922f6f95973bd2259ddc1c5e695d214647bae604cf4b899d42e39c1b6405c5dd27ad998383e89add2225f28da66ea5cec90b72d013db2fcfd9a3af09
-SHA256: 1ddb9ffc4c62367e68f697779cdcd8dbfcf769b5788f80cef8acd67324c36982
-SHA1: ec793fa3539f8b1b5837644df6331a00ea298e96
-MD5sum: 48b591a49f705abbf4cd4f59bad2c8f6
+Filename: pool/main/p/palemoon/palemoon_35.0.3-0wmlive1.1_arm64.deb
+Size: 37619156
+SHA512: 50690b191402f023e8d747176689ad7d028cffa4b9fed5e51618de78d8a19e4f6a96c9a574bc3bfedd725aea515dd445ed89340463f7636106b8b1b8c48a279e
+SHA256: e3f36d8b29b65cda35bf335706e79985ad9e9450b16480a3e453359d9bfb5ebe
+SHA1: 17112b8394699ace3939e6c6706b229d8659da04
+MD5sum: 9deb58d75b7f983b9411b5957fa7af7b
 Description: Goanna-based, efficient and easy to use web browser (gtk2 build)
  Pale Moon offers you a browsing experience in a browser completely built from
  its own, independently developed source that has been forked off from
@@ -1020,20 +1020,86 @@ Description: Thematic.app is a theme editor for GNUstep.
  what it can do, or read the help file in Resources/ThematicHelp.rtf
 
 Package: wmlive-base
-Version: 1.457
+Version: 1.463
 Architecture: all
 Maintainer: Paul Seelig <wmlive@rumbero.org>
-Installed-Size: 2412
+Installed-Size: 2526
 Depends: hwinfo, wmaker (>= 0.96.0), wmlive-theme-twostepsback, yad-gtk2, linux-vulnerability-mitigation
 Homepage: http://wmlive.rumbero.org
 Priority: optional
 Section: utils
-Filename: pool/main/w/wmlive-base/wmlive-base_1.457_all.deb
-Size: 497376
-SHA512: 84f8269932e5c678d99920c1515262edfa4612ec795437b793d9b563b2f7dd1b65c141706f3e5c276bafcd86ca21105836d3be5891c5d84ad80d112e43d59df9
-SHA256: ec34db237902228466fc0f57689c61d392513cd50ccc2fd20160642d11304955
-SHA1: 72d667b2b8b4c94ebf96bf049d74ce10597b774f
-MD5sum: 60062e4fac74181ff3740b2ec68927f5
+Filename: pool/main/w/wmlive-base/wmlive-base_1.463_all.deb
+Size: 515352
+SHA512: 4198e3a4735ea05a1f6330e1ef2b62aea45b6421c985550f6f171b46c7b0cf1f4b50f0e1773f473d1293a1b25e2205f3925b01d9ca932e1392ee8a9d107e5ef1
+SHA256: b59ee416ea6557036fdca6ecc91c72f14702efc54e6e88e43d963579a345927b
+SHA1: 93ac94fd0809498cdf7cea32c24939b14f357ca1
+MD5sum: 718570eb5465d9e36a06bb8147b942a0
+Description: Window Maker Live docs like ChangeLog, KnownIssues, etc
+ Window Make Live is a Debian based Linux distribution and the files
+ in this package comprise docs such as the ChangeLog and KnownIssues.
+ .
+ Furthermore, it provides the base /etc/skel home directory layout
+ for new user accounts preconfigured for the Window Maker desktop.
+
+Package: wmlive-base
+Version: 1.462
+Architecture: all
+Maintainer: Paul Seelig <wmlive@rumbero.org>
+Installed-Size: 2526
+Depends: hwinfo, wmaker (>= 0.96.0), wmlive-theme-twostepsback, yad-gtk2, linux-vulnerability-mitigation
+Homepage: http://wmlive.rumbero.org
+Priority: optional
+Section: utils
+Filename: pool/main/w/wmlive-base/wmlive-base_1.462_all.deb
+Size: 515180
+SHA512: d1e42a4c90cc78bf873ad428196e81b7bf6f4d3809ce9d952705cb173bf89aafa0cbf9c1e63dfcd71bc12dd32f1a87c6a6f14371bfd161509aebae2d42b53e5b
+SHA256: d0d0f68a9ccbbd4eb9688962950fa5c3a5c10534477f721e7a3b5baab8a702a8
+SHA1: ec7c41c1b6ce344b9c10da806eb9421155af3cdc
+MD5sum: d6954f0cfc8eeb9360a482f9e996312c
+Description: Window Maker Live docs like ChangeLog, KnownIssues, etc
+ Window Make Live is a Debian based Linux distribution and the files
+ in this package comprise docs such as the ChangeLog and KnownIssues.
+ .
+ Furthermore, it provides the base /etc/skel home directory layout
+ for new user accounts preconfigured for the Window Maker desktop.
+
+Package: wmlive-base
+Version: 1.461
+Architecture: all
+Maintainer: Paul Seelig <wmlive@rumbero.org>
+Installed-Size: 2526
+Depends: hwinfo, wmaker (>= 0.96.0), wmlive-theme-twostepsback, yad-gtk2, linux-vulnerability-mitigation
+Homepage: http://wmlive.rumbero.org
+Priority: optional
+Section: utils
+Filename: pool/main/w/wmlive-base/wmlive-base_1.461_all.deb
+Size: 515100
+SHA512: 4e20527c49dc19ffcb42c363ba718f0f265f384335d50d1b6fec57875183c34d99a2ce937f9282f196e941f2e3bba93493b7bf1e3760e134b2469f1e36991005
+SHA256: 8b4b0df7397ac065ab264f6e230cab25e9dd724ed74e6cd6ca9778ccc6c045b3
+SHA1: c8f108ba3a91fe92bdd1f019dfee06bd0998117b
+MD5sum: 7825f4f863a909c3fa0c371cb273c3d0
+Description: Window Maker Live docs like ChangeLog, KnownIssues, etc
+ Window Make Live is a Debian based Linux distribution and the files
+ in this package comprise docs such as the ChangeLog and KnownIssues.
+ .
+ Furthermore, it provides the base /etc/skel home directory layout
+ for new user accounts preconfigured for the Window Maker desktop.
+
+Package: wmlive-base
+Version: 1.460
+Architecture: all
+Maintainer: Paul Seelig <wmlive@rumbero.org>
+Installed-Size: 2525
+Depends: hwinfo, wmaker (>= 0.96.0), wmlive-theme-twostepsback, yad-gtk2, linux-vulnerability-mitigation
+Homepage: http://wmlive.rumbero.org
+Priority: optional
+Section: utils
+Filename: pool/main/w/wmlive-base/wmlive-base_1.460_all.deb
+Size: 515340
+SHA512: df0558bd8f0a71e31d4e6b747ce80dfd3410d6348ab187dc13e1a8b01feb189ed11097b8792fa59da031726a6761584c260c1a6634892e414262dc18005f3fa9
+SHA256: d36186cd047bd3660485932ddb8bda79ac04e25f20672b25eed5909abe0eb234
+SHA1: 1dd5a4a08af2f13c677d6dd371b8e2d45ee23803
+MD5sum: 608bca6254b0a1a005f61389be28318a
 Description: Window Maker Live docs like ChangeLog, KnownIssues, etc
  Window Make Live is a Debian based Linux distribution and the files
  in this package comprise docs such as the ChangeLog and KnownIssues.
@@ -1132,6 +1198,25 @@ MD5sum: 0ec425a3355ff87cd42f8d95788c0530
 Description: Preconfigured firefox-esr profile folder for Window Maker Live
  Assorted addons and preconfiguration settings for firefox to be used as
  sample default configuration for the /etc/skel directory.
+
+Package: wmlive-skel-palemoon
+Version: 1.51
+Architecture: all
+Maintainer: Paul Seelig <wmlive@rumbero.org>
+Installed-Size: 32600
+Depends: palemoon (>= 34.1.0)
+Homepage: http://wmlive.rumbero.org
+Priority: optional
+Section: x11
+Filename: pool/main/w/wmlive-skel-palemoon/wmlive-skel-palemoon_1.51_all.deb
+Size: 16331368
+SHA512: 44e34d60de59132bc50523555048d3b6780f8b61934f499f5920924db3d24182bb3d903015c0ef73d0af33efa8505330f4601d003570a5ad81022a6ddd0c88c4
+SHA256: 6fb226a925628feb54ecb8bb87b03ef1ef233f59ad4ad21b7e944de7c2dcb831
+SHA1: a796943e88971f336b045b1b6d729bf337f077fa
+MD5sum: e677c9e8eab4eb6984d42cdb3e19d14f
+Description: Preconfigured palemoon profile folder for Window Maker Live
+ Assorted addons, langpacks, and preconfiguration settings for palemoon to be
+ used as sample default configuration for the /etc/skel directory.
 
 Package: wmlive-skel-palemoon
 Version: 1.50
