@@ -62,6 +62,21 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* The wordmark's face, which the headings are set in. Google's file at the
+   commit design/wordmark.py of phranck/previously-bm draws the wordmark from,
+   with every axis but the weight held at its default and cut to the range
+   above. */
+@font-face {
+  font-family: "Bitcount Grid Single";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/bitcount-grid-single-variable-latin.woff2?v=04cd4c4a") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* --- the tokens ---------------------------------------------------------- */
 
 :root {
@@ -197,6 +212,10 @@
   --syntax-placeholder: var(--next-white);
 
   --font: "Inter Tight Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* The headings, in the wordmark's face at the weight of its E. */
+  --heading-font: "Bitcount Grid Single", var(--font);
+  --heading-weight: 360;
   --mono: ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", monospace;
 
   /* A mixed-case label inside a control sits a little above the cap midline,
@@ -249,29 +268,30 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* No tracking of their own: Inter Tight is spaced for large sizes already, and
-   a negative letter-spacing on top of it runs the letters into each other. */
+/* No tracking of their own: the wordmark's face sets every letter on its grid
+   of dots, and letter-spacing would take them off it. */
 h1,
 h2,
 h3 {
   margin: 0;
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
   line-height: var(--line-tight);
-  text-wrap: balance;
+  /* Each line runs to the full width rather than balancing its lines shorter,
+     and still leaves no word alone on the last line. */
+  text-wrap: pretty;
 }
 
 h1 {
   font-size: var(--text-3xl);
-  font-weight: 700;
 }
 
 h2 {
   font-size: var(--text-2xl);
-  font-weight: 650;
 }
 
 h3 {
   font-size: var(--text-lg);
-  font-weight: 600;
 }
 
 p {
@@ -450,20 +470,12 @@ kbd {
   color: var(--next-white);
 }
 
-/* Two thirds of the column on a wide screen; the narrow block gives a phone
-   the whole of it. */
+/* The whole column, so the heading runs across all of it. */
 .section__head {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  max-width: calc(100% * 2 / 3);
   margin-bottom: var(--space-8);
-}
-
-/* Runs to that width rather than balancing its lines shorter, and still leaves
-   no word alone on its last line. */
-.section__head h2 {
-  text-wrap: pretty;
 }
 
 /* A heading standing above a card begins where that card's curve gives way to
@@ -499,7 +511,10 @@ kbd {
   color: var(--on-workspace-soft);
 }
 
+/* Two thirds of the column on a wide screen, because it is prose; the narrow
+   block gives a phone the whole of it. */
 .section__lead {
+  max-width: calc(100% * 2 / 3);
   font-size: var(--text-lg);
   color: var(--ink-soft);
 }
@@ -549,20 +564,16 @@ kbd {
   height: auto;
 }
 
-/* Both are held narrower than the page rather than the block around them, so
-   each breaks where its own type wants to. A headline set across 1120 pixels
-   is read in two movements of the head.
+/* The headline runs across the whole column, as every heading does.
 
-   The headline breaks after the struck word, which is where the sentence
-   corrects itself, and the markup makes that break so no width or face can
-   move it into the correction. The measure holds each half to one line where
-   the column has room for it.
+   It breaks after the struck word, which is where the sentence corrects
+   itself, and the markup makes that break so no width or face can move it into
+   the correction. Each half fits one line where the column is wide enough.
 
    Its own space stands under it, on top of the column's gap, so the mark and
    the headline read as one opening and the prose beneath them as the answer to
    it. */
 .hero h1 {
-  max-width: 21ch;
   margin-bottom: var(--space-8);
 }
 
@@ -852,7 +863,10 @@ kbd {
    towards. The marker a browser draws in front of a summary goes, because the
    caret says the same. A question stands nearer its own answer than the
    answer above it, which is what tells the two apart without a rule. */
+/* A question is set a step larger than the other small headings, at the size
+   of a card's title, and the caret beside it takes the same size. */
 .answer {
+  --question-size: var(--text-xl);
   padding-block: var(--space-1);
 }
 
@@ -882,9 +896,16 @@ kbd {
   display: none;
 }
 
+/* Heavier than the other headings, because the questions are what a reader
+   scans the list by. */
+.answer__question h3 {
+  font-size: var(--question-size);
+  font-weight: 400;
+}
+
 /* As large as the question it stands beside. */
 .answer__caret {
-  font-size: var(--text-lg);
+  font-size: var(--question-size);
   color: var(--ink-soft);
 }
 
@@ -1340,7 +1361,7 @@ kbd {
     padding-block: var(--space-8);
   }
 
-  .section__head {
+  .section__lead {
     max-width: none;
   }
 
