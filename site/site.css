@@ -11,16 +11,15 @@
                        design/kit/base.css. Every screenshot on this page lies
                        on it, which is where a NeXTSTEP window lies.
      The title bar     Black, with its name centred in white and bold. The
-                       two install blocks wear one, because they are the
-                       things you operate, and it is the one shape of the
+                       install block wears one, because that block is the
+                       thing you operate, and it is the one shape of the
                        original that everybody recognises.
-     The face          Inter Tight, Inter with closer spacing, a
-                       neo-grotesque in the line Helvetica belongs to, which
-                       is what NeXTSTEP set its whole interface in.
+     The face          Inter, a neo-grotesque in the line Helvetica belongs to,
+                       which is what NeXTSTEP set its whole interface in.
 
    Everything else is ordinary modern layout with a great deal of air in it.
 
-   Five things about the page carry no comment of their own, because the markup
+   Four things about the page carry no comment of their own, because the markup
    is served as it is written and nothing in it should be addressed to a reader
    of the source:
 
@@ -38,43 +37,23 @@
      The picture        Its figure stands outside the measure, because the
                         window around it is wider than the column and the
                         picture inside is shown at its own size.
-     The counting       Umami counts on previous.li alone, as data-domains
-                        on its script says, so a preview or a checkout opened
-                        on another host sends it nothing. The Copy buttons
-                        and the download name their events in
-                        data-umami-event.
    --------------------------------------------------------------------------- */
 
 /* --- the type ------------------------------------------------------------ */
 
 /* Served from here rather than from a font host, because this page hands out
    an install script and has no business telling a third party who fetched it.
-   The latin subset alone, because the page is English. The range is the one
-   Fontsource states for the file. */
+   The latin subset alone: the page is English, and the rest is 85kB nobody on
+   it would use. */
 @font-face {
-  font-family: "Inter Tight Variable";
+  font-family: "Inter Variable";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("fonts/inter-tight-variable-latin.woff2?v=77fefe8c") format("woff2");
+  src: url("fonts/inter-variable-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* The wordmark's face, which the headings are set in. Google's file at the
-   commit design/wordmark.py of phranck/previously-bm draws the wordmark from,
-   with every axis but the weight held at its default and cut to the range
-   above. */
-@font-face {
-  font-family: "Bitcount Grid Single";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("fonts/bitcount-grid-single-variable-latin.woff2?v=04cd4c4a") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* --- the tokens ---------------------------------------------------------- */
@@ -99,15 +78,10 @@
      grey, so a surface next to the accent reads as belonging to it. */
   --paper: #121218;
   --paper-sunk: #1b1b23;
-  /* Where the page starts before it sinks to --paper, and the surface an open
-     answer lies on. It is lighter than the page and carries more of the
-     workspace colour, so the first screen has a horizon rather than an edge. */
+  /* Where the page starts before it sinks to --paper, which is the only place
+     it is used. It is lighter than the page and carries more of the workspace
+     colour, so the first screen has a horizon rather than an edge. */
   --paper-raised: #262935;
-  /* Every second row of steps in a window. It lies a fifth of the way from the
-     sunk section around the window to the raised shade. That makes it just
-     lighter than the section, so the window keeps its edge beside the row and
-     the rows stay quiet. */
-  --paper-stripe: color-mix(in oklab, var(--paper-sunk) 80%, var(--paper-raised));
   --ink: #f2f2f6;
   --ink-soft: #a6a6b4;
   --rule: #2c2c38;
@@ -150,29 +124,13 @@
      padding is larger than the radius here, so anything at the content edge
      sits past the curve entirely and is square, which is what the clamp
      says. */
-  --card-radius: 16px;
+  --card-radius: 24px;
   --card-padding: var(--space-3);
   --card-text-inset: calc(var(--card-radius) / 2);
   --card-inner-radius: max(calc(var(--card-radius) - var(--card-padding)), 0px);
-  /* The least a card is wide before its row gives up a column. */
-  --card-min-width: 280px;
 
   /* A control is not a card and takes none of a card's arithmetic. */
   --control-radius: 12px;
-  /* A button that stands inside a window or a code box is smaller than the
-     controls around it, so its corner is tighter as well. */
-  --button-radius: calc(var(--control-radius) - 4px);
-
-  /* A window on this page has a control's corner. Text standing above one
-     begins half that corner in, where the curve gives way to the straight
-     edge. */
-  --window-radius: var(--control-radius);
-  --window-text-inset: calc(var(--window-radius) / 2);
-
-  /* The corner of a frame around something that runs, the browser window and
-     the film alike, so the two pictures of the running thing read as one
-     kind. */
-  --frame-radius: 12px;
 
   --text-xs: 13px;
   --text-sm: 15px;
@@ -182,40 +140,14 @@
   --text-2xl: 36px;
   --text-3xl: 56px;
 
-  /* The prose a reader reads through, in a card, in a step and in an answer,
-     at one size wherever it stands. The narrow block states a phone's. */
-  --text-prose: 19px;
-
-  /* A card's title, a step above the prose under it at every width. */
-  --text-card-title: var(--text-xl);
-
   --line-tight: 1.15;
   --line-normal: 1.6;
 
-  /* Code, in a line of prose and in a box alike, a pixel below the prose, so
-     its wider letters do not read larger than the words around it. */
-  --code-size: calc(var(--text-prose) - 1px);
+  /* Code is read at the size it is written at, so it does not follow the
+     reading scale. */
+  --code-size: 15px;
 
-  /* Inter Tight's x-height in em, read from its file with fontTools. Code is
-     sized so its own x-height meets this one at its size, whichever
-     monospaced face the browser picks. */
-  --text-x-height: 0.5459;
-
-  /* What code is colored by, in the page's NeXTSTEP colors: the program in the
-     workspace's violet at its strongest, a path or an address in a pale tint
-     of it, an option in NeXT's light gray, and the part somebody fills in in
-     white. Each reads at 5.6:1 or more on every surface of this page; the
-     operators between them keep the prose's soft ink. */
-  --syntax-command: oklch(0.72 0.15 284.1);
-  --syntax-flag: var(--next-light);
-  --syntax-path: oklch(0.88 0.04 284.1);
-  --syntax-placeholder: var(--next-white);
-
-  --font: "Inter Tight Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
-
-  /* The headings, in the wordmark's face at the weight of its E. */
-  --heading-font: "Bitcount Grid Single", var(--font);
-  --heading-weight: 360;
+  --font: "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", monospace;
 
   /* A mixed-case label inside a control sits a little above the cap midline,
@@ -227,6 +159,9 @@
   /* How much larger a glyph is than the label it stands beside. One value,
      because the correction above has to divide by exactly this. */
   --icon-scale: 1.15;
+
+  --duration: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* Deep, because a shadow on a dark surface is only read where it is nearly
      black. The colours are tokens of their own so the two shorthands below
@@ -255,6 +190,7 @@
 }
 
 html {
+  scroll-behavior: smooth;
   /* The bar is sticky, so an anchor would otherwise land underneath it. */
   scroll-padding-top: var(--space-12);
 }
@@ -268,30 +204,29 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* No tracking of their own: the wordmark's face sets every letter on its grid
-   of dots, and letter-spacing would take them off it. */
 h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--heading-font);
-  font-weight: var(--heading-weight);
   line-height: var(--line-tight);
-  /* Each line runs to the full width rather than balancing its lines shorter,
-     and still leaves no word alone on the last line. */
-  text-wrap: pretty;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h1 {
   font-size: var(--text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 h2 {
   font-size: var(--text-2xl);
+  font-weight: 650;
 }
 
 h3 {
   font-size: var(--text-lg);
+  font-weight: 600;
 }
 
 p {
@@ -303,6 +238,7 @@ a {
   color: inherit;
   text-decoration-color: color-mix(in oklab, currentcolor 35%, transparent);
   text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration) var(--ease);
 }
 
 a:hover {
@@ -313,28 +249,6 @@ code,
 kbd {
   font-family: var(--mono);
   font-size: var(--code-size);
-  font-size-adjust: var(--text-x-height);
-}
-
-.syntax__command {
-  color: var(--syntax-command);
-}
-
-.syntax__flag {
-  color: var(--syntax-flag);
-}
-
-.syntax__path {
-  color: var(--syntax-path);
-}
-
-.syntax__placeholder {
-  color: var(--syntax-placeholder);
-  font-style: italic;
-}
-
-.syntax__operator {
-  color: var(--ink-soft);
 }
 
 :focus-visible {
@@ -383,31 +297,30 @@ kbd {
 }
 
 .wordmark {
-  /* Stated rather than derived: the board stands half as tall again as the
-     name beside it, well inside the bar's 64. The name is wordmark.svg, six
-     rows of dots, at four pixels to a dot, so every dot lands on whole pixels
-     and the lightest letters keep a dot of more than two. */
-  --mark-height: 36px;
-  --name-height: 24px;
+  /* Stated rather than derived: the bar is 64 high and this is what the mark
+     comes to in it, with room left over above and below. */
+  --mark-height: 42px;
   display: flex;
   align-items: center;
   gap: var(--space-1);
+  font-size: var(--text-xl);
+  font-weight: 650;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
-/* Both pictures reach every edge of their drawing, so centring their boxes
-   centres what they draw.
+/* No correction: on this face the midline between the baseline and the cap
+   line and the middle of the line box are 0.14px apart at 21px, and the mark
+   is cropped to its own ink. Centring the boxes lands on the typographic line
+   the mark belongs on.
 
-   Their heights are stated and their widths follow, because the bar is
-   measured in lines rather than in squares. Both are drawings, so they are
-   drawn sharp at whatever size and on whatever display they land. */
+   Its height is stated and its width follows, because the mark is taller than
+   it is wide and the bar is measured in lines rather than in squares. It does
+   not follow the type: below about forty pixels the wordmark on its face stops
+   being letters and becomes three coloured marks, and that floor has nothing
+   to do with how large the name beside it is set. */
 .wordmark__mark {
   height: var(--mark-height);
-  width: auto;
-}
-
-.wordmark__name {
-  height: var(--name-height);
   width: auto;
 }
 
@@ -418,7 +331,7 @@ kbd {
   align-items: center;
   gap: 2px;
   margin-inline-start: auto;
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
 }
 
 /* An entry is a shape rather than an underlined word: the line under it reads
@@ -436,7 +349,6 @@ kbd {
   padding-bottom: calc(var(--label-lift) * 2);
   border-radius: var(--control-radius);
   text-decoration: none;
-  white-space: nowrap;
 }
 
 .bar__links a:hover {
@@ -444,10 +356,9 @@ kbd {
   color: var(--nav-hover-ink);
 }
 
-/* The wordmark and the four entries take 858 pixels with the bar's padding,
-   measured in Chrome. Below that the entries go, and the page's own sections
-   are a scroll away in any case. */
-@media (max-width: 870px) {
+/* Below the measure the entries crowd the wordmark, and the page's own
+   sections are a scroll away in any case. */
+@media (max-width: 640px) {
   .bar__links {
     display: none;
   }
@@ -470,19 +381,19 @@ kbd {
   color: var(--next-white);
 }
 
-/* The whole column, so the heading runs across all of it. */
 .section__head {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  max-width: var(--measure-text);
   margin-bottom: var(--space-8);
 }
 
 /* A heading standing above a card begins where that card's curve gives way to
    its straight edge, rather than out at the page edge the corner has already
    pulled the card away from. Only above a card: the sections whose content is
-   a picture, a window or a list of answers have no curve to clear, and taking
-   the inset there would turn a derived value back into an arbitrary one. */
+   a picture or a list of steps have no curve to clear, and taking the inset
+   there would turn a derived value back into an arbitrary one. */
 .section:has(.cards) .section__head {
   padding-inline-start: var(--card-text-inset);
 }
@@ -511,10 +422,7 @@ kbd {
   color: var(--on-workspace-soft);
 }
 
-/* Two thirds of the column on a wide screen, because it is prose; the narrow
-   block gives a phone the whole of it. */
 .section__lead {
-  max-width: calc(100% * 2 / 3);
   font-size: var(--text-lg);
   color: var(--ink-soft);
 }
@@ -525,9 +433,9 @@ kbd {
 
 /* --- the hero ------------------------------------------------------------ */
 
-/* The page opens on one thing, so the opening is centred on it: the picture
-   and the sentence, and nothing to either side. Everything below this is left
-   aligned, because that is where reading starts.
+/* The page opens on one thing, so the opening is centred on it: the sentence,
+   the line to paste, and nothing to either side. Everything below this is
+   left aligned, because that is where reading starts.
 
    It also opens a shade lighter than the page and sinks into it, so the first
    screen has a horizon rather than an edge. The lower end is the page's own
@@ -540,6 +448,13 @@ kbd {
   text-align: center;
 }
 
+.hero__grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
 .hero__copy {
   display: flex;
   flex-direction: column;
@@ -549,7 +464,7 @@ kbd {
 
 /* One machine turning into another, which is what a link to this page already
    unfolds into elsewhere. The width is what sizes it, and the button's label
-   is what sets the width: at 851 a drawn pixel of that label comes out at
+   is what sets the width: at 843 a drawn pixel of that label comes out at
    three screen pixels, which is where the word stops being a texture and
    starts being readable. The picture's own width is part of that sum, so a
    wider or narrower hero.svg needs this changed by the same factor.
@@ -559,25 +474,24 @@ kbd {
    trails that fade into nothing. */
 .hero__mark {
   display: block;
-  width: 851px;
+  width: 843px;
   max-width: 100%;
   height: auto;
 }
 
-/* The headline runs across the whole column, as every heading does. The
-   column centres its items, which would make the headline's box only as wide
-   as its longer line measures, and WebKit then breaks that line once more, so
-   the box is stretched to the column and the text is centred inside it.
+/* Both are held narrower than the page rather than the block around them, so
+   each breaks where its own type wants to. A headline set across 1120 pixels
+   is read in two movements of the head.
 
-   It breaks after the struck word, which is where the sentence corrects
-   itself, and the markup makes that break so no width or face can move it into
-   the correction. Each half fits one line where the column is wide enough.
+   The measure holds the headline to two lines with the break after the struck
+   word, which is where the sentence corrects itself. A third line puts that
+   break mid-correction and the line stops working.
 
    Its own space stands under it, on top of the column's gap, so the mark and
    the headline read as one opening and the prose beneath them as the answer to
    it. */
 .hero h1 {
-  align-self: stretch;
+  max-width: 21ch;
   margin-bottom: var(--space-8);
 }
 
@@ -595,38 +509,41 @@ kbd {
   max-width: 52ch;
 }
 
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.hero__fact {
+  padding-inline: var(--space-2);
+  padding-top: calc(var(--label-lift) * -1);
+  line-height: calc(var(--step) * 4);
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--step) * 2);
+  color: var(--ink-soft);
+}
+
 /* --- the install block --------------------------------------------------- */
 
-/* The two ways onto a Pi, one above the other, so each is read whole before
-   the other begins. They stand centred, 32 pixels in from either side of the
-   column, which is 1072 wide inside the measure's padding. */
-.ways {
-  display: grid;
-  gap: var(--space-6);
-  max-width: 1008px;
-  margin-inline: auto;
-}
-
-/* One way: what it is for, above the window that does it. */
-.way {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.way__text {
-  padding-inline-start: var(--window-text-inset);
-  color: var(--ink);
-}
-
-/* A window for each way onto a Pi, which is the one shape of NeXTSTEP
-   everybody recognises: a black bar with its name centred in white and bold.
-   The frame around it is this page's own, so the quotation stays a
-   quotation. */
+/* A window, which is the one shape of NeXTSTEP everybody recognises: a black
+   bar with its name centred in white and bold. The frame around it is this
+   page's own, so the quotation stays a quotation. */
 .window {
-  border-radius: var(--window-radius);
+  width: 100%;
+  max-width: 760px;
+  border-radius: var(--control-radius);
   overflow: hidden;
   background: var(--paper);
   box-shadow: var(--shadow-float);
+  /* Its own alignment, because the opening above it is centred and a line to
+     paste is read from the left. */
+  text-align: left;
 }
 
 .window__title {
@@ -639,6 +556,7 @@ kbd {
   color: var(--next-white);
   font-size: var(--text-sm);
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .window__title .icon {
@@ -646,13 +564,100 @@ kbd {
   opacity: 0.85;
 }
 
-/* The page's own shade on a sunk section, like a card there, so the code box
-   in it sinks as it does everywhere else. */
 .window__body {
-  background: var(--paper);
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--paper-sunk);
 }
 
-/* --- labels beside glyphs ------------------------------------------------ */
+.command {
+  flex: 1 1 auto;
+  /* A shell line is read left to right and is not prose, so it neither wraps
+     nor shortens. It scrolls inside itself, and reports no width upwards. */
+  min-width: 0;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--control-radius);
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  line-height: calc(var(--step) * 5);
+  white-space: pre;
+}
+
+.command__prompt {
+  color: var(--accent);
+  user-select: none;
+}
+
+.window__note {
+  padding: 0 var(--space-2) var(--space-2);
+  background: var(--paper-sunk);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* --- buttons ------------------------------------------------------------- */
+
+/* Every action is a button with a visible shape and an icon that says what it
+   does. The width comes from the label, and only a phone stretches it. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 var(--space-2);
+  height: calc(var(--step) * 5);
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 var(--text-sm) / 1 var(--font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease), color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.button:hover {
+  background: var(--accent-hover);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button--quiet {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.button--quiet:hover {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+
+/* Confirmation arrives at once and drains away afterwards, so the transition
+   sits on the resting state and not on the confirmed one. */
+.button--copied,
+.button--copied:hover {
+  background: var(--next-live);
+  color: var(--next-white);
+  transition: none;
+}
+
+.button .icon {
+  font-size: calc(1em * var(--icon-scale));
+}
 
 /* The lift a mixed-case label needs inside a control. A box of a stated height
    centres its contents in whatever is left after the padding, so the padding
@@ -663,130 +668,79 @@ kbd {
    the cap midline whatever the letters next to it are doing. Its own em is
    larger than the label's, so the correction is divided by exactly the factor
    that made it larger. */
+.button,
 .window__title,
-.button {
+.hero__fact {
   padding-bottom: calc(var(--label-lift) * 2);
 }
 
+.button .icon,
 .window__title .icon,
-.bar__links a .icon,
-.button .icon {
+.bar__links a .icon {
   transform: translateY(calc(var(--label-lift) / var(--icon-scale)));
 }
 
-.bar__links a .icon,
-.button .icon {
+.bar__links a .icon {
   font-size: calc(1em * var(--icon-scale));
-}
-
-/* --- the button ---------------------------------------------------------- */
-
-/* The one thing on this page that hands the reader something to do next:
-   fetching the file Raspberry Pi Imager opens Previously from. Filled with the
-   accent, so it is seen as a thing to press before its words are read, and as
-   wide as its label, which is set at the size of the release line beside
-   it. */
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  /* The height of a window's title bar, which is the other bar of this size
-     in the same window. */
-  height: calc(var(--step) * 4);
-  padding-inline: var(--space-2);
-  border-radius: var(--button-radius);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.button:hover {
-  background: var(--accent-hover);
 }
 
 /* --- cards --------------------------------------------------------------- */
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--space-3);
 }
 
-/* Two to a row at most: a column is never narrower than half the row, so a
-   third does not fit, and never narrower than a card, so a row too narrow for
-   two holds one. */
-.cards--pairs {
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(max(var(--card-min-width), calc((100% - var(--space-3)) / 2)), 1fr)
-  );
-}
-
-/* Cards lie on the page's own shade, so they take the sunk one, which is the
-   lighter of the two. */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--card-padding);
   border-radius: var(--card-radius);
-  background: var(--paper-sunk);
+  background: var(--paper);
   border: 1px solid var(--rule);
   box-shadow: var(--shadow-card);
 }
 
-/* A card's glyph stands in front of its title, in the accent, the way the
-   kicker's glyph stands in front of a section's name. A title that wraps keeps
-   the glyph beside its first line. */
-.card__title {
+.card__icon {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-1);
-  font-size: var(--text-card-title);
-}
-
-/* As wide as every glyph beside text on this page, and as tall as the title's
-   line, so the glyph centers on the middle of the first line. On this face at
-   --line-tight that middle is the cap midline. */
-.card__title .icon {
-  width: calc(1em * var(--icon-scale));
-  height: calc(1em * var(--line-tight));
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--step) * 6);
+  height: calc(var(--step) * 6);
+  margin-bottom: var(--space-1);
+  /* An icon tile stands in a card rather than inside a padded surface of its
+     own, so its radius is a control's and not a card's inner one. */
+  border-radius: var(--control-radius);
+  background: var(--accent-wash);
   color: var(--accent);
+  font-size: 26px;
 }
 
 .card__text {
-  font-size: var(--text-prose);
   color: var(--ink-soft);
 }
 
 /* --- the steps ----------------------------------------------------------- */
 
-/* A list of steps fills a window's body, so it takes none of the indent and
-   margins a list brings, and the number is the only marker. */
 .steps {
   display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: var(--space-3);
   counter-reset: step;
 }
 
 .step {
   display: grid;
-  /* The number's column is as wide as the number is tall, so it is a circle. */
-  grid-template-columns: calc(var(--step) * 4) 1fr;
+  grid-template-columns: calc(var(--step) * 5) 1fr;
   gap: var(--space-2);
   align-items: start;
-  /* The window's body has no padding, so each row reaches both of its edges
-     and holds its own contents in. */
-  padding: var(--space-2) var(--space-3);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--rule);
 }
 
-.step:nth-child(even) {
-  background: var(--paper-stripe);
+.step:first-child {
+  border-top: 0;
 }
 
 .step::before {
@@ -803,208 +757,29 @@ kbd {
   font-weight: 650;
 }
 
-/* A step that hands over something to run or to fetch carries it under its
-   text. */
 .step__body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 6px;
   min-width: 0;
 }
 
 .step__text {
-  font-size: var(--text-prose);
   color: var(--ink-soft);
   max-width: var(--measure-text);
 }
 
-/* An address in a step is one word to the browser, and on a phone it is wider
-   than the column. The markup offers a break before and after the host name,
-   and only where those do not fit does it break anywhere rather than widen the
-   window. */
-.step__text code {
-  overflow-wrap: anywhere;
-}
-
-/* The download ends its step, with the button at the right edge and which
-   release it fetches at the left, which the script fills in. Without that line
-   the button keeps its edge. */
-.download {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-2);
-}
-
-.download__release {
-  margin-inline-end: auto;
-  font-size: var(--text-sm);
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-/* On a phone the button takes the width a thumb needs, under the release. */
-@media (max-width: 640px) {
-  .download {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .download .button {
-    justify-content: center;
-  }
-}
-
-/* --- the answers --------------------------------------------------------- */
-
-/* What people ask before the first boot, one question under another, each
-   answer folded away under its question until it is opened. No rule and no
-   frame around any of them: these are answers rather than features, and a
-   dozen boxes would read as a brochure.
-
-   The whole row opens its answer, with the caret at the end the row is read
-   towards. The marker a browser draws in front of a summary goes, because the
-   caret says the same. A question stands nearer its own answer than the
-   answer above it, which is what tells the two apart without a rule. */
-/* A question is set a step larger than the other small headings, at the size
-   of a card's title, and the caret beside it takes the same size. */
-.answer {
-  --question-size: var(--text-xl);
-  padding-block: var(--space-1);
-}
-
-.answer__question {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  /* In by the padding of the surface the answer opens on, so a question and
-     the text of its answer begin at one edge, and the chevron ends at the
-     other. */
-  padding: var(--space-1) var(--card-padding);
-  border-radius: var(--card-radius);
-  list-style: none;
-  cursor: pointer;
-}
-
-/* Under the pointer the row takes a shape, as an entry in the bar does, with
-   the corner of the surface its answer opens on. It shows that the whole row
-   opens the answer. No transition, for the reason the bar's entries have
-   none. */
-.answer__question:hover {
-  background: var(--nav-hover);
-}
-
-.answer__question::-webkit-details-marker {
-  display: none;
-}
-
-/* Heavier than the other headings, because the questions are what a reader
-   scans the list by. */
-.answer__question h3 {
-  font-size: var(--question-size);
-  font-weight: 400;
-}
-
-/* As large as the question it stands beside. */
-.answer__caret {
-  font-size: var(--question-size);
-  color: var(--ink-soft);
-}
-
-.answer__question:hover h3,
-.answer__question:hover .answer__caret {
-  color: var(--accent);
-}
-
-/* Turned while the answer is open, and back as soon as it begins to close,
-   which site.js marks before the answer has finished folding away. */
-.answer[open]:not([data-closing]) .answer__caret {
-  transform: rotate(180deg);
-}
-
-/* The answer lies on a surface of its own, a shade lighter than the section,
-   with a card's padding and corner. It stands inside the body rather than being the
-   body, because site.js moves the body's height down to nothing as it closes,
-   and a padding or a margin of the body's own would hold that height open.
-
-   It stands a step below its question, so the question's hover shape and the
-   surface never touch. The body is a formatting context of its own, so that
-   step stays inside the height site.js moves rather than collapsing out of
-   it. */
-.answer__body {
-  display: flow-root;
-}
-
-.answer__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-block: var(--space-1);
-  padding: var(--card-padding);
-  border-radius: var(--card-radius);
-  background: var(--paper-raised);
-}
-
-.answer__text {
-  font-size: var(--text-prose);
-  color: var(--ink-soft);
-}
-
-/* --- a code box ---------------------------------------------------------- */
-
-/* One command to copy, with its button inside the box at the right. The code
-   scrolls inside itself rather than widening the page, and the button stays
-   where it is. */
-.codebox {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+/* A shell line inside a step, which scrolls rather than widening the page. */
+.snippet {
+  display: block;
+  overflow-x: auto;
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--control-radius);
   background: var(--paper-sunk);
   border: 1px solid var(--rule);
-}
-
-.codebox__code {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: var(--code-size);
   white-space: pre;
-  line-height: calc(var(--step) * 4);
-}
-
-/* The shell's own prompt, shown but never copied. */
-.codebox__prompt {
-  color: var(--accent);
-  user-select: none;
-}
-
-.codebox__copy {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: calc(var(--step) * 4);
-  height: calc(var(--step) * 4);
-  padding: 0;
-  border: 0;
-  border-radius: var(--button-radius);
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.codebox__copy:hover {
-  background: var(--accent-wash);
-  color: var(--accent);
-}
-
-.codebox__copy--copied,
-.codebox__copy--copied:hover {
-  color: var(--next-live);
 }
 
 /* --- the screenshots ----------------------------------------------------- */
@@ -1038,7 +813,7 @@ kbd {
   --bar-height: 40px;
   width: fit-content;
   max-width: 100%;
-  border-radius: var(--frame-radius);
+  border-radius: 12px;
   overflow: hidden;
   /* No border: the real window has none. Its own contents run to the edge and
      the shadow is what separates it from what is behind. */
@@ -1113,129 +888,6 @@ kbd {
   color: var(--ink-soft);
 }
 
-/* --- the film ------------------------------------------------------------ */
-
-/* A figure like the screenshot's, without the browser bar, because the
-   television the film plays on is its own frame. It stands between the heading
-   and the cards, so it keeps the heading's distance to what follows it. It
-   stands inside the measure, whose padding is already its margin, so it may
-   take the whole column. */
-.film {
-  max-width: 100%;
-  margin-bottom: var(--space-8);
-}
-
-/* The frame the film plays in, with the page's controls along its foot. The
-   black fills it until the poster has arrived. */
-.player {
-  position: relative;
-  max-width: 100%;
-  border-radius: var(--frame-radius);
-  overflow: hidden;
-  background: var(--next-black);
-  box-shadow: var(--shadow-window);
-}
-
-/* 896 wide makes it 672 tall, so the whole picture stays on a laptop's screen
-   under the bar while it plays. */
-.film__video {
-  display: block;
-  width: 896px;
-  max-width: 100%;
-  height: auto;
-}
-
-/* White on a shade that rises from the foot of the picture, which is what
-   keeps the controls readable on whatever frame lies under them. */
-.player__bar {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-4) var(--space-2) var(--space-2);
-  background: linear-gradient(to top, rgb(0 0 0 / 72%), transparent);
-  color: var(--next-white);
-}
-
-/* Shipped hidden and shown by the script. The bar's own display would
-   otherwise outweigh the attribute. */
-.player__bar[hidden] {
-  display: none;
-}
-
-.player__button {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: calc(var(--step) * 5);
-  height: calc(var(--step) * 5);
-  padding: 0;
-  border: 0;
-  border-radius: var(--control-radius);
-  background: transparent;
-  color: inherit;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.player__button:hover {
-  background: rgb(255 255 255 / 14%);
-}
-
-.player__timeline {
-  flex: 1;
-  min-width: 0;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-
-.player__time {
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: rgb(255 255 255 / 85%);
-}
-
-/* Under a pointer that hovers, the controls stand on the film only whilst the
-   pointer is over it or the keyboard is in it, and leave a playing film once
-   the pointer rests. A touch screen keeps them, since nothing would bring them
-   back there. Keyboard focus alone counts, because a button keeps the focus a
-   click gave it after the pointer has gone. */
-@media (hover: hover) {
-  .player__bar {
-    opacity: 0;
-  }
-
-  .player:hover .player__bar,
-  .player:has(:focus-visible) .player__bar {
-    opacity: 1;
-  }
-
-  .player.player--idle:not(:has(:focus-visible)) .player__bar {
-    opacity: 0;
-  }
-
-  .player--idle {
-    cursor: none;
-  }
-}
-
-/* The whole screen, with the picture whole on it and the controls at its foot. */
-.player:fullscreen {
-  display: flex;
-  align-items: center;
-  border-radius: 0;
-}
-
-.player:fullscreen .film__video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 /* --- the foot ------------------------------------------------------------ */
 
 .foot {
@@ -1246,9 +898,9 @@ kbd {
 }
 
 /* One axis, like the opening of the page, and three steps down it: the links
-   first, then who made this and where else to find them, then whose marks are
-   named on it. Each step is quieter than the one above, so the order of
-   importance is the order they stand in. */
+   first, then who made this, then whose marks are named on it. Each line is
+   quieter than the one above, so the order of importance is the order they
+   stand in. */
 .foot__row {
   display: flex;
   flex-direction: column;
@@ -1261,9 +913,11 @@ kbd {
   color: var(--ink-soft);
 }
 
-/* It belongs to somebody else and reads as a footnote, which the space the
-   social row keeps above and below itself sets apart. */
+/* Further down than the gap between the two lines above it, because it belongs
+   to somebody else and should read as a footnote rather than as a third line
+   of this footer. */
 .foot__trademarks {
+  margin-top: var(--space-2);
   max-width: 62ch;
   font-size: var(--text-xs);
   color: color-mix(in oklab, var(--ink-soft) 70%, var(--paper));
@@ -1299,49 +953,6 @@ kbd {
   gap: 5px;
 }
 
-/* LAYERED's accounts, the way new.layered.work shows them in its footer: each
-   mark in a small tile, muted until the pointer arrives, which colors it and
-   lifts it. The sizes are that site's own. The color is the strongest violet
-   sRGB holds at the NeXTSTEP workspace's hue, 284.1 in OKLCH, at a lightness of
-   0.66: at the muted mark's own lightness the gamut leaves too little chroma
-   for the hue to show. */
-.foot__social {
-  --social-tile: 38px;
-  --social-mark: 18px;
-  --social-lift: 2px;
-  --social-hover-ink: oklch(0.66 0.188 284.1);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1);
-  margin: var(--space-3) 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Two classes, because `.foot a` above gives every link down here the ink. */
-.foot .foot__social-link {
-  display: grid;
-  place-items: center;
-  width: var(--social-tile);
-  height: var(--social-tile);
-  border: 1px solid var(--rule);
-  border-radius: var(--control-radius);
-  background: var(--paper-sunk);
-  color: var(--ink-soft);
-  font-size: var(--social-mark);
-}
-
-/* The mark, the edge and a wash of the tile take the violet; the tile stays
-   dark. */
-.foot .foot__social-link:hover {
-  border-color: color-mix(in oklab, var(--social-hover-ink) 70%, transparent);
-  background: color-mix(in oklab, var(--social-hover-ink) 16%, var(--paper-sunk));
-  color: var(--social-hover-ink);
-  text-decoration: none;
-  transform: translateY(calc(-1 * var(--social-lift)));
-}
-
 /* --- narrow -------------------------------------------------------------- */
 
 @media (max-width: 720px) {
@@ -1349,27 +960,40 @@ kbd {
     --text-3xl: 38px;
     --text-2xl: 28px;
     --text-xl: 21px;
-    /* The prose steps down to the body's size, as the headings above it step
-       down. */
-    --text-prose: var(--text-base);
-  }
-
-  /* The name steps down with the headings, to three pixels to a dot, so the
-     board and the name take 287 pixels with the bar's padding and fit a
-     screen 320 wide. */
-  .wordmark {
-    --name-height: 18px;
   }
 
   .section {
     padding-block: var(--space-8);
   }
 
-  .section__lead {
-    max-width: none;
-  }
-
   .hero {
     padding-block: var(--space-6) var(--space-8);
+  }
+}
+
+/* A phone, where a full-width button is the platform convention and a thumb
+   needs the target. This is the one place any button stretches. */
+@media (max-width: 520px) {
+  .window__body {
+    flex-direction: column;
+  }
+
+  .window__body .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    /* Shortened rather than removed, because an instant change of state reads
+       as a glitch rather than as a response. */
+    transition-duration: 60ms !important;
+    animation-duration: 60ms !important;
   }
 }
