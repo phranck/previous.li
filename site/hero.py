@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the hero: the circuit board and the NeXT cube smeared towards each
-other, a pressed button between them, and the cursor that pressed it.
+"""Draws the hero: two logos smeared towards each other, a pressed button
+between them, and the cursor that pressed it.
 
     python3 site/hero.py
 
@@ -20,9 +20,7 @@ is ever averaged. What is wanted is a picture shifted along one axis over and
 over with a falling weight, which is what a moving thing leaves on film, and
 that is done below with arithmetic on the pixels.
 
-It needs numpy and Pillow, which are not in the standard library, and
-rsvg-convert and the network, which board.py fetches and renders the board
-with:
+It needs numpy and Pillow, which are not in the standard library:
 
     python3 -m venv .venv && .venv/bin/pip install numpy pillow
     .venv/bin/python site/hero.py
@@ -33,33 +31,23 @@ import io
 import pathlib
 
 import numpy
-from board import PAGE_BOARD
-from board import draw as draw_board
-from board import inner as board_inner
-from board import size as board_size
 from PIL import Image
 
 HERE = pathlib.Path(__file__).parent
 
-#: The cube's picture, and the part of it that is wanted.
+#: Each source picture, and the part of it that is wanted. raspberry-pi.png
+#: carries the registered mark beside the berry, and a mark granted for
+#: somebody else's logo has no place on this one.
+BERRY = {"file": "raspberry-pi.png", "box": (3, 0, 209, 264)}
 CUBE = {"file": "next-cube.png", "box": (27, 0, 269, 296)}
 
-#: How tall board.py draws the board for its smear and for the film: ten
-#: pixels to each of its 48 rows, twice what the page shows, so the smear
-#: keeps its edges on a display with two device pixels to the point and the
-#: film can show the board larger than the page does. The page itself shows
-#: the drawing, which is sharp at any size.
-PI_HEIGHT = 480
-
-#: Where each thing stands, and how tall. A logo's width follows from its picture.
+#: Where each thing stands, and how tall. A logo's width follows from its crop.
 #: The button is placed and the two logos follow from it, so neither of them
 #: carries an x of its own: each stands off the button by GAP, and what moves
 #: the button moves all three. Both the width and the height of the finished
 #: picture follow from what ends up in it, so nothing is ever cut at an edge.
-#: The board is five units to each of its pixels, and its middle is level with
-#: the cube's.
 PLACE = {
-    "pi": {"y": 122, "height": 240},
+    "berry": {"y": 96, "height": 290},
     "cube": {"y": 92, "height": 300},
     "button": {"x": 520, "y": 215},
 }
@@ -220,30 +208,17 @@ def inline(picture):
     return f"data:image/png;base64,{packed}"
 
 
-def pi_picture(name=PAGE_BOARD):
-    """A board as its smear and the film are made from: PI_HEIGHT tall.
-
-    Args:
-        name: The name the admin gives the board, the page's where left out.
-    """
-    return draw_board(PI_HEIGHT, name)
-
-
-def cube_picture():
-    """The NeXT cube, cropped to itself."""
-    return Image.open(HERE / CUBE["file"]).convert("RGBA").crop(CUBE["box"])
-
-
-def smear(picture, towards):
-    """A picture's smear: itself, laid down again and again along one axis.
+def smear(logo, towards):
+    """The logo's smear: itself, laid down again and again along one axis.
 
     Each copy is one pixel further along and weaker than the last, and they are
     added in premultiplied alpha so a transparent pixel contributes nothing to
-    the colour. What comes out is the picture's own colours drawn as bands in
-    the order they stood in, which is what a thing moving sideways leaves behind.
+    the colour. What comes out is the logo's own colours drawn as bands in the
+    order they stood in, which is what a thing moving sideways leaves behind.
 
-    Returns the trail, and how far it reaches in the picture's own pixels.
+    Returns the picture, and how far the trail reaches in its own pixels.
     """
+    picture = Image.open(HERE / logo["file"]).convert("RGBA").crop(logo["box"])
     source = numpy.asarray(picture, dtype=float) / 255.0
     height, width = source.shape[0], source.shape[1]
 
@@ -277,28 +252,27 @@ def smear(picture, towards):
 
 
 def main():
-    pi, cube, button = PLACE["pi"], PLACE["cube"], PLACE["button"]
+    berry, cube, button = PLACE["berry"], PLACE["cube"], PLACE["button"]
     button["w"] = len(BUTTON[0]) * BUTTON_UNIT
     button["h"] = len(BUTTON) * BUTTON_UNIT
 
-    pi_sharp, cube_sharp = pi_picture(), cube_picture()
-    pi_trail, pi_reach = smear(pi_sharp, "left")
-    cube_trail, cube_reach = smear(cube_sharp, "right")
+    berry_trail, berry_reach = smear(BERRY, "left")
+    cube_trail, cube_reach = smear(CUBE, "right")
 
     # The trail picture is as tall as the logo and wider than it, so it is
     # placed by the logo's own box and grown from there. Its own pixels are
     # the source's, which the shrink above leaves the trail measured in.
-    pi_scale = pi["height"] / (pi_trail.height * STREAK_SHRINK)
+    berry_scale = berry["height"] / (berry_trail.height * STREAK_SHRINK)
     cube_scale = cube["height"] / (cube_trail.height * STREAK_SHRINK)
-    pi_trail_w = pi_trail.width * STREAK_SHRINK * pi_scale
+    berry_trail_w = berry_trail.width * STREAK_SHRINK * berry_scale
     cube_trail_w = cube_trail.width * STREAK_SHRINK * cube_scale
-    pi_logo_w = pi_trail_w - pi_reach * pi_scale
+    berry_logo_w = berry_trail_w - berry_reach * berry_scale
     cube_logo_w = cube_trail_w - cube_reach * cube_scale
 
     # Both logos close on the button by the same distance, measured from the
     # edge of what is drawn rather than from the corner of a picture, because
     # the trail carries a lot of empty room with it.
-    pi["x"] = button["x"] - GAP - pi_logo_w
+    berry["x"] = button["x"] - GAP - berry_logo_w
     cube["x"] = button["x"] + button["w"] + GAP
 
     black = cells_of(CURSOR, "#")
@@ -320,16 +294,16 @@ def main():
     # part of the drawing. Anything placing this file has to know where the
     # drawing ends, and og-image.py reads it from there rather than measuring
     # a picture it does not draw.
-    left = pi["x"] - pi_reach * pi_scale
-    top = min(pi["y"], cube["y"])
+    left = berry["x"] - berry_reach * berry_scale
+    top = min(berry["y"], cube["y"])
     width = cube["x"] + cube_trail_w - left
-    drawn = [(pi["y"] + pi["height"], 0),
+    drawn = [(berry["y"] + berry["height"], 0),
              (cube["y"] + cube["height"], 0),
              (button["y"] + button["h"], reach_of(BUTTON_SHADOW)),
              (cursor["y"] + len(CURSOR) * CURSOR_UNIT, reach_of(CURSOR_SHADOW))]
     height = max(bottom + shadow for bottom, shadow in drawn) - top
     ink = max(bottom for bottom, _ in drawn) - top
-    for thing in (pi, cube, button, cursor):
+    for thing in (berry, cube, button, cursor):
         thing["x"] -= left
         thing["y"] -= top
 
@@ -338,10 +312,6 @@ def main():
         + shape_of(cells_of(BUTTON, mark), BUTTON_UNIT, button["x"], button["y"])
         + '"/>'
         for mark, colour in BUTTON_INK.items())
-
-    # The board goes in as its own drawing, on its own grid, which the viewBox
-    # scales to the box pi_logo_w and the height describe.
-    board_width, board_height = board_size()
 
     document = f"""<?xml version="1.0" encoding="UTF-8"?>
 <!--
@@ -370,26 +340,24 @@ def main():
     </filter>
   </defs>
 
-  <!-- The board, arriving from the left, and the cube from the right, each as
-       the trail it leaves. -->
-  <image x="{pi['x'] - pi_reach * pi_scale:g}" y="{pi['y']:g}"
-         width="{pi_trail_w:g}" height="{pi['height']}"
-         opacity="{STREAK['opacity']}" xlink:href="{inline(pi_trail)}"/>
+  <!-- The Pi, arriving from the left, and the cube from the right, each as the
+       trail it leaves. -->
+  <image x="{berry['x'] - berry_reach * berry_scale:g}" y="{berry['y']:g}"
+         width="{berry_trail_w:g}" height="{berry['height']}"
+         opacity="{STREAK['opacity']}" xlink:href="{inline(berry_trail)}"/>
   <image x="{cube['x']:g}" y="{cube['y']:g}"
          width="{cube_trail_w:g}" height="{cube['height']}"
          opacity="{STREAK['opacity']}" xlink:href="{inline(cube_trail)}"/>
 
-  <!-- and each logo itself, sharp, at the end of its own trail. The board is
-       the admin's drawing of it, whose pixel edges stay hard and whose NeXT
-       logo stays smooth at any size this is shown at. -->
-  <svg x="{pi['x']:g}" y="{pi['y']:g}" width="{pi_logo_w:g}" height="{pi['height']}"
-       viewBox="0 0 {board_width} {board_height}" shape-rendering="crispEdges">
-{board_inner()}
-  </svg>
+  <!-- and each logo itself, sharp, at the end of its own trail -->
+  <image x="{berry['x']:g}" y="{berry['y']:g}"
+         width="{berry_logo_w:g}" height="{berry['height']}"
+         preserveAspectRatio="none"
+         xlink:href="{inline(Image.open(HERE / BERRY['file']).crop(BERRY['box']))}"/>
   <image x="{cube['x']:g}" y="{cube['y']:g}"
          width="{cube_logo_w:g}" height="{cube['height']}"
          preserveAspectRatio="none"
-         xlink:href="{inline(cube_sharp)}"/>
+         xlink:href="{inline(Image.open(HERE / CUBE['file']).crop(CUBE['box']))}"/>
 
   <!-- The button, pressed. A pressed button is recessed, so its bezel turns:
        the shadow falls on the top and the left, the light on the bottom and
