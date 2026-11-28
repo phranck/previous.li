@@ -28,30 +28,26 @@
           opacity: 0;
         }
 
-        /* The word being dialed, a letter for each key. */
-        #copy-dialed {
-          position: absolute;
-          left: 0;
-          right: 0;
-          top: 846px;
-          margin: 0;
-          font-size: 42px;
-          font-weight: 700;
-          letter-spacing: 0.4em;
-          text-align: center;
-          color: var(--on-workspace-soft);
-        }
-
-        #copy-dialed .letter {
-          opacity: 0;
-        }
-
+        /* The wordmark, wherever the film shows the name: its letters in a
+           row across the picture, as FILM.wordmark cuts them. */
+        #copy-dialed,
         #copy-name,
         #copy-end-name {
           position: absolute;
           left: 0;
           right: 0;
-          text-align: center;
+          display: flex;
+          justify-content: center;
+          margin: 0;
+        }
+
+        /* The word being dialed, a letter for each key, under the cube. */
+        #copy-dialed {
+          top: 864px;
+        }
+
+        #copy-dialed .letter {
+          opacity: 0;
         }
 
         /* The words over the admin's faces: the title, and one caption at a
@@ -166,8 +162,8 @@
       <div id="copy" data-composition-id="copy" data-width="1440" data-height="1080">
         <div id="copy-glow"></div>
         <img id="copy-mark" src="site/logo.png" alt="" />
-        <p id="copy-dialed"></p>
-        <p id="copy-name" class="name">Previously</p>
+        <div id="copy-dialed"></div>
+        <div id="copy-name"></div>
 
         <div id="copy-admin">
           <p id="copy-title">A browser admin for Previous.</p>
@@ -182,7 +178,7 @@
           <li id="copy-fact" class="hero__fact">Raspberry Pi 4 or 5</li>
         </ul>
 
-        <p id="copy-end-name" class="name">Previously</p>
+        <div id="copy-end-name"></div>
         <p id="copy-claim">The browser admin for the Previous emulator</p>
         <p id="copy-url">previous.li</p>
         <p id="copy-trademarks">NeXT, NeXTSTEP, OPENSTEP and the NeXT cube logo are registered trademarks of Apple Computer, Inc. Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
@@ -197,12 +193,20 @@
           const turns = cues.turns;
           const place = (id, style) => Object.assign(document.getElementById(id).style, Object.fromEntries(Object.entries(style).map(([key, value]) => [key, `${value}px`])));
 
+          // The wordmark's size wherever it stands as the name, in film pixels
+          // to a dot, which makes it 944 by 96. The word being dialed is
+          // smaller, and its letters stand apart, a key each.
+          const NAME_DOT = 16;
+          const DIAL_DOT = 5;
+          const DIAL_SPACING = 4;
+          const nameHeight = NAME_DOT * window.FILM.WORDMARK.rows;
+
           // The word being dialed, a letter on each key, while the cube steps
-          // round a notch for each.
+          // round a notch for each. The keys are the cue sheet's word, and the
+          // letters are the wordmark's, so the two have to be one word.
           const { from: dialFrom, to: dialTo, word } = cues.dial;
-          const dialed = document.getElementById("copy-dialed");
-          dialed.textContent = word;
-          const letters = window.FILM.splitLetters(dialed);
+          if (word !== window.FILM.WORDMARK.word) console.error(`The cue sheet dials ${word}, and the wordmark spells ${window.FILM.WORDMARK.word}.`);
+          const letters = window.FILM.wordmark(document.getElementById("copy-dialed"), DIAL_DOT, DIAL_SPACING);
           letters.forEach((letter, index) => {
             const moment = dialFrom + ((dialTo - dialFrom) * index) / letters.length;
             tl.fromTo(letter, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, at(moment));
@@ -222,8 +226,10 @@
           tl.to("#copy-flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, at(cues.meet));
           tl.set("#copy-mark", { opacity: 1 }, at(cues.meet));
           tl.fromTo("#copy-glow", { opacity: 0, scale: 0.5 }, { opacity: 0.9, scale: 1.15, duration: 0.9, ease: "power2.out" }, at(cues.meet));
-          place("copy-name", { top: merge.top + merge.height + 56 });
-          rise(window.FILM.splitLetters(document.getElementById("copy-name")), cues.meet + 1.0, 90);
+          // How far below the mark's box the name begins, in film pixels.
+          const NAME_GAP = 77;
+          place("copy-name", { top: merge.top + merge.height + NAME_GAP });
+          rise(window.FILM.wordmark(document.getElementById("copy-name"), NAME_DOT), cues.meet + 1.0, 90);
           const [leaving] = turns[0];
           tl.to("#copy-mark", { opacity: 0, duration: 0.12, ease: "power1.in" }, at(leaving));
           tl.to("#copy-glow", { opacity: 0, duration: 0.3 }, at(leaving));
@@ -253,15 +259,15 @@
           tl.set("#copy-flash", { opacity: 0.55 }, at(cues.finale));
           tl.to("#copy-flash", { opacity: 0, duration: 0.6, ease: "power2.out" }, at(cues.finale));
           // Each line of the end card stands a gap below the one before it:
-          // the name's line of 156 pixels, then the claim's of 48, then the
-          // address.
-          const LINES = { nameGap: 28, name: 156, claimGap: 26, claim: 48, urlGap: 18 };
+          // the name, as tall as the wordmark, then the claim's line of 48,
+          // then the address.
+          const LINES = { nameGap: 49, name: nameHeight, claimGap: 47, claim: 48, urlGap: 18 };
           const nameTop = end.top + end.height + LINES.nameGap;
           const claimTop = nameTop + LINES.name + LINES.claimGap;
           place("copy-end-name", { top: nameTop });
           place("copy-claim", { top: claimTop });
           place("copy-url", { top: claimTop + LINES.claim + LINES.urlGap });
-          rise(window.FILM.splitLetters(document.getElementById("copy-end-name")), cues.finale + 0.2, 70);
+          rise(window.FILM.wordmark(document.getElementById("copy-end-name"), NAME_DOT), cues.finale + 0.2, 70);
           rise("#copy-claim", cues.finale + 0.55, 30);
           rise("#copy-url", cues.finale + 0.8, 30);
           tl.to("#copy-trademarks", { opacity: 1, duration: 0.6 }, at(cues.finale + 1.4));

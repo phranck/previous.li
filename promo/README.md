@@ -56,7 +56,8 @@ A window comes out with four image pixels to each of NeXTSTEP's, which is what l
 - `parts.py` draws the smeared circuit board with the code in `site/hero.py`, so the film and the page draw it the same way. Beside it the NeXT logo arrives as its coloured letters alone, because the face they are stuck on is a black NeXT cube already. They come out of the vector logo in the board's drawing through `site/board.py`, laid flat as they lie on the top of the logo's cube, and cover their face in the film as `assets/cube.svg`. It also measures the mark in `site/logo.png`: the pose the cube takes to look like it, and its top face with the letters, laid flat in `assets/cube-top.png` for the cube to carry. No cube matches the drawn mark exactly, and `parts.py` prints how far the cube's corners miss it.
 - `soundtrack.py` synthesizes all of the music and mixes it with the effects into `assets/music.flac` and `assets/effects.flac`.
 - `assets/admin/` holds the admin's windows and its desk, as `site/shot.py` takes them.
-- `site` links to `../site`, because HyperFrames serves only the project's own folder, and the film uses the page's stylesheet, type, mark and icons.
+- Wherever the film shows the name, it shows the wordmark in `site/wordmark.svg`, cut into its letters by `wordmark` in `assets/film.js` so they can come in one after another: the word being dialed, the name under the mark after the merge, and the name on the end card.
+- `site` links to `../site`, because HyperFrames serves only the project's own folder, and the film uses the page's stylesheet, type, mark, wordmark and icons.
 
 ## What belongs to somebody else
 
