@@ -50,11 +50,10 @@ DESCENDER = 0.207
 #: rather than stated, by hero_shape below.
 HERO = {"file": "hero.svg", "width": 940}
 
-#: The name, as the wordmark that site/wordmark.py fetches, placed as hero.svg
-#: is. Its dots reach every edge of the drawing, so the picture's box is its
-#: ink. At nine pixels to a dot it stands 54 tall, as tall as the capitals of
-#: the name set at 78 stood here. Its shape is read out of the file by
-#: drawing_size below.
+#: The committed wordmark, placed as hero.svg is. Its dots reach every edge of
+#: the drawing, so the picture's box is its ink. At nine pixels to a dot it
+#: stands 54 tall, as tall as the capitals of the name set at 78 stood here.
+#: Its shape is read out of the file by drawing_size below.
 NAME = {"file": "wordmark.svg", "dot": 9}
 
 #: And what the name is, with the word it nearly said struck through. It sits

@@ -24,8 +24,8 @@ what stands under the board, and both pictures take the same room for it, so
 the board stands at the same place while the Pi starts and while it shuts
 down.
 
-The wordmark is wordmark.svg, which wordmark.py fetches beside this. It stands
-under the board as the bare metal kernel's boot screen shows it.
+The wordmark is the committed wordmark.svg. It stands under the board as the
+bare metal kernel's boot screen shows it.
 
 It needs what hero.py needs: numpy, Pillow, rsvg-convert and the network.
 """
@@ -77,9 +77,7 @@ TEXT_GAP = 24
 
 #: What the boot picture shows under the board: the wordmark, at three screen
 #: pixels to a dot, and as far below the board as its top stands, both as the
-#: bare metal kernel draws it under the same board at the same size
-#: (BOOT_WORDMARK_SCALE in scripts/build/kit_pictures.py and WORDMARK_GAP in
-#: docs/f12-mockup/boot.html of phranck/previously-bm).
+#: bare metal kernel draws it under the same board at the same size.
 WORDMARK = HERE / "wordmark.svg"
 WORDMARK_DOT = 3
 WORDMARK_GAP = 28

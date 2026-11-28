@@ -62,10 +62,9 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* The wordmark's face, which the headings are set in. Google's file at the
-   commit design/wordmark.py of phranck/previously-bm draws the wordmark from,
-   with every axis but the weight held at its default and cut to the range
-   above. */
+/* The wordmark's face, which the headings are set in. Google's file at its
+   measured commit, with every axis but the weight held at its default and cut
+   to the range above. */
 @font-face {
   font-family: "Bitcount Grid Single";
   font-style: normal;
