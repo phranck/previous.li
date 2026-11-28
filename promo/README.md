@@ -23,8 +23,6 @@ The render runs in two stages. The first, `npm --prefix promo run film`, renders
 
 The first stage encodes at CRF 4, close to lossless, and the second reads its frames as PNG, because whatever either of them loses is lost again in the final encode. The final encode is CRF 12. It keeps the grain and the scanlines, and gives a platform that encodes the video again a better original to start from.
 
-The page plays its own copy of the film. After a render, `python3 site/film.py` writes it to `site/film/previously.mp4` at CRF 22, about 5 MB, with its index at the front so a browser starts playing at once, and takes the poster the page shows before playing into `site/film/poster.jpg`.
-
 `npm --prefix promo run dev` opens the film in the HyperFrames Studio, where it plays and every part of it can be edited. `npm --prefix promo run dev:tv` opens the television, which shows whatever the last render put into `promo/tv/film.mp4`.
 
 ## Taking the admin's windows
@@ -53,11 +51,10 @@ A window comes out with four image pixels to each of NeXTSTEP's, which is what l
 - Both are 4:3, at 1440 by 1080, as a television of the time was. Every scene keeps its content inside the part of the glass the curve does not bend, about 150 pixels in from the sides and 120 from the top and the bottom.
 - The film is staged on one cube, the cube of the mark, which turns from face to face on the music's beat. `compositions/cube.html` is the cube, and `compositions/copy.html` the words around it and the mark's own picture, which takes the cube's place wherever the mark holds still. The cube casts a soft shadow on the workspace from a black copy of itself, and the mark's picture casts the same one, both as `SHADOW` in `assets/film.js` sets it. The four faces with the most on them are scenes of their own in `compositions/faces/`: the headline, the Terminal, the workspace and the browser.
 - The cue sheet in `index.html` is the one place where a moment that a picture and a sound share is written down. The scenes read it through `assets/film.js`, and `soundtrack.py` reads it out of `index.html`. Its parts are the story's, and the music's sections follow them. Its turns are the cube's quarter turns, and the cube checks that the stabs, the captions and the systems lock where the cue sheet places them.
-- `parts.py` draws the smeared circuit board with the code in `site/hero.py`, so the film and the page draw it the same way. Beside it the NeXT logo arrives as its coloured letters alone, because the face they are stuck on is a black NeXT cube already. They come out of the vector logo in the board's drawing through `site/board.py`, laid flat as they lie on the top of the logo's cube, and cover their face in the film as `assets/cube.svg`. It also measures the mark in `site/logo.png`: the pose the cube takes to look like it, and its top face with the letters, laid flat in `assets/cube-top.png` for the cube to carry. No cube matches the drawn mark exactly, and `parts.py` prints how far the cube's corners miss it.
+- `parts.py` draws the two smeared logos with the code in `site/hero.py`, so the film and the page draw them the same way. It also measures the mark in `site/logo.png`: the pose the cube takes to look like it, and its top face with the letters, laid flat in `assets/cube-top.png` for the cube to carry. No cube matches the drawn mark exactly, and `parts.py` prints how far the cube's corners miss it.
 - `soundtrack.py` synthesizes all of the music and mixes it with the effects into `assets/music.flac` and `assets/effects.flac`.
 - `assets/admin/` holds the admin's windows and its desk, as `site/shot.py` takes them.
-- Wherever the film shows the name, it shows the wordmark in `site/wordmark.svg`, cut into its letters by `wordmark` in `assets/film.js` so they can come in one after another: the word being dialed, the name under the mark after the merge, and the name on the end card.
-- `site` links to `../site`, because HyperFrames serves only the project's own folder, and the film uses the page's stylesheet, type, mark, wordmark and icons.
+- `site` links to `../site`, because HyperFrames serves only the project's own folder, and the film uses the page's stylesheet, type, mark and icons.
 
 ## What belongs to somebody else
 
