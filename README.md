@@ -7,7 +7,7 @@
 [![code size](https://img.shields.io/github/languages/code-size/phranck/previous.li?style=flat&color=1e88e5&label=code%20size)](https://github.com/phranck/previous.li)
 [![stars](https://img.shields.io/github/stars/phranck/previous.li?style=flat&color=8e24aa)](https://github.com/phranck/previous.li)
 
-<img src="site/shots/readme-hero.png" alt="A gray circuit board and the NeXT cube rushing at each other, each trailing a smear, with a pressed Merge button and the cursor that pressed it between them, over the name Previously and the line about a Raspberry Pi that boots directly into NeXTSTEP." width="860">
+<img src="site/shots/readme-hero.png" alt="A π with a green roof and red legs and the NeXT cube rushing at each other, each trailing a smear, with a pressed Merge button and the cursor that pressed it between them, over the name Previously and the line about a Raspberry Pi that boots directly into NeXTSTEP." width="860">
 
 </div>
 
@@ -17,17 +17,7 @@ The website for [Previously](https://github.com/phranck/previously), a Raspberry
 
 There is no build step. Open `index.html` and it is the page.
 
-Every file the page loads is named with a stamp of its content, such as `site/site.css?v=1a2b3c4d`. After changing one of them, run `python3 site/stamp.py` and commit what it changes. The `Stamps` check fails a pull request whose stamps no longer match their files.
-
-`promo/` is the source of a 32 second film about Previously, with sound. [Its README](promo/README.md) says how the film is made. The page plays a copy of it from `site/film/`, which `site/film.py` makes out of the render.
-
-## The copy of the Window Maker Live archive
-
-Previously installs the emulator Previous from the [Window Maker Live](https://wmlive.sourceforge.net/) archive at `wmlive.rumbero.org`. Some networks cannot reach that server, so `apt/wmlive/` holds a copy that Previously falls back to. GitHub Pages serves it at `https://previous.li/apt/wmlive/`.
-
-The copy holds the suite `wmlive-trixie` with its signed files and its arm64 index files byte for byte, and every arm64 package of `previous` its index names. That is all a Pi asks for. Because the files are identical, the archive's own signature covers them, and apt treats the copy as the same archive.
-
-`mirror/copy_wmlive.py` makes the copy. It checks the signature against the archive's key in `mirror/wmlive.rumbero.org.asc` and refuses any other key. It checks every file against the SHA-256 in the index, and it writes nothing unless everything checks out. The workflow `Mirror Window Maker Live` runs it every six hours and commits what changed.
+`promo/` is the source of a 32 second film about Previously, with sound. [Its README](promo/README.md) says how the film is made.
 
 ## License
 
