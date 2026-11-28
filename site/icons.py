@@ -32,30 +32,14 @@ PHOSPHOR = {
     "monitor": "the screen, which shows NeXTSTEP and nothing else",
     "sliders-horizontal": "the admin tool, which configures the machine",
     "arrow-counter-clockwise": "every change the script makes can be undone",
-    "clock-counter-clockwise": "a copy of a disk, to go back to",
     "terminal-window": "the shell the line is pasted into",
     "download-simple": "what the script fetches",
     "shield-check": "the script raises its own privileges and asks once",
-    "key": "the password, and the one program that runs as root",
-    "arrows-clockwise": "running the line again, and the updates that come later",
-    "trash-simple": "taking Previously off the Pi again",
-    "question": "the answers to what people ask before the first boot, and their entry in the bar",
-    "caret-circle-double-down": "opens the answer under a question, and turns while it is open",
     "arrow-square-out": "a link leaving this page",
-    "play": "starts the film",
-    "pause": "stops the film where it is",
-    "speaker-high": "the film's sound, which is on",
-    "speaker-slash": "the film's sound, which is off",
-    "corners-out": "shows the film on the whole screen",
-    "corners-in": "brings the film back from the whole screen",
 }
 
 BRAND = {
-    "github": "the repository and phranck's account, whose mark is not an interface icon",
-    "mastodon": "LAYERED's Mastodon account",
-    "youtube": "LAYERED's YouTube channel",
-    "instagram": "LAYERED's Instagram account",
-    "xing": "LAYERED's Xing profile",
+    "github": "the repository, whose mark is not an interface icon",
 }
 
 PHOSPHOR_URL = (
