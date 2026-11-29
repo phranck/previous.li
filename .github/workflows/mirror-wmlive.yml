@@ -14,8 +14,11 @@ on:
       - "mirror/**"
       - ".github/workflows/mirror-wmlive.yml"
 
+# actions: write lets the job start the Publish workflow, because the push it
+# makes with this token starts no workflow by itself.
 permissions:
   contents: write
+  actions: write
 
 # Two runs writing the copy at once would race on the same files, and a newer
 # run is no reason to throw away an older one half way.
@@ -36,7 +39,9 @@ jobs:
       - name: Copy the archive
         run: python3 mirror/copy_wmlive.py apt/wmlive
 
-      - name: Commit the copy when it changed
+      - name: Commit the copy when it changed, and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add apt/wmlive
           if git diff --cached --quiet; then
@@ -47,3 +52,7 @@ jobs:
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Chore: Copy the Window Maker Live archive"
           git push
+          # Only main is published, so a copy on another branch stays there.
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            gh workflow run publish.yml --ref main
+          fi
