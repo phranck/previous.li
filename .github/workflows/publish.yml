@@ -1,6 +1,6 @@
-# Publishes the site to its own git-pages instance on the MacServer, on every push to main,
-# through the repository's git-pages-publish action. The instance listens on the loopback port
-# 3513 of the server, so the job runs on the MacServer host runner, because a container cannot reach it.
+# Publishes the site to GitHub Pages on every push to main. The mirror workflow
+# starts it as well once it has committed a new copy of the archive, because a
+# push made with the workflow token starts no other workflow.
 
 name: Publish
 
@@ -12,36 +12,47 @@ on:
 permissions:
   contents: read
 
-# Two publishes at once would race on the same site, and cancelling one half way would leave
-# the site half replaced, so they queue.
+# Two publishes at once would race on the same site, and cancelling one half way
+# would throw away a deployment that was nearly done, so they queue.
 concurrency:
-  group: publish-${{ github.ref }}
+  group: pages
   cancel-in-progress: false
 
 jobs:
   publish:
-    name: Publish to git-pages
-    runs-on: macos-15
+    name: Publish to GitHub Pages
+    runs-on: ubuntu-latest
     timeout-minutes: 20
+    # deploy-pages needs both to deploy, and the github-pages environment only
+    # takes a deployment from main.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # The files that GitHub Pages served from the repository, without the files that only
-      # GitHub or the repository itself read.
+      # The repository without the files that only GitHub or the repository
+      # itself read.
       - name: Assemble the site
         run: |
           set -euo pipefail
           site="$RUNNER_TEMP/site"
           rm -rf "$site" && mkdir -p "$site"
-          COPYFILE_DISABLE=1 tar --no-mac-metadata \
+          tar \
             --exclude=./.git --exclude=./.github --exclude=./CNAME --exclude=./.nojekyll \
             --exclude=./.gitignore --exclude=./.python-version \
             -cf - . | tar -xf - -C "$site"
 
-      - name: Publish to git-pages
-        uses: ./.github/actions/git-pages-publish
+      # The assembly has already left out what the site does not serve, so the
+      # hidden files it kept stay in.
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          host: previous.li
-          port: "3513"
-          directory: ${{ runner.temp }}/site
-          password: ${{ secrets.PAGES_PASSWORD }}
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
