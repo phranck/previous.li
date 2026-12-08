@@ -1,6 +1,6 @@
 # Keeps apt/wmlive a copy of the Window Maker Live archive's suite for Previous,
 # so that installing Previous works on networks that cannot reach the archive.
-# mirror/copy_wmlive.py says what is copied and how it is checked. GitHub Pages
+# mirror/copy_wmlive.py says what is copied and how it is checked. The site
 # serves the copy from main at https://previous.li/apt/wmlive/.
 
 name: Mirror Window Maker Live
