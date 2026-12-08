@@ -1,0 +1,6 @@
+# One page and the archives it lists. Nothing here is private, so nothing is
+# disallowed.
+User-agent: *
+Allow: /
+
+Sitemap: https://nextfiles.previous.li/sitemap.xml

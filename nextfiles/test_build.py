@@ -4,6 +4,7 @@
 """
 
 import hashlib
+import json
 import pathlib
 import re
 import tempfile
@@ -46,6 +47,23 @@ class PageTest(unittest.TestCase):
         used = set(build.USED_SYMBOL.findall(self.page)) | set(build.SCRIPT_SYMBOLS)
         self.assertTrue(used)
         self.assertEqual(used - defined, set())
+
+    def test_describes_itself_to_search_engines_and_link_previews(self):
+        self.assertIn(f'<meta property="og:url" content="{build.PAGE_ADDRESS}">', self.page)
+        self.assertIn(f'<meta property="og:title" content="{build.PAGE_TITLE}">', self.page)
+        self.assertIn('<meta property="og:image" content="https://previous.li/site/shots/og.png">', self.page)
+        self.assertIn('<meta name="twitter:card"', self.page)
+        data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.page, re.DOTALL).group(1))
+        self.assertEqual(data["@type"], "Dataset")
+        self.assertEqual(
+            [download["contentUrl"] for download in data["distribution"]],
+            [f"{build.PAGE_ADDRESS}{build.ARCHIVE_FOLDER}{name}" for name in sorted(ARCHIVES)],
+        )
+
+    def test_counts_its_visits_under_its_own_host(self):
+        self.assertIn('src="https://umami.layered.work/script.js"', self.page)
+        self.assertIn('data-domains="nextfiles.previous.li"', self.page)
+        self.assertIn('data-umami-event="Download NeXTSTEP 3.3"', self.page)
 
     def test_names_no_file_of_previous_li_relatively(self):
         self.assertNotIn('="site/', self.page)
