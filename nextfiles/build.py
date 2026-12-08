@@ -64,12 +64,12 @@ CHECKSUM_SUFFIX = ".sha256"
 SYSTEMS = {
     "nextstep": {
         "group": "NeXTSTEP",
-        "logo": "nextstep-logo.svg",
+        "logo": "nextstep-logo.png",
         "names": (((3, 3), "NEXTSTEP"), ((3, 1), "NeXTSTEP"), ((0, 0), "NeXTStep")),
     },
     "openstep": {
         "group": "OPENSTEP",
-        "logo": "next-logo.svg",
+        "logo": "openstep-logo.png",
         "names": (((0, 0), "OPENSTEP"),),
     },
 }

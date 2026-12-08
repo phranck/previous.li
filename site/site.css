@@ -752,10 +752,26 @@ kbd {
   font-size: var(--text-2xl);
 }
 
-/* The logo keeps its own shape at the height the markup gives it. */
+/* The names of systems are written in the text face rather than the heading
+   face, because the dot grid of the heading face would set NeXTSTEP, NEXTSTEP
+   and NeXTStep alike, and their spelling is the point. */
+.card-group__head,
+.card-group .card__title {
+  font-family: var(--font);
+  font-weight: 600;
+}
+
+/* A group's logo is drawn black on white and keeps its white, as a square
+   plate with the corners of a control, at the height the markup gives it. The
+   logo fits inside with a little white around it. */
 .card-group__logo {
   flex: none;
   width: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: calc(var(--step) / 2);
+  background: var(--next-white);
+  border-radius: var(--control-radius);
 }
 
 /* Cards lie on the page's own shade, so they take the sunk one, which is the

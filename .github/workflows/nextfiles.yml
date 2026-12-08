@@ -66,6 +66,6 @@ jobs:
           --upload-file nextfiles/index.html "${FTP_URL%/}$SITE_FOLDER/index.html"
           --upload-file nextfiles/systems/index.php "${FTP_URL%/}$SITE_FOLDER/systems/index.php"
           --upload-file nextfiles/robots.txt "${FTP_URL%/}$SITE_FOLDER/robots.txt"
-          --upload-file nextfiles/nextstep-logo.svg "${FTP_URL%/}$SITE_FOLDER/nextstep-logo.svg"
-          --upload-file nextfiles/next-logo.svg "${FTP_URL%/}$SITE_FOLDER/next-logo.svg"
+          --upload-file nextfiles/nextstep-logo.png "${FTP_URL%/}$SITE_FOLDER/nextstep-logo.png"
+          --upload-file nextfiles/openstep-logo.png "${FTP_URL%/}$SITE_FOLDER/openstep-logo.png"
           --upload-file nextfiles/sitemap.xml "${FTP_URL%/}$SITE_FOLDER/sitemap.xml"
