@@ -1,5 +1,5 @@
-# One page, and everything under site/ belongs to it. Nothing here is private,
-# so nothing is disallowed.
+# The page, the page of system archives under nextfiles/, and the files they
+# load. Nothing here is private, so nothing is disallowed.
 User-agent: *
 Allow: /
 

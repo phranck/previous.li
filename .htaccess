@@ -1,10 +1,3 @@
-# nextfiles.previous.li loads this site's fonts, stylesheets and scripts from
-# another host, and a browser uses a font from another host only when its
-# response allows it.
-<IfModule mod_headers.c>
-  Header set Access-Control-Allow-Origin "*"
-</IfModule>
-
 # The webspace runs a .sh file as a program. The install line downloads
 # install.sh and runs it on the Pi, so the server hands it out as text.
 <FilesMatch "\.sh$">

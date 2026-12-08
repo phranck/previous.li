@@ -72,13 +72,14 @@ class PageTest(unittest.TestCase):
     def test_counts_its_visits_under_its_own_host(self):
         self.assertIn('src="https://umami.layered.work/script.js"', self.page)
         self.assertIn('data-website-id="5219fdbc-8799-4348-acb6-a13b05c8f6d2"', self.page)
-        self.assertIn('data-domains="nextfiles.previous.li"', self.page)
+        self.assertIn('data-domains="previous.li"', self.page)
         self.assertIn('data-umami-event="Download NEXTSTEP 3.3"', self.page)
 
-    def test_names_no_file_of_previous_li_relatively(self):
+    def test_names_every_file_of_previous_li_from_the_root(self):
         self.assertNotIn('="site/', self.page)
-        self.assertIn(f'href="{build.SITE_ADDRESS}site/site.css?v=', self.page)
-        self.assertIn(f'src="{build.SITE_ADDRESS}site/copy.js?v=', self.page)
+        self.assertIn('href="/site/site.css?v=', self.page)
+        self.assertIn('src="/site/copy.js?v=', self.page)
+        self.assertIn('<a class="wordmark" href="/">', self.page)
 
 
 class SystemNameTest(unittest.TestCase):

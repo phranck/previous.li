@@ -1,6 +1,6 @@
-/* Copying what a code box holds. previous.li and the archive list on
-   nextfiles.previous.li both load this file, so a code box works the same on
-   either page. */
+/* Copying what a code box holds. previous.li and its archive list under
+   nextfiles/ both load this file, so a code box works the same on either
+   page. */
 
 /** How long a button shows the check mark after the command has been taken. */
 const CONFIRMATION_MILLISECONDS = 1600;
