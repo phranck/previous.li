@@ -6,7 +6,7 @@
 #   NEXTFILES_FTP_URL       sftp://<host>
 #   NEXTFILES_FTP_USER      the SFTP user
 #   NEXTFILES_FTP_PASSWORD  its password
-# The folder the subdomain serves is SITE_FOLDER below. The upload accepts
+# The SFTP user's home is the folder the subdomain serves. The upload accepts
 # only the host keys in nextfiles/known_hosts, so the password goes to no
 # other server.
 
@@ -14,10 +14,10 @@ name: Archive page
 
 on:
   pull_request:
-    paths: [nextfiles/**, index.html, site/**]
+    paths: [nextfiles/**, index.html, site/**, .github/workflows/nextfiles.yml]
   push:
     branches: [main]
-    paths: [nextfiles/**, index.html, site/**]
+    paths: [nextfiles/**, index.html, site/**, .github/workflows/nextfiles.yml]
   workflow_dispatch:
 
 permissions:
@@ -54,9 +54,9 @@ jobs:
       # redirect back to it.
       - name: Upload the page
         env:
-          # The SFTP login starts in the webspace, which is not the server's
-          # root, so the folder is named from there.
-          SITE_FOLDER: /~/NeXTfiles
+          # The SFTP user's home is the folder the subdomain serves, and it
+          # is not the server's root, so the upload names it as ~.
+          SITE_FOLDER: /~
           FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
           FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
           FTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
