@@ -752,10 +752,9 @@ kbd {
   font-size: var(--text-2xl);
 }
 
-/* The names of systems are written in the text face rather than the heading
-   face, because the dot grid of the heading face would set NeXTSTEP, NEXTSTEP
-   and NeXTStep alike, and their spelling is the point. */
-.card-group__head,
+/* A card names one version of a system in the text face rather than the
+   heading face, because the dot grid of the heading face would set NeXTSTEP,
+   NEXTSTEP and NeXTStep alike, and their spelling is the point. */
 .card-group .card__title {
   font-family: var(--font);
   font-weight: 600;
