@@ -1,11 +1,14 @@
 # Tests the builder of the archive page on every pull request, and uploads
-# nextfiles/index.html to nextfiles.previous.li whenever it changes on main.
+# the page to nextfiles.previous.li whenever it changes on main.
 #
-# The upload reads three secrets of this repository, which only the owner sets:
-#   NEXTFILES_FTP_URL       ftp://<host>/<folder the subdomain serves>/
-#   NEXTFILES_FTP_USER      the FTP user
+# The upload goes over SFTP and reads three secrets of this repository, which
+# only the owner sets:
+#   NEXTFILES_FTP_URL       sftp://<host>
+#   NEXTFILES_FTP_USER      the SFTP user
 #   NEXTFILES_FTP_PASSWORD  its password
-# It requires TLS, so the password never crosses the network in the clear.
+# The folder the subdomain serves is SITE_FOLDER below. The upload accepts
+# only the host keys in nextfiles/known_hosts, so the password goes to no
+# other server.
 
 name: Archive page
 
@@ -44,15 +47,19 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Trust the host's keys
+        run: install -D -m 600 nextfiles/known_hosts ~/.ssh/known_hosts
+
       # The page goes to the root, and the folder of archives gets the
       # redirect back to it.
       - name: Upload the page
         env:
+          SITE_FOLDER: /NeXTfiles
           FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
           FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
           FTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
         run: >-
-          curl --fail --show-error --silent --ssl-reqd --ftp-create-dirs
+          curl --fail --show-error --silent --ftp-create-dirs
           --user "$FTP_USER:$FTP_PASSWORD"
-          --upload-file nextfiles/index.html "${FTP_URL%/}/index.html"
-          --upload-file nextfiles/systems/index.php "${FTP_URL%/}/systems/index.php"
+          --upload-file nextfiles/index.html "${FTP_URL%/}$SITE_FOLDER/index.html"
+          --upload-file nextfiles/systems/index.php "${FTP_URL%/}$SITE_FOLDER/systems/index.php"
