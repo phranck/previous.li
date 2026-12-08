@@ -20,6 +20,7 @@ no symbol that another host's sprite holds.
 
 import hashlib
 import html
+import json
 import pathlib
 import re
 import sys
@@ -38,6 +39,18 @@ PAGE_ADDRESS = "https://nextfiles.previous.li/"
 
 #: The folder of the host that holds the archives, relative to the page.
 ARCHIVE_FOLDER = "systems/"
+
+#: The page's title, which search results and link previews show as well.
+PAGE_TITLE = "NeXTSTEP and OPENSTEP archives for Previously"
+
+#: What the page offers, for search results and link previews.
+PAGE_DESCRIPTION = (
+    "The NeXTSTEP and OPENSTEP disks Previously installs, each packed with the "
+    "NeXT ROMs that start it, to download one by one with its SHA-256."
+)
+
+#: The media type of a 7-Zip archive.
+ARCHIVE_MEDIA_TYPE = "application/x-7z-compressed"
 
 #: What an archive's file name ends in, and what its checksum file adds to that.
 ARCHIVE_SUFFIX = ".7z"
@@ -62,6 +75,17 @@ HEAD_TAG = re.compile(
     r'<meta name="(?:color-scheme|theme-color)"[^>]*>'
     r'|<link rel="(?:icon|apple-touch-icon|preload|stylesheet)"[^>]*>'
 )
+
+#: What the page takes over from the link previews of index.html: the site's
+#: name, its image with its size and description, the locale, and the kind of
+#: card. Title, description and address are the page's own.
+PREVIEW_TAG = re.compile(
+    r'<meta property="og:(?:site_name|image(?::[a-z]+)?|locale)"[^>]*>'
+    r'|<meta name="twitter:(?:card|image)"[^>]*>'
+)
+
+#: The Umami script tag of index.html, split around the host it counts.
+UMAMI_SCRIPT = re.compile(r'(<script defer src="https://umami\.[^"]*"[^>]*data-domains=")([^"]*)("></script>)')
 
 #: The wordmark in the bar of index.html.
 WORDMARK = re.compile(r'<a class="wordmark".*?</a>', re.DOTALL)
@@ -153,26 +177,56 @@ def system_name(archive):
     return f"{SYSTEM_NAMES[word]} {version}"
 
 
+def structured_data(archives):
+    """@returns str - The JSON-LD that describes the archives to search
+    engines: a dataset whose downloads are the archives.
+
+    @param archives - What archives_in returns.
+    """
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": PAGE_TITLE,
+        "description": PAGE_DESCRIPTION,
+        "url": PAGE_ADDRESS,
+        "isAccessibleForFree": True,
+        "creator": {"@type": "Person", "name": "phranck", "url": "https://github.com/phranck"},
+        "isPartOf": {"@type": "WebSite", "name": "Previously", "url": SITE_ADDRESS},
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "name": system_name(archive),
+                "contentUrl": f"{PAGE_ADDRESS}{ARCHIVE_FOLDER}{archive}",
+                "encodingFormat": ARCHIVE_MEDIA_TYPE,
+                "contentSize": f"{size} B",
+            }
+            for archive, size, _ in archives
+        ],
+    }
+    return json.dumps(data, indent=2)
+
+
 def card(archive, size, digest):
     """@returns str - The card of one archive: its system, file name and size,
     its SHA-256 in a code box with a Copy button, and its Download button."""
     code_id = "sha256-" + archive.removesuffix(ARCHIVE_SUFFIX)
     megabytes = size / BYTES_PER_MEGABYTE
     name = html.escape(archive)
+    system = html.escape(system_name(archive))
     return f"""        <article class="card">
           <h3 class="card__title">
             <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
-            {html.escape(system_name(archive))}
+            {system}
           </h3>
           <p class="card__text">{name}, {megabytes:.1f} MB</p>
           <div class="codebox">
             <code class="codebox__code codebox__code--wraps" id="{code_id}">{digest}</code>
-            <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="{code_id}">
+            <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="{code_id}" data-umami-event="Copy SHA-256 of {system}">
               <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
             </button>
           </div>
           <div class="download">
-            <a class="button" href="{ARCHIVE_FOLDER}{name}" download>
+            <a class="button" href="{ARCHIVE_FOLDER}{name}" download data-umami-event="Download {system}">
               <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
               Download
             </a>
@@ -189,6 +243,11 @@ def page(site, sprite, archives):
     @returns str, nextfiles/index.html.
     """
     head_tags = "\n".join(from_the_site(tag) for tag in HEAD_TAG.findall(site))
+    preview_tags = "\n".join(PREVIEW_TAG.findall(site))
+    umami = UMAMI_SCRIPT.search(site)
+    if not umami:
+        raise ValueError("index.html has no Umami script tag")
+    umami_script = umami.group(1) + PAGE_ADDRESS.removeprefix("https://").rstrip("/") + umami.group(3)
     wordmark = from_the_site(one(WORDMARK, site, "wordmark")).replace('href="#top"', f'href="{SITE_ADDRESS}"', 1)
     foot = from_the_site(one(FOOT, site, "foot"))
     copy_script = from_the_site(one(COPY_SCRIPT, site, "script tag for site/copy.js"))
@@ -247,12 +306,23 @@ def page(site, sprite, archives):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>System archives for Previously</title>
-<meta name="description"
-      content="The NeXTSTEP and OPENSTEP archives Previously installs, each with its SHA-256.">
+<title>{PAGE_TITLE}</title>
+<meta name="description" content="{PAGE_DESCRIPTION}">
 <link rel="canonical" href="{PAGE_ADDRESS}">
 
+<meta property="og:type" content="website">
+<meta property="og:url" content="{PAGE_ADDRESS}">
+<meta property="og:title" content="{PAGE_TITLE}">
+<meta property="og:description" content="{PAGE_DESCRIPTION}">
+<meta name="twitter:title" content="{PAGE_TITLE}">
+<meta name="twitter:description" content="{PAGE_DESCRIPTION}">
+{preview_tags}
+
 {head_tags}
+
+<script type="application/ld+json">
+{structured_data(archives)}
+</script>
 </head>
 <body>
 
@@ -263,6 +333,8 @@ def page(site, sprite, archives):
 {body}
 
 {copy_script}
+
+{umami_script}
 </body>
 </html>
 """
