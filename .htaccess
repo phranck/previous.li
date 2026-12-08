@@ -4,3 +4,10 @@
 <IfModule mod_headers.c>
   Header set Access-Control-Allow-Origin "*"
 </IfModule>
+
+# The webspace runs a .sh file as a program. The install line downloads
+# install.sh and runs it on the Pi, so the server hands it out as text.
+<FilesMatch "\.sh$">
+  SetHandler default-handler
+  ForceType "text/plain; charset=utf-8"
+</FilesMatch>
