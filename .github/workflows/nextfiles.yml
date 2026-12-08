@@ -6,9 +6,9 @@
 #   NEXTFILES_FTP_URL       sftp://<host>
 #   NEXTFILES_FTP_USER      the SFTP user
 #   NEXTFILES_FTP_PASSWORD  its password
-# The SFTP user's home is the folder the subdomain serves. The upload accepts
-# only the host keys in nextfiles/known_hosts, so the password goes to no
-# other server.
+# The page goes into the folder nextfiles of the SFTP user's home, which the
+# subdomain serves. The upload accepts only the host keys in
+# nextfiles/known_hosts, so the password goes to no other server.
 
 name: Archive page
 
@@ -54,9 +54,10 @@ jobs:
       # the folder of archives gets the redirect back to the page.
       - name: Upload the page
         env:
-          # The SFTP user's home is the folder the subdomain serves, and it
-          # is not the server's root, so the upload names it as ~.
-          SITE_FOLDER: /~
+          # The SFTP user's home holds one folder per host, and this one is
+          # served as nextfiles.previous.li. The home is not the server's
+          # root, so the upload names it as ~.
+          SITE_FOLDER: /~/nextfiles
           FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
           FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
           FTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
