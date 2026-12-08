@@ -271,7 +271,8 @@ body {
    of dots, and letter-spacing would take them off it. */
 h1,
 h2,
-h3 {
+h3,
+h4 {
   margin: 0;
   font-family: var(--heading-font);
   font-weight: var(--heading-weight);
@@ -730,6 +731,31 @@ kbd {
    narrower than the line and pushes the page past a narrow window. */
 .cards--rows {
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* A run of cards under a heading of its own, such as the versions of one
+   system. Groups stand four times as far apart as the cards inside them, so
+   each reads as one block. */
+.card-group + .card-group {
+  margin-top: var(--space-12);
+}
+
+/* The heading takes the inset a section's head takes above cards, with the
+   group's logo in front of its name. It is set larger than the titles of the
+   cards it heads, because it names all of them. */
+.card-group__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding-inline-start: var(--card-text-inset);
+  font-size: var(--text-2xl);
+}
+
+/* The logo keeps its own shape at the height the markup gives it. */
+.card-group__logo {
+  flex: none;
+  width: auto;
 }
 
 /* Cards lie on the page's own shade, so they take the sunk one, which is the

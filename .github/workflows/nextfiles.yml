@@ -50,8 +50,8 @@ jobs:
       - name: Trust the host's keys
         run: install -D -m 600 nextfiles/known_hosts ~/.ssh/known_hosts
 
-      # The page, robots.txt and the sitemap go to the root, and the folder of
-      # archives gets the redirect back to the page.
+      # The page, its logos, robots.txt and the sitemap go to the root, and
+      # the folder of archives gets the redirect back to the page.
       - name: Upload the page
         env:
           # The SFTP user's home is the folder the subdomain serves, and it
@@ -66,4 +66,6 @@ jobs:
           --upload-file nextfiles/index.html "${FTP_URL%/}$SITE_FOLDER/index.html"
           --upload-file nextfiles/systems/index.php "${FTP_URL%/}$SITE_FOLDER/systems/index.php"
           --upload-file nextfiles/robots.txt "${FTP_URL%/}$SITE_FOLDER/robots.txt"
+          --upload-file nextfiles/nextstep-logo.svg "${FTP_URL%/}$SITE_FOLDER/nextstep-logo.svg"
+          --upload-file nextfiles/next-logo.svg "${FTP_URL%/}$SITE_FOLDER/next-logo.svg"
           --upload-file nextfiles/sitemap.xml "${FTP_URL%/}$SITE_FOLDER/sitemap.xml"

@@ -56,8 +56,26 @@ ARCHIVE_MEDIA_TYPE = "application/x-7z-compressed"
 ARCHIVE_SUFFIX = ".7z"
 CHECKSUM_SUFFIX = ".sha256"
 
-#: How a system's name is written, by the word its archive's name starts with.
-SYSTEM_NAMES = {"nextstep": "NeXTSTEP", "openstep": "OPENSTEP"}
+#: The systems the page knows, by the word their archives' names start with,
+#: in the order the page shows them. Each has the name its group is headed
+#: with, the logo above that group, and how its name is written from a version
+#: on, newest first: NeXTStep up to 3.0, NeXTSTEP from 3.1 and NEXTSTEP for
+#: 3.3, as https://layered.work/nextstep-naming/ sets them out.
+SYSTEMS = {
+    "nextstep": {
+        "group": "NeXTSTEP",
+        "logo": "nextstep-logo.svg",
+        "names": (((3, 3), "NEXTSTEP"), ((3, 1), "NeXTSTEP"), ((0, 0), "NeXTStep")),
+    },
+    "openstep": {
+        "group": "OPENSTEP",
+        "logo": "next-logo.svg",
+        "names": (((0, 0), "OPENSTEP"),),
+    },
+}
+
+#: How tall a group's logo is drawn, in CSS pixels; its width follows its own shape.
+LOGO_HEIGHT = 64
 
 #: Bytes in the megabyte a download is measured in, as browsers and site/site.js count it.
 BYTES_PER_MEGABYTE = 1000 * 1000
@@ -170,14 +188,24 @@ def archives_in(folder):
     return archives
 
 
-def system_name(archive):
-    """@returns str - The system an archive holds, as it is written: NeXTSTEP 3.3
-    for nextstep-3.3.7z.
-    @raises ValueError where its name starts with no word SYSTEM_NAMES knows."""
-    word, _, version = archive.removesuffix(ARCHIVE_SUFFIX).partition("-")
-    if word not in SYSTEM_NAMES:
+def system_of(archive):
+    """@returns str - The word an archive's name starts with, such as nextstep.
+    @raises ValueError where SYSTEMS does not know that word."""
+    word = archive.partition("-")[0]
+    if word not in SYSTEMS:
         raise ValueError(f"{archive} starts with no system build.py knows")
-    return f"{SYSTEM_NAMES[word]} {version}"
+    return word
+
+
+def system_name(archive):
+    """@returns str - The system an archive holds, written as it was in that
+    version: NEXTSTEP 3.3 for nextstep-3.3.7z, NeXTStep 2.2 for nextstep-2.2.7z.
+    @raises ValueError where SYSTEMS does not know the system."""
+    word = system_of(archive)
+    version = archive.removesuffix(ARCHIVE_SUFFIX).partition("-")[2]
+    number = tuple(int(part) for part in version.split("."))
+    name = next(name for since, name in SYSTEMS[word]["names"] if number >= since)
+    return f"{name} {version}"
 
 
 def structured_data(archives):
@@ -217,10 +245,10 @@ def card(archive, size, digest):
     name = html.escape(archive)
     system = html.escape(system_name(archive))
     return f"""        <article class="card">
-          <h3 class="card__title">
+          <h4 class="card__title">
             <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
             {system}
-          </h3>
+          </h4>
           <p class="card__text">{name}, {megabytes:.1f} MB</p>
           <div class="codebox">
             <code class="codebox__code codebox__code--wraps" id="{code_id}">{digest}</code>
@@ -235,6 +263,26 @@ def card(archive, size, digest):
             </a>
           </div>
         </article>"""
+
+
+def group(word, archives):
+    """@returns str - One system's cards under its logo and a heading that names
+    its versions.
+
+    @param word - The system's key in SYSTEMS.
+    @param archives - What archives_in returns, for this system only.
+    """
+    system = SYSTEMS[word]
+    cards = "\n\n".join(card(*archive) for archive in archives)
+    return f"""      <div class="card-group">
+        <h3 class="card-group__head">
+          <img class="card-group__logo" src="{system["logo"]}" height="{LOGO_HEIGHT}" alt="">
+          {system["group"]} Versions
+        </h3>
+        <div class="cards cards--rows">
+{cards}
+        </div>
+      </div>"""
 
 
 def page(site, sprite, archives):
@@ -258,7 +306,11 @@ def page(site, sprite, archives):
     wordmark = from_the_site(one(WORDMARK, site, "wordmark")).replace('href="#top"', f'href="{SITE_ADDRESS}"', 1)
     foot = from_the_site(one(FOOT, site, "foot"))
     copy_script = from_the_site(one(COPY_SCRIPT, site, "script tag for site/copy.js"))
-    cards = "\n\n".join(card(*archive) for archive in archives)
+    groups = "\n\n".join(
+        group(word, [archive for archive in archives if system_of(archive[0]) == word])
+        for word in SYSTEMS
+        if any(system_of(archive[0]) == word for archive in archives)
+    )
 
     body = f"""<header class="bar">
   <div class="measure bar__row">
@@ -293,9 +345,7 @@ def page(site, sprite, archives):
           checks the archive against.</p>
       </div>
 
-      <div class="cards cards--rows">
-{cards}
-      </div>
+{groups}
     </div>
   </section>
 
