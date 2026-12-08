@@ -37,7 +37,7 @@ class PageTest(unittest.TestCase):
     def test_lists_every_archive_with_its_digest_and_download(self):
         for name, content in ARCHIVES.items():
             self.assertIn(hashlib.sha256(content).hexdigest(), self.page)
-            self.assertIn(f'href="{name}" download', self.page)
+            self.assertIn(f'href="{build.ARCHIVE_FOLDER}{name}" download', self.page)
         self.assertIn("NeXTSTEP 3.3", self.page)
         self.assertIn("OPENSTEP 4.2", self.page)
 

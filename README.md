@@ -31,13 +31,13 @@ The copy holds the suite `wmlive-trixie` with its signed files and its arm64 ind
 
 ## The page of system archives
 
-nextfiles.previous.li holds the NeXTSTEP and OPENSTEP archives Previously installs, each `<name>.7z` with its `<name>.7z.sha256` beside it. Its page lists every archive with its size and SHA-256, and downloads each one on its own. `nextfiles/build.py` writes that page from the folder that is uploaded, after checking every archive against its checksum:
+nextfiles.previous.li holds the NeXTSTEP and OPENSTEP archives Previously installs in its folder `systems/`, each `<name>.7z` with its `<name>.7z.sha256` beside it. Its page lists every archive with its size and SHA-256, and downloads each one on its own. `nextfiles/build.py` writes that page from the folder that is uploaded to `systems/`, after checking every archive against its checksum:
 
 ```bash
 python3 nextfiles/build.py <folder of archives>
 ```
 
-The page takes its stylesheets, fonts, wordmark and foot from `index.html` and its icons from `site/icons.svg`, so run it again after `site/stamp.py` has changed a stamp. The workflow `Archive page` tests the builder and uploads `nextfiles/index.html` over FTP with TLS whenever it changes on main. It reads the secrets `NEXTFILES_FTP_URL`, `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`.
+The page takes its stylesheets, fonts, wordmark and foot from `index.html` and its icons from `site/icons.svg`, so run it again after `site/stamp.py` has changed a stamp. `nextfiles/systems/index.php` sends whoever opens `systems/` back to the page. The workflow `Archive page` tests the builder and uploads both files over FTP with TLS whenever they change on main. It reads the secrets `NEXTFILES_FTP_URL`, `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`.
 
 ## License
 
