@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="https://previous.li/site/apple-touch-icon.png?v=9fb1746b" sizes="180x180">
 <link rel="preload" href="https://previous.li/site/fonts/inter-tight-variable-latin.woff2?v=77fefe8c" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="https://previous.li/site/fonts/bitcount-grid-single-variable-latin.woff2?v=04cd4c4a" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://previous.li/site/site.css?v=b0de0893">
+<link rel="stylesheet" href="https://previous.li/site/site.css?v=b6cb83b7">
 <link rel="stylesheet" href="https://previous.li/site/motion.css?v=2cb4683a">
 
 <script type="application/ld+json">
@@ -101,6 +101,9 @@
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+<symbol id="archive" viewBox="0 0 256 256">
+    <path d="M216,96v96a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V96Z" opacity="0.2"/><path d="M224,48H32A16,16,0,0,0,16,64V88a16,16,0,0,0,16,16v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V104a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM208,192H48V104H208ZM224,88H32V64H224V88ZM96,136a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,136Z"/>
+  </symbol>
 <symbol id="arrow-square-out" viewBox="0 0 256 256">
     <path d="M184,80V208a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H176A8,8,0,0,1,184,80Z" opacity="0.2"/><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/>
   </symbol>
@@ -180,136 +183,158 @@
 
       <div class="card-group">
         <h3 class="card-group__head">
-          <img class="card-group__logo" src="nextstep-logo.png" height="64" alt="">
           NeXTSTEP Versions
         </h3>
-        <div class="cards cards--rows">
-        <article class="card">
-          <h4 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
-            NeXTStep 2.2
-          </h4>
-          <p class="card__text">nextstep-2.2.7z, 21.0 MB</p>
-          <div class="codebox">
-            <code class="codebox__code codebox__code--wraps" id="sha256-nextstep-2.2">185f40b628850eba75fec7917b267b215e795ad436dbdf3313d8330c2f2cfe89</code>
-            <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-nextstep-2.2" data-umami-event="Copy SHA-256 of NeXTStep 2.2">
-              <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
-            </button>
+        <div class="cards cards--pairs">
+        <article class="card card--parts">
+          <header class="card__head">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
+              NeXTStep 2.2
+            </h4>
+          </header>
+          <div class="card__body">
+            <p class="card__text">nextstep-2.2.7z, 21.0 MB</p>
+            <div class="codebox">
+              <code class="codebox__code codebox__code--truncated" id="sha256-nextstep-2.2" title="185f40b628850eba75fec7917b267b215e795ad436dbdf3313d8330c2f2cfe89">185f40b628850eba75fec7917b267b215e795ad436dbdf3313d8330c2f2cfe89</code>
+              <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-nextstep-2.2" data-umami-event="Copy SHA-256 of NeXTStep 2.2">
+                <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
+              </button>
+            </div>
           </div>
-          <div class="download">
+          <footer class="card__foot">
             <a class="button" href="systems/nextstep-2.2.7z" download data-umami-event="Download NeXTStep 2.2">
               <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
               Download
             </a>
-          </div>
+          </footer>
         </article>
 
-        <article class="card">
-          <h4 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
-            NeXTStep 3.0
-          </h4>
-          <p class="card__text">nextstep-3.0.7z, 23.1 MB</p>
-          <div class="codebox">
-            <code class="codebox__code codebox__code--wraps" id="sha256-nextstep-3.0">74a21b18bbf298382e68b570b4ee7f3f3eeebb7da895d15138b61a4ca2fbbd70</code>
-            <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-nextstep-3.0" data-umami-event="Copy SHA-256 of NeXTStep 3.0">
-              <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
-            </button>
+        <article class="card card--parts">
+          <header class="card__head">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
+              NeXTStep 3.0
+            </h4>
+          </header>
+          <div class="card__body">
+            <p class="card__text">nextstep-3.0.7z, 23.1 MB</p>
+            <div class="codebox">
+              <code class="codebox__code codebox__code--truncated" id="sha256-nextstep-3.0" title="74a21b18bbf298382e68b570b4ee7f3f3eeebb7da895d15138b61a4ca2fbbd70">74a21b18bbf298382e68b570b4ee7f3f3eeebb7da895d15138b61a4ca2fbbd70</code>
+              <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-nextstep-3.0" data-umami-event="Copy SHA-256 of NeXTStep 3.0">
+                <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
+              </button>
+            </div>
           </div>
-          <div class="download">
+          <footer class="card__foot">
             <a class="button" href="systems/nextstep-3.0.7z" download data-umami-event="Download NeXTStep 3.0">
               <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
               Download
             </a>
-          </div>
+          </footer>
         </article>
 
-        <article class="card">
-          <h4 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
-            NeXTSTEP 3.2
-          </h4>
-          <p class="card__text">nextstep-3.2.7z, 36.7 MB</p>
-          <div class="codebox">
-            <code class="codebox__code codebox__code--wraps" id="sha256-nextstep-3.2">4ea23df8ce3e9386cbac94e77e74415e1ef2647ff6a00575e6b6f972be16779c</code>
-            <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-nextstep-3.2" data-umami-event="Copy SHA-256 of NeXTSTEP 3.2">
-              <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
-            </button>
+        <article class="card card--parts">
+          <header class="card__head">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
+              NeXTSTEP 3.2
+            </h4>
+          </header>
+          <div class="card__body">
+            <p class="card__text">nextstep-3.2.7z, 36.7 MB</p>
+            <div class="codebox">
+              <code class="codebox__code codebox__code--truncated" id="sha256-nextstep-3.2" title="4ea23df8ce3e9386cbac94e77e74415e1ef2647ff6a00575e6b6f972be16779c">4ea23df8ce3e9386cbac94e77e74415e1ef2647ff6a00575e6b6f972be16779c</code>
+              <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-nextstep-3.2" data-umami-event="Copy SHA-256 of NeXTSTEP 3.2">
+                <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
+              </button>
+            </div>
           </div>
-          <div class="download">
+          <footer class="card__foot">
             <a class="button" href="systems/nextstep-3.2.7z" download data-umami-event="Download NeXTSTEP 3.2">
               <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
               Download
             </a>
-          </div>
+          </footer>
         </article>
 
-        <article class="card">
-          <h4 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
-            NEXTSTEP 3.3
-          </h4>
-          <p class="card__text">nextstep-3.3.7z, 58.4 MB</p>
-          <div class="codebox">
-            <code class="codebox__code codebox__code--wraps" id="sha256-nextstep-3.3">d2e4fb901b60db2be0ec9644673320003d71e998aea4518585c14b0e7a123fbe</code>
-            <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-nextstep-3.3" data-umami-event="Copy SHA-256 of NEXTSTEP 3.3">
-              <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
-            </button>
+        <article class="card card--parts">
+          <header class="card__head">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
+              NEXTSTEP 3.3
+            </h4>
+          </header>
+          <div class="card__body">
+            <p class="card__text">nextstep-3.3.7z, 58.4 MB</p>
+            <div class="codebox">
+              <code class="codebox__code codebox__code--truncated" id="sha256-nextstep-3.3" title="d2e4fb901b60db2be0ec9644673320003d71e998aea4518585c14b0e7a123fbe">d2e4fb901b60db2be0ec9644673320003d71e998aea4518585c14b0e7a123fbe</code>
+              <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-nextstep-3.3" data-umami-event="Copy SHA-256 of NEXTSTEP 3.3">
+                <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
+              </button>
+            </div>
           </div>
-          <div class="download">
+          <footer class="card__foot">
             <a class="button" href="systems/nextstep-3.3.7z" download data-umami-event="Download NEXTSTEP 3.3">
               <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
               Download
             </a>
-          </div>
+          </footer>
         </article>
         </div>
       </div>
 
       <div class="card-group">
         <h3 class="card-group__head">
-          <img class="card-group__logo" src="openstep-logo.png" height="64" alt="">
           OPENSTEP Versions
         </h3>
-        <div class="cards cards--rows">
-        <article class="card">
-          <h4 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
-            OPENSTEP 4.0
-          </h4>
-          <p class="card__text">openstep-4.0.7z, 62.5 MB</p>
-          <div class="codebox">
-            <code class="codebox__code codebox__code--wraps" id="sha256-openstep-4.0">1e14834e773b3f21d12cd0ac655f24d994b615cdbab065a00f0f5908a7bcf83b</code>
-            <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-openstep-4.0" data-umami-event="Copy SHA-256 of OPENSTEP 4.0">
-              <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
-            </button>
+        <div class="cards cards--pairs">
+        <article class="card card--parts">
+          <header class="card__head">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
+              OPENSTEP 4.0
+            </h4>
+          </header>
+          <div class="card__body">
+            <p class="card__text">openstep-4.0.7z, 62.5 MB</p>
+            <div class="codebox">
+              <code class="codebox__code codebox__code--truncated" id="sha256-openstep-4.0" title="1e14834e773b3f21d12cd0ac655f24d994b615cdbab065a00f0f5908a7bcf83b">1e14834e773b3f21d12cd0ac655f24d994b615cdbab065a00f0f5908a7bcf83b</code>
+              <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-openstep-4.0" data-umami-event="Copy SHA-256 of OPENSTEP 4.0">
+                <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
+              </button>
+            </div>
           </div>
-          <div class="download">
+          <footer class="card__foot">
             <a class="button" href="systems/openstep-4.0.7z" download data-umami-event="Download OPENSTEP 4.0">
               <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
               Download
             </a>
-          </div>
+          </footer>
         </article>
 
-        <article class="card">
-          <h4 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
-            OPENSTEP 4.2
-          </h4>
-          <p class="card__text">openstep-4.2.7z, 62.5 MB</p>
-          <div class="codebox">
-            <code class="codebox__code codebox__code--wraps" id="sha256-openstep-4.2">5633c850529862d562bc5cec55d5d2676b0760d92ab01ba22dbf09d1127d3ca2</code>
-            <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-openstep-4.2" data-umami-event="Copy SHA-256 of OPENSTEP 4.2">
-              <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
-            </button>
+        <article class="card card--parts">
+          <header class="card__head">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
+              OPENSTEP 4.2
+            </h4>
+          </header>
+          <div class="card__body">
+            <p class="card__text">openstep-4.2.7z, 62.5 MB</p>
+            <div class="codebox">
+              <code class="codebox__code codebox__code--truncated" id="sha256-openstep-4.2" title="5633c850529862d562bc5cec55d5d2676b0760d92ab01ba22dbf09d1127d3ca2">5633c850529862d562bc5cec55d5d2676b0760d92ab01ba22dbf09d1127d3ca2</code>
+              <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="sha256-openstep-4.2" data-umami-event="Copy SHA-256 of OPENSTEP 4.2">
+                <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
+              </button>
+            </div>
           </div>
-          <div class="download">
+          <footer class="card__foot">
             <a class="button" href="systems/openstep-4.2.7z" download data-umami-event="Download OPENSTEP 4.2">
               <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
               Download
             </a>
-          </div>
+          </footer>
         </article>
         </div>
       </div>
@@ -336,6 +361,10 @@
       <a href="https://github.com/phranck/previously/issues" target="_blank" rel="noopener">
         <svg class="icon" aria-hidden="true"><use href="#question"></use></svg>
         Issues
+      </a>
+      <a href="https://nextfiles.previous.li/">
+        <svg class="icon" aria-hidden="true"><use href="#archive"></use></svg>
+        NeXTfiles
       </a>
       <a href="https://previous.nextcommunity.net/" target="_blank" rel="noopener">
         Previous

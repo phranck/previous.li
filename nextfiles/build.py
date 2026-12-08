@@ -58,24 +58,19 @@ CHECKSUM_SUFFIX = ".sha256"
 
 #: The systems the page knows, by the word their archives' names start with,
 #: in the order the page shows them. Each has the name its group is headed
-#: with, the logo above that group, and how its name is written from a version
+#: with and how its name is written from a version
 #: on, newest first: NeXTStep up to 3.0, NeXTSTEP from 3.1 and NEXTSTEP for
 #: 3.3, as https://layered.work/nextstep-naming/ sets them out.
 SYSTEMS = {
     "nextstep": {
         "group": "NeXTSTEP",
-        "logo": "nextstep-logo.png",
         "names": (((3, 3), "NEXTSTEP"), ((3, 1), "NeXTSTEP"), ((0, 0), "NeXTStep")),
     },
     "openstep": {
         "group": "OPENSTEP",
-        "logo": "openstep-logo.png",
         "names": (((0, 0), "OPENSTEP"),),
     },
 }
-
-#: How tall a group's logo is drawn, in CSS pixels; its width follows its own shape.
-LOGO_HEIGHT = 64
 
 #: Bytes in the megabyte a download is measured in, as browsers and site/site.js count it.
 BYTES_PER_MEGABYTE = 1000 * 1000
@@ -238,36 +233,41 @@ def structured_data(archives):
 
 
 def card(archive, size, digest):
-    """@returns str - The card of one archive: its system, file name and size,
-    its SHA-256 in a code box with a Copy button, and its Download button."""
+    """@returns str - The card of one archive, in parts: its system in the head,
+    its file name, size and SHA-256 with a Copy button in the body, and its
+    Download button in the foot."""
     code_id = "sha256-" + archive.removesuffix(ARCHIVE_SUFFIX)
     megabytes = size / BYTES_PER_MEGABYTE
     name = html.escape(archive)
     system = html.escape(system_name(archive))
-    return f"""        <article class="card">
-          <h4 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
-            {system}
-          </h4>
-          <p class="card__text">{name}, {megabytes:.1f} MB</p>
-          <div class="codebox">
-            <code class="codebox__code codebox__code--wraps" id="{code_id}">{digest}</code>
-            <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="{code_id}" data-umami-event="Copy SHA-256 of {system}">
-              <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
-            </button>
+    return f"""        <article class="card card--parts">
+          <header class="card__head">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg>
+              {system}
+            </h4>
+          </header>
+          <div class="card__body">
+            <p class="card__text">{name}, {megabytes:.1f} MB</p>
+            <div class="codebox">
+              <code class="codebox__code codebox__code--truncated" id="{code_id}" title="{digest}">{digest}</code>
+              <button class="codebox__copy" type="button" aria-label="Copy the SHA-256" data-copy="{code_id}" data-umami-event="Copy SHA-256 of {system}">
+                <svg class="icon" aria-hidden="true"><use href="#copy"></use></svg>
+              </button>
+            </div>
           </div>
-          <div class="download">
+          <footer class="card__foot">
             <a class="button" href="{ARCHIVE_FOLDER}{name}" download data-umami-event="Download {system}">
               <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
               Download
             </a>
-          </div>
+          </footer>
         </article>"""
 
 
 def group(word, archives):
-    """@returns str - One system's cards under its logo and a heading that names
-    its versions.
+    """@returns str - One system's cards under a heading that names its
+    versions.
 
     @param word - The system's key in SYSTEMS.
     @param archives - What archives_in returns, for this system only.
@@ -276,10 +276,9 @@ def group(word, archives):
     cards = "\n\n".join(card(*archive) for archive in archives)
     return f"""      <div class="card-group">
         <h3 class="card-group__head">
-          <img class="card-group__logo" src="{system["logo"]}" height="{LOGO_HEIGHT}" alt="">
           {system["group"]} Versions
         </h3>
-        <div class="cards cards--rows">
+        <div class="cards cards--pairs">
 {cards}
         </div>
       </div>"""
