@@ -1,6 +1,12 @@
-# Publishes the site to GitHub Pages on every push to main. The mirror workflow
-# starts it as well once it has committed a new copy of the archive, because a
-# push made with the workflow token starts no other workflow.
+# Publishes the site to the folder website of the webspace on every push to
+# main. The mirror workflow starts it as well once it has committed a new copy
+# of the archive, because a push made with the workflow token starts no other
+# workflow.
+#
+# The upload goes over SFTP with the secrets the archive page uses, because one
+# SFTP user holds both folders, and it accepts only the host keys in
+# nextfiles/known_hosts. It mirrors the site, so a file main no longer has is
+# deleted from the folder as well.
 
 name: Publish
 
@@ -12,26 +18,17 @@ on:
 permissions:
   contents: read
 
-# Two publishes at once would race on the same site, and cancelling one half way
-# would throw away a deployment that was nearly done, so they queue.
+# Two publishes at once would race on the same folder, and cancelling one half
+# way would leave it half written, so they queue.
 concurrency:
-  group: pages
+  group: publish
   cancel-in-progress: false
 
 jobs:
   publish:
-    name: Publish to GitHub Pages
+    name: Publish to the webspace
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # deploy-pages needs both to deploy, and the github-pages environment only
-    # takes a deployment from main.
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -43,16 +40,30 @@ jobs:
           site="$RUNNER_TEMP/site"
           rm -rf "$site" && mkdir -p "$site"
           tar \
-            --exclude=./.git --exclude=./.github --exclude=./CNAME --exclude=./.nojekyll \
+            --exclude=./.git --exclude=./.github \
             --exclude=./.gitignore --exclude=./.python-version \
             -cf - . | tar -xf - -C "$site"
 
-      # The assembly has already left out what the site does not serve, so the
-      # hidden files it kept stay in.
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: ${{ runner.temp }}/site
-          include-hidden-files: true
+      - name: Trust the host's keys
+        run: install -D -m 600 nextfiles/known_hosts ~/.ssh/known_hosts
 
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Install lftp
+        run: sudo apt-get install --yes --no-install-recommends lftp
+
+      # lftp hands the password to ssh, which checks the host against the
+      # trusted keys and refuses any other.
+      - name: Upload the site
+        env:
+          SITE_FOLDER: website
+          FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
+          FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          lftp --env-password -u "$FTP_USER" "$FTP_URL" -e "
+            set cmd:fail-exit yes;
+            set sftp:auto-confirm no;
+            set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes';
+            mirror --reverse --delete --no-perms --parallel=4 '$RUNNER_TEMP/site/' '$SITE_FOLDER/';
+            quit
+          "

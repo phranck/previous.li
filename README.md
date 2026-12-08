@@ -1,7 +1,7 @@
 <div align="center">
 
 [![website](https://img.shields.io/website?url=https%3A%2F%2Fprevious.li&style=flat&up_color=e53935&label=website)](https://previous.li/)
-[![deploy](https://img.shields.io/github/deployments/phranck/previous.li/github-pages?style=flat&color=fb8c00&label=deploy)](https://github.com/phranck/previous.li/deployments)
+[![deploy](https://img.shields.io/github/actions/workflow/status/phranck/previous.li/publish.yml?branch=main&style=flat&color=fb8c00&label=deploy)](https://github.com/phranck/previous.li/actions/workflows/publish.yml)
 [![license](https://img.shields.io/github/license/phranck/previous.li?style=flat&color=f9a825)](https://layered.mit-license.org)
 [![last commit](https://img.shields.io/github/last-commit/phranck/previous.li?style=flat&color=43a047&label=last%20commit)](https://github.com/phranck/previous.li/commits/main)
 [![code size](https://img.shields.io/github/languages/code-size/phranck/previous.li?style=flat&color=1e88e5&label=code%20size)](https://github.com/phranck/previous.li)
@@ -17,13 +17,15 @@ The website for [Previously](https://github.com/phranck/previously), a Raspberry
 
 There is no build step. Open `index.html` and it is the page.
 
+The workflow `Publish` uploads the repository into the folder `website` of the webspace whenever main changes, over SFTP with the same secrets and host keys as the page of system archives below. It deletes there what main no longer has. `.htaccess` lets nextfiles.previous.li load the fonts, stylesheets and scripts.
+
 Every file the page loads is named with a stamp of its content, such as `site/site.css?v=1a2b3c4d`. After changing one of them, run `python3 site/stamp.py` and commit what it changes. The `Stamps` check fails a pull request whose stamps no longer match their files.
 
 `promo/` is the source of a 32 second film about Previously, with sound. [Its README](promo/README.md) says how the film is made. The page plays a copy of it from `site/film/`, which `site/film.py` makes out of the render.
 
 ## The copy of the Window Maker Live archive
 
-Previously installs the emulator Previous from the [Window Maker Live](https://wmlive.sourceforge.net/) archive at `wmlive.rumbero.org`. Some networks cannot reach that server, so `apt/wmlive/` holds a copy that Previously falls back to. GitHub Pages serves it at `https://previous.li/apt/wmlive/`.
+Previously installs the emulator Previous from the [Window Maker Live](https://wmlive.sourceforge.net/) archive at `wmlive.rumbero.org`. Some networks cannot reach that server, so `apt/wmlive/` holds a copy that Previously falls back to. The site serves it at `https://previous.li/apt/wmlive/`.
 
 The copy holds the suite `wmlive-trixie` with its signed files and its arm64 index files byte for byte, and every arm64 package of `previous` its index names. That is all a Pi asks for. Because the files are identical, the archive's own signature covers them, and apt treats the copy as the same archive.
 

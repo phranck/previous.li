@@ -1,0 +1,6 @@
+# nextfiles.previous.li loads this site's fonts, stylesheets and scripts from
+# another host, and a browser uses a font from another host only when its
+# response allows it.
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+</IfModule>
