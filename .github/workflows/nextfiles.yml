@@ -54,7 +54,9 @@ jobs:
       # redirect back to it.
       - name: Upload the page
         env:
-          SITE_FOLDER: /NeXTfiles
+          # The SFTP login starts in the webspace, which is not the server's
+          # root, so the folder is named from there.
+          SITE_FOLDER: /~/NeXTfiles
           FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
           FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
           FTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
