@@ -49,8 +49,8 @@ class PageTest(unittest.TestCase):
         self.assertEqual(used - defined, set())
 
     def test_groups_the_systems_under_their_logos(self):
-        nextstep = self.page.index('<img class="card-group__logo" src="nextstep-logo.svg"')
-        openstep = self.page.index('<img class="card-group__logo" src="next-logo.svg"')
+        nextstep = self.page.index('<img class="card-group__logo" src="nextstep-logo.png"')
+        openstep = self.page.index('<img class="card-group__logo" src="openstep-logo.png"')
         self.assertLess(nextstep, self.page.index("NEXTSTEP 3.3\n          </h4>"))
         self.assertLess(self.page.index("NEXTSTEP 3.3\n          </h4>"), openstep)
         self.assertLess(openstep, self.page.index("OPENSTEP 4.2\n          </h4>"))
