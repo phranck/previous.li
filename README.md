@@ -37,7 +37,7 @@ nextfiles.previous.li holds the NeXTSTEP and OPENSTEP archives Previously instal
 python3 nextfiles/build.py <folder of archives>
 ```
 
-The page takes its stylesheets, fonts, wordmark and foot from `index.html` and its icons from `site/icons.svg`, so run it again after `site/stamp.py` has changed a stamp. `nextfiles/systems/index.php` sends whoever opens `systems/` back to the page. The workflow `Archive page` tests the builder and uploads both files over SFTP whenever they change on main. It accepts only the host keys in `nextfiles/known_hosts`. It reads the secrets `NEXTFILES_FTP_URL`, `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`.
+The page takes its stylesheets, fonts, wordmark and foot from `index.html` and its icons from `site/icons.svg`, so run it again after `site/stamp.py` has changed a stamp. `nextfiles/systems/index.php` sends whoever opens `systems/` back to the page. The workflow `Archive page` tests the builder and uploads both files over SFTP whenever they change on main. It accepts only the host keys in `nextfiles/known_hosts`. It reads the secrets `NEXTFILES_FTP_URL` (`sftp://<host>`), `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`, and uploads into the folder `/NeXTfiles`, which the subdomain serves.
 
 ## License
 

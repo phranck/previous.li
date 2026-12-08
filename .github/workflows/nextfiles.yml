@@ -3,11 +3,12 @@
 #
 # The upload goes over SFTP and reads three secrets of this repository, which
 # only the owner sets:
-#   NEXTFILES_FTP_URL       sftp://<host>/<folder the subdomain serves>/
+#   NEXTFILES_FTP_URL       sftp://<host>
 #   NEXTFILES_FTP_USER      the SFTP user
 #   NEXTFILES_FTP_PASSWORD  its password
-# It accepts only the host keys in nextfiles/known_hosts, so the password goes
-# to no other server.
+# The folder the subdomain serves is SITE_FOLDER below. The upload accepts
+# only the host keys in nextfiles/known_hosts, so the password goes to no
+# other server.
 
 name: Archive page
 
@@ -53,11 +54,12 @@ jobs:
       # redirect back to it.
       - name: Upload the page
         env:
+          SITE_FOLDER: /NeXTfiles
           FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
           FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
           FTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
         run: >-
           curl --fail --show-error --silent --ftp-create-dirs
           --user "$FTP_USER:$FTP_PASSWORD"
-          --upload-file nextfiles/index.html "${FTP_URL%/}/index.html"
-          --upload-file nextfiles/systems/index.php "${FTP_URL%/}/systems/index.php"
+          --upload-file nextfiles/index.html "${FTP_URL%/}$SITE_FOLDER/index.html"
+          --upload-file nextfiles/systems/index.php "${FTP_URL%/}$SITE_FOLDER/systems/index.php"
