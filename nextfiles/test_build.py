@@ -48,12 +48,12 @@ class PageTest(unittest.TestCase):
         self.assertTrue(used)
         self.assertEqual(used - defined, set())
 
-    def test_groups_the_systems_under_their_logos(self):
-        nextstep = self.page.index('<img class="card-group__logo" src="nextstep-logo.png"')
-        openstep = self.page.index('<img class="card-group__logo" src="openstep-logo.png"')
-        self.assertLess(nextstep, self.page.index("NEXTSTEP 3.3\n          </h4>"))
-        self.assertLess(self.page.index("NEXTSTEP 3.3\n          </h4>"), openstep)
-        self.assertLess(openstep, self.page.index("OPENSTEP 4.2\n          </h4>"))
+    def test_groups_the_systems_under_their_headings(self):
+        nextstep = self.page.index("NeXTSTEP Versions\n        </h3>")
+        openstep = self.page.index("OPENSTEP Versions\n        </h3>")
+        self.assertLess(nextstep, self.page.index("NEXTSTEP 3.3\n            </h4>"))
+        self.assertLess(self.page.index("NEXTSTEP 3.3\n            </h4>"), openstep)
+        self.assertLess(openstep, self.page.index("OPENSTEP 4.2\n            </h4>"))
         self.assertIn("NeXTSTEP Versions\n        </h3>", self.page)
         self.assertIn("OPENSTEP Versions\n        </h3>", self.page)
 

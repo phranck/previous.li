@@ -107,6 +107,10 @@
      lighter than the section, so the window keeps its edge beside the row and
      the rows stay quiet. */
   --paper-stripe: color-mix(in oklab, var(--paper-sunk) 80%, var(--paper-raised));
+  /* The head and foot of a card in parts. They lie two fifths of the way from
+     the card's sunk shade to the raised one, so they read as the card's own
+     bars, lighter than its body and darker than an open answer. */
+  --paper-card-bar: color-mix(in oklab, var(--paper-sunk) 60%, var(--paper-raised));
   --ink: #f2f2f6;
   --ink-soft: #a6a6b4;
   --rule: #2c2c38;
@@ -725,14 +729,6 @@ kbd {
   );
 }
 
-/* One to a row, for cards whose code box holds a line as long as a SHA-256,
-   which a card half the row wide cuts off. The column may shrink below that
-   line, which then scrolls inside its code box, because a plain 1fr is never
-   narrower than the line and pushes the page past a narrow window. */
-.cards--rows {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 /* A run of cards under a heading of its own, such as the versions of one
    system. Groups stand four times as far apart as the cards inside them, so
    each reads as one block. */
@@ -740,13 +736,10 @@ kbd {
   margin-top: var(--space-12);
 }
 
-/* The heading takes the inset a section's head takes above cards, with the
-   group's logo in front of its name. It is set larger than the titles of the
-   cards it heads, because it names all of them. */
+/* The heading takes the inset a section's head takes above cards. It is set
+   larger than the titles of the cards it heads, because it names all of
+   them. */
 .card-group__head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
   margin-bottom: var(--space-3);
   padding-inline-start: var(--card-text-inset);
   font-size: var(--text-2xl);
@@ -757,20 +750,24 @@ kbd {
    NEXTSTEP and NeXTStep alike, and their spelling is the point. */
 .card-group .card__title {
   font-family: var(--font);
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
-/* A group's logo is drawn black on white and keeps its white, as a square
-   plate with the corners of a control, at the height the markup gives it. The
-   logo fits inside with a little white around it. */
-.card-group__logo {
-  flex: none;
-  width: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  padding: calc(var(--step) / 2);
-  background: var(--next-white);
-  border-radius: var(--control-radius);
+/* A code box in a card's body sits at a line of three steps rather than
+   four, so it stays a line inside the card rather than a bar across it. */
+.card__body .codebox {
+  padding-block: calc(var(--step) / 2);
+}
+
+.card__body .codebox__code {
+  line-height: calc(var(--step) * 3);
+}
+
+.card__body .codebox__copy {
+  width: calc(var(--step) * 3);
+  height: calc(var(--step) * 3);
+  font-size: var(--text-base);
 }
 
 /* Cards lie on the page's own shade, so they take the sunk one, which is the
@@ -789,6 +786,48 @@ kbd {
 /* A card's glyph stands in front of its title, in the accent, the way the
    kicker's glyph stands in front of a section's name. A title that wraps keeps
    the glyph beside its first line. */
+/* A card in parts: a head with its title, a body with what it holds, and a
+   foot with what it hands the reader to do. The card gives up its own padding
+   to its parts, so the head and foot reach its edges, and each part is set
+   apart from the next by a rule. Each part is padded alike on all four
+   sides, which is less than a card without parts keeps, so the three parts
+   together stay about as tall as one such card. */
+.card--parts {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.card__head,
+.card__body,
+.card__foot {
+  padding: var(--space-2);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.card__head,
+.card__foot {
+  background: var(--paper-card-bar);
+}
+
+.card__head {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The foot holds its controls at the end of the line, where a dialog keeps
+   the button that finishes it. */
+.card__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  border-top: 1px solid var(--rule);
+}
+
 .card__title {
   display: flex;
   align-items: flex-start;
@@ -1023,12 +1062,12 @@ kbd {
   line-height: calc(var(--step) * 4);
 }
 
-/* A value read by eye, such as a checksum, breaks onto further lines where the
-   box is too narrow for it, because a part scrolled out of sight cannot be
-   compared. It has no spaces, so it breaks between any two characters. */
-.codebox__code--wraps {
-  white-space: normal;
-  overflow-wrap: anywhere;
+/* A value too long for its box, such as a checksum, ends in an ellipsis where
+   the box ends rather than scrolling, so a reader sees that there is more. The
+   Copy button takes all of it, and its title shows all of it. */
+.codebox__code--truncated {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* The shell's own prompt, shown but never copied. */
