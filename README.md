@@ -29,6 +29,16 @@ The copy holds the suite `wmlive-trixie` with its signed files and its arm64 ind
 
 `mirror/copy_wmlive.py` makes the copy. It checks the signature against the archive's key in `mirror/wmlive.rumbero.org.asc` and refuses any other key. It checks every file against the SHA-256 in the index, and it writes nothing unless everything checks out. The workflow `Mirror Window Maker Live` runs it every six hours and commits what changed.
 
+## The page of system archives
+
+nextfiles.previous.li holds the NeXTSTEP and OPENSTEP archives Previously installs, each `<name>.7z` with its `<name>.7z.sha256` beside it. Its page lists every archive with its size and SHA-256, and downloads each one on its own. `nextfiles/build.py` writes that page from the folder that is uploaded, after checking every archive against its checksum:
+
+```bash
+python3 nextfiles/build.py <folder of archives>
+```
+
+The page takes its stylesheets, fonts, wordmark and foot from `index.html` and its icons from `site/icons.svg`, so run it again after `site/stamp.py` has changed a stamp. The workflow `Archive page` tests the builder and uploads `nextfiles/index.html` over FTP with TLS whenever it changes on main. It reads the secrets `NEXTFILES_FTP_URL`, `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`.
+
 ## License
 
 This repository has been published under the [MIT](https://layered.mit-license.org) license.

@@ -724,6 +724,14 @@ kbd {
   );
 }
 
+/* One to a row, for cards whose code box holds a line as long as a SHA-256,
+   which a card half the row wide cuts off. The column may shrink below that
+   line, which then scrolls inside its code box, because a plain 1fr is never
+   narrower than the line and pushes the page past a narrow window. */
+.cards--rows {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* Cards lie on the page's own shade, so they take the sunk one, which is the
    lighter of the two. */
 .card {
@@ -972,6 +980,14 @@ kbd {
   overflow-x: auto;
   white-space: pre;
   line-height: calc(var(--step) * 4);
+}
+
+/* A value read by eye, such as a checksum, breaks onto further lines where the
+   box is too narrow for it, because a part scrolled out of sight cannot be
+   compared. It has no spaces, so it breaks between any two characters. */
+.codebox__code--wraps {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* The shell's own prompt, shown but never copied. */
