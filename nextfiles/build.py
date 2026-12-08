@@ -84,8 +84,11 @@ PREVIEW_TAG = re.compile(
     r'|<meta name="twitter:(?:card|image)"[^>]*>'
 )
 
-#: The Umami script tag of index.html, split around the host it counts.
-UMAMI_SCRIPT = re.compile(r'(<script defer src="https://umami\.[^"]*"[^>]*data-domains=")([^"]*)("></script>)')
+#: The Umami website that counts this page, apart from previous.li's own.
+UMAMI_WEBSITE_ID = "5219fdbc-8799-4348-acb6-a13b05c8f6d2"
+
+#: Where index.html loads Umami's script from, which this page loads as well.
+UMAMI_SCRIPT_ADDRESS = re.compile(r'<script defer src="(https://umami\.[^"]*)"')
 
 #: The wordmark in the bar of index.html.
 WORDMARK = re.compile(r'<a class="wordmark".*?</a>', re.DOTALL)
@@ -244,10 +247,14 @@ def page(site, sprite, archives):
     """
     head_tags = "\n".join(from_the_site(tag) for tag in HEAD_TAG.findall(site))
     preview_tags = "\n".join(PREVIEW_TAG.findall(site))
-    umami = UMAMI_SCRIPT.search(site)
+    umami = UMAMI_SCRIPT_ADDRESS.search(site)
     if not umami:
         raise ValueError("index.html has no Umami script tag")
-    umami_script = umami.group(1) + PAGE_ADDRESS.removeprefix("https://").rstrip("/") + umami.group(3)
+    host = PAGE_ADDRESS.removeprefix("https://").rstrip("/")
+    umami_script = (
+        f'<script defer src="{umami.group(1)}" data-website-id="{UMAMI_WEBSITE_ID}" '
+        f'data-domains="{host}"></script>'
+    )
     wordmark = from_the_site(one(WORDMARK, site, "wordmark")).replace('href="#top"', f'href="{SITE_ADDRESS}"', 1)
     foot = from_the_site(one(FOOT, site, "foot"))
     copy_script = from_the_site(one(COPY_SCRIPT, site, "script tag for site/copy.js"))

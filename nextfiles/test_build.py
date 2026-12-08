@@ -62,6 +62,7 @@ class PageTest(unittest.TestCase):
 
     def test_counts_its_visits_under_its_own_host(self):
         self.assertIn('src="https://umami.layered.work/script.js"', self.page)
+        self.assertIn('data-website-id="5219fdbc-8799-4348-acb6-a13b05c8f6d2"', self.page)
         self.assertIn('data-domains="nextfiles.previous.li"', self.page)
         self.assertIn('data-umami-event="Download NeXTSTEP 3.3"', self.page)
 
