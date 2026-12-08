@@ -3,10 +3,15 @@
 # of the archive, because a push made with the workflow token starts no other
 # workflow.
 #
-# The upload goes over SFTP with the secrets the archive page uses, because one
-# SFTP user holds both folders, and it accepts only the host keys in
-# nextfiles/known_hosts. It mirrors the site, so a file main no longer has is
-# deleted from the folder as well.
+# The upload goes over SFTP and reads three secrets of this repository, which
+# only the owner sets:
+#   NEXTFILES_FTP_URL       sftp://<host>
+#   NEXTFILES_FTP_USER      the SFTP user, whose home holds the folder website
+#   NEXTFILES_FTP_PASSWORD  its password
+# It accepts only the host keys in .github/known_hosts, so the password goes to
+# no other server. It mirrors the site, so a file main no longer has is deleted
+# from the folder as well, except the system archives in nextfiles/systems/,
+# which are uploaded by hand and are not in the repository.
 
 name: Publish
 
@@ -45,7 +50,7 @@ jobs:
             -cf - . | tar -xf - -C "$site"
 
       - name: Trust the host's keys
-        run: install -D -m 600 nextfiles/known_hosts ~/.ssh/known_hosts
+        run: install -D -m 600 .github/known_hosts ~/.ssh/known_hosts
 
       - name: Install lftp
         run: sudo apt-get install --yes --no-install-recommends lftp
@@ -55,6 +60,9 @@ jobs:
       - name: Upload the site
         env:
           SITE_FOLDER: website
+          # The archives and their checksums, which the mirror neither uploads
+          # nor deletes.
+          ARCHIVES: '^nextfiles/systems/[^/]+\.7z(\.sha256)?$'
           FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
           FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
           LFTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
@@ -64,6 +72,6 @@ jobs:
             set cmd:fail-exit yes;
             set sftp:auto-confirm no;
             set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes';
-            mirror --reverse --delete --no-perms --parallel=4 '$RUNNER_TEMP/site/' '$SITE_FOLDER/';
+            mirror --reverse --delete --no-perms --parallel=4 --exclude '$ARCHIVES' '$RUNNER_TEMP/site/' '$SITE_FOLDER/';
             quit
           "

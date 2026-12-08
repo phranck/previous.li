@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- One page, so one entry. install.sh is deliberately absent: it is a program
-     to run rather than a document to index. -->
+<!-- The page and the page of system archives. install.sh is deliberately
+     absent: it is a program to run rather than a document to index, and so are
+     the archives the second page links to. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://previous.li/</loc>
     <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://previous.li/nextfiles/</loc>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>

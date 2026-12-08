@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Writes nextfiles/index.html, the page at https://nextfiles.previous.li/.
+"""Writes nextfiles/index.html, the page at https://previous.li/nextfiles/.
 
-That host holds the system archives Previously installs in its folder systems/,
-each `<name>.7z` with `<name>.7z.sha256` beside it in the format `shasum -a 256 -c` reads. The page
-lists every archive with its size and SHA-256 and downloads each one on its own.
+The folder systems/ beside that page holds the system archives Previously
+installs, each `<name>.7z` with `<name>.7z.sha256` beside it in the format
+`shasum -a 256 -c` reads. The page lists every archive with its size and
+SHA-256 and downloads each one on its own.
 
     python3 nextfiles/build.py <folder>
 
-<folder> is the folder that is uploaded to systems/ on the host. Every archive in it is
+<folder> is the folder that is uploaded to systems/. Every archive in it is
 checked against its .sha256 file first, and nothing is written unless all of
 them match.
 
 The page looks like previous.li because it is made of previous.li: its links
-to the stylesheets, fonts and icons, its wordmark and its foot are taken from
-index.html, with every address of this site made absolute, and the icons it
-uses are copied out of site/icons.svg into the page, because a browser draws
-no symbol that another host's sprite holds.
+to the stylesheets, fonts and scripts, its wordmark and its foot are taken from
+index.html, with every file of the site named from the root, since the page
+lies one folder down. The icons it uses are copied out of site/icons.svg into
+the page, so its own markup names them without the sprite's stamp.
 """
 
 import hashlib
@@ -31,13 +32,17 @@ SITE_PAGE = ROOT / "index.html"
 SPRITE = ROOT / "site" / "icons.svg"
 PAGE = HERE / "index.html"
 
-#: Where previous.li is served, which every address of its files is made relative to.
+#: Where previous.li is served, for what search engines read about the page.
 SITE_ADDRESS = "https://previous.li/"
 
-#: Where the page itself is served.
-PAGE_ADDRESS = "https://nextfiles.previous.li/"
+#: The root of previous.li as the page links to it: the page lies on the same
+#: host, so it names the site's files and sections from there.
+SITE_ROOT = "/"
 
-#: The folder of the host that holds the archives, relative to the page.
+#: Where the page itself is served.
+PAGE_ADDRESS = f"{SITE_ADDRESS}nextfiles/"
+
+#: The folder that holds the archives, relative to the page.
 ARCHIVE_FOLDER = "systems/"
 
 #: The page's title, which search results and link previews show as well.
@@ -132,11 +137,11 @@ def symbol_in(sprite, name):
 
 
 def from_the_site(fragment):
-    """@returns str - A piece of index.html as it reads on another host: every
+    """@returns str - A piece of index.html as it reads one folder down: every
     icon names the page's own sprite, and every other file of previous.li is
-    named by its full address."""
+    named from the root."""
     fragment = SPRITE_USE.sub('href="#', fragment)
-    return SITE_FILE.sub(lambda match: match.group(1) + SITE_ADDRESS + match.group(2), fragment)
+    return SITE_FILE.sub(lambda match: match.group(1) + SITE_ROOT + match.group(2), fragment)
 
 
 def one(pattern, text, what):
@@ -297,12 +302,12 @@ def page(site, sprite, archives):
     umami = UMAMI_SCRIPT_ADDRESS.search(site)
     if not umami:
         raise ValueError("index.html has no Umami script tag")
-    host = PAGE_ADDRESS.removeprefix("https://").rstrip("/")
+    host = SITE_ADDRESS.removeprefix("https://").rstrip("/")
     umami_script = (
         f'<script defer src="{umami.group(1)}" data-website-id="{UMAMI_WEBSITE_ID}" '
         f'data-domains="{host}"></script>'
     )
-    wordmark = from_the_site(one(WORDMARK, site, "wordmark")).replace('href="#top"', f'href="{SITE_ADDRESS}"', 1)
+    wordmark = from_the_site(one(WORDMARK, site, "wordmark")).replace('href="#top"', f'href="{SITE_ROOT}"', 1)
     foot = from_the_site(one(FOOT, site, "foot"))
     copy_script = from_the_site(one(COPY_SCRIPT, site, "script tag for site/copy.js"))
     groups = "\n\n".join(
@@ -315,11 +320,11 @@ def page(site, sprite, archives):
   <div class="measure bar__row">
     {wordmark}
     <nav class="bar__links" aria-label="previous.li">
-      <a href="{SITE_ADDRESS}#what">
+      <a href="{SITE_ROOT}#what">
         <svg class="icon" aria-hidden="true"><use href="#info"></use></svg>
         What it is
       </a>
-      <a href="{SITE_ADDRESS}#install">
+      <a href="{SITE_ROOT}#install">
         <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
         Install
       </a>

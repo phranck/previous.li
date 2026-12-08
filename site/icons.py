@@ -41,7 +41,7 @@ PHOSPHOR = {
     "trash-simple": "taking Previously off the Pi again",
     "question": "the answers to what people ask before the first boot, and their entry in the bar",
     "caret-circle-double-down": "opens the answer under a question, and turns while it is open",
-    "archive": "the page of system archives on nextfiles.previous.li",
+    "archive": "the page of system archives under nextfiles/",
     "arrow-square-out": "a link leaving this page",
     "play": "starts the film",
     "pause": "stops the film where it is",

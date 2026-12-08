@@ -17,7 +17,7 @@ The website for [Previously](https://github.com/phranck/previously), a Raspberry
 
 There is no build step. Open `index.html` and it is the page.
 
-The workflow `Publish` uploads the repository into the folder `website` of the webspace whenever main changes, over SFTP with the same secrets and host keys as the page of system archives below. It deletes there what main no longer has. `.htaccess` lets nextfiles.previous.li load the fonts, stylesheets and scripts.
+The workflow `Publish` uploads the repository into the folder `website` of the webspace whenever main changes, over SFTP. It deletes there what main no longer has, except the system archives described below. It accepts only the host keys in `.github/known_hosts`, and it reads the secrets `NEXTFILES_FTP_URL` (`sftp://<host>`), `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`. `.htaccess` makes the webspace hand out `install.sh` as text instead of running it.
 
 Every file the page loads is named with a stamp of its content, such as `site/site.css?v=1a2b3c4d`. After changing one of them, run `python3 site/stamp.py` and commit what it changes. The `Stamps` check fails a pull request whose stamps no longer match their files.
 
@@ -33,13 +33,13 @@ The copy holds the suite `wmlive-trixie` with its signed files and its arm64 ind
 
 ## The page of system archives
 
-nextfiles.previous.li holds the NeXTSTEP and OPENSTEP archives Previously installs in its folder `systems/`, each `<name>.7z` with its `<name>.7z.sha256` beside it. Its page lists every archive with its size and SHA-256, and downloads each one on its own. `nextfiles/build.py` writes that page from the folder that is uploaded to `systems/`, after checking every archive against its checksum:
+`https://previous.li/nextfiles/systems/` holds the NeXTSTEP and OPENSTEP archives Previously installs, each `<name>.7z` with its `<name>.7z.sha256` beside it. They are uploaded by hand into `website/nextfiles/systems/` and are not in the repository. The page at `https://previous.li/nextfiles/` lists every archive with its size and SHA-256, and downloads each one on its own. `nextfiles/build.py` writes that page from the folder of archives, after checking every archive against its checksum:
 
 ```bash
 python3 nextfiles/build.py <folder of archives>
 ```
 
-The page takes its stylesheets, fonts, wordmark and foot from `index.html` and its icons from `site/icons.svg`, so run it again after `site/stamp.py` has changed a stamp. `nextfiles/systems/index.php` sends whoever opens `systems/` back to the page, and `nextfiles/robots.txt` and `nextfiles/sitemap.xml` are the host's own. The workflow `Archive page` tests the builder and uploads these files over SFTP whenever they change on main. It accepts only the host keys in `nextfiles/known_hosts`. It reads the secrets `NEXTFILES_FTP_URL` (`sftp://<host>`), `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`. It uploads into the folder `nextfiles` of the SFTP user's home, which is the folder the subdomain serves.
+The page takes its stylesheets, fonts, wordmark and foot from `index.html` and its icons from `site/icons.svg`, so run it again after `site/stamp.py` has changed a stamp. `nextfiles/systems/index.php` sends whoever opens `systems/` back to the page. The workflow `Archive page` tests the builder, and `Publish` uploads the page with the rest of the site.
 
 ## License
 

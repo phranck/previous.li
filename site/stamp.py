@@ -55,11 +55,14 @@ def stamped(address, base):
       stamp and a fragment.
     @param base - pathlib.Path of the folder the address is relative to.
     @returns str, the address with a current stamp before any fragment, or
-      unchanged where it names no file of this site.
+      unchanged where it names no file of this site. An address ending in a
+      slash names a page, such as /nextfiles/, which the server answers with
+      that folder's index, so it is a link to follow rather than a file to
+      stamp.
     @raises FileNotFoundError where it names a file that is not there, because
       that is a broken page rather than an address to leave as it is.
     """
-    if not address or NOT_A_FILE_HERE.match(address):
+    if not address or NOT_A_FILE_HERE.match(address) or address.endswith("/"):
         return address
     path, hash_sign, fragment = address.partition("#")
     path = STAMP.sub("", path)
