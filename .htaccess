@@ -4,3 +4,14 @@
   SetHandler default-handler
   ForceType "text/plain; charset=utf-8"
 </FilesMatch>
+
+# A browser keeps a file for ten minutes and then asks again. A file named
+# with the stamp site/stamp.py writes, such as site/site.css?v=1a2b3c4d,
+# changes its address whenever it changes, so that address is kept for a year
+# and never asked about again.
+<IfModule mod_headers.c>
+  Header set Cache-Control "max-age=600"
+  <If "%{QUERY_STRING} =~ /^v=[0-9a-f]{8}$/">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
