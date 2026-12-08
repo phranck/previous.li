@@ -329,7 +329,7 @@ def page(site, sprite, archives):
 
 <main id="top">
 
-  <section class="section">
+  <section class="section section--sunk">
     <div class="measure">
       <div class="section__head">
         <p class="section__kicker">

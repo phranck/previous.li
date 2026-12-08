@@ -107,10 +107,12 @@
      lighter than the section, so the window keeps its edge beside the row and
      the rows stay quiet. */
   --paper-stripe: color-mix(in oklab, var(--paper-sunk) 80%, var(--paper-raised));
-  /* The head and foot of a card in parts. They lie two fifths of the way from
-     the card's sunk shade to the raised one, so they read as the card's own
-     bars, lighter than its body and darker than an open answer. */
-  --paper-card-bar: color-mix(in oklab, var(--paper-sunk) 60%, var(--paper-raised));
+  /* A card in parts lies on a sunk section, so its body is lifted about a
+     third of the way from that section's shade to the raised one, and its head
+     and foot about two thirds, so the three read as one card a step above the
+     page. */
+  --paper-card-body: color-mix(in oklab, var(--paper-sunk) 65%, var(--paper-raised));
+  --paper-card-bar: color-mix(in oklab, var(--paper-sunk) 30%, var(--paper-raised));
   --ink: #f2f2f6;
   --ink-soft: #a6a6b4;
   --rule: #2c2c38;
@@ -157,11 +159,17 @@
   --card-padding: var(--space-3);
   --card-text-inset: calc(var(--card-radius) / 2);
   --card-inner-radius: max(calc(var(--card-radius) - var(--card-padding)), 0px);
+  /* The line around a card, which stands between its outer edge and whatever
+     it holds. */
+  --card-border-width: 1px;
   /* The least a card is wide before its row gives up a column. */
   --card-min-width: 280px;
 
   /* A control is not a card and takes none of a card's arithmetic. */
   --control-radius: 12px;
+  /* Text standing directly above a control begins where the control's corner
+     gives way to its straight edge, half its radius in. */
+  --control-text-inset: calc(var(--control-radius) / 2);
   /* A button that stands inside a window or a code box is smaller than the
      controls around it, so its corner is tighter as well. */
   --button-radius: calc(var(--control-radius) - 4px);
@@ -239,6 +247,9 @@
   --shadow-float-near: rgb(0 0 0 / 50%);
   --shadow-float-far: rgb(0 0 0 / 45%);
   --shadow-card: 0 1px 2px var(--shadow-near), 0 8px 24px var(--shadow-far);
+  /* A card's shadow with the far part as dark as a floating window's, for a
+     card that lies on a surface of its own shade. */
+  --shadow-card-raised: 0 1px 2px var(--shadow-near), 0 8px 24px var(--shadow-float-far);
   --shadow-float: 0 2px 4px var(--shadow-float-near), 0 18px 48px var(--shadow-float-far);
   /* A window casts further than a card does, and the one on this page is large
      enough that the card's shadow disappears under it. */
@@ -779,29 +790,40 @@ kbd {
   padding: var(--card-padding);
   border-radius: var(--card-radius);
   background: var(--paper-sunk);
-  border: 1px solid var(--rule);
+  border: var(--card-border-width) solid var(--rule);
   box-shadow: var(--shadow-card);
 }
 
-/* A card's glyph stands in front of its title, in the accent, the way the
-   kicker's glyph stands in front of a section's name. A title that wraps keeps
-   the glyph beside its first line. */
 /* A card in parts: a head with its title, a body with what it holds, and a
    foot with what it hands the reader to do. The card gives up its own padding
    to its parts, so the head and foot reach its edges, and each part is set
-   apart from the next by a rule. Each part is padded alike on all four
-   sides, which is less than a card without parts keeps, so the three parts
-   together stay about as tall as one such card. */
+   apart from the next by a rule. It casts the far shadow a floating window
+   casts, so it stands off the sunk section it lies on. Each part is padded
+   alike on all four sides, which is less than a card without parts keeps, so
+   the three parts together stay about as tall as one such card. */
 .card--parts {
+  /* Its own corner and padding, and the radius of what sits in its corners
+     follows from them, so a control in the foot keeps the corner of a button
+     and lies concentric with the card. Set here rather than inherited,
+     because a custom property computed on the root does not follow an
+     override further down. */
+  --card-radius: 24px;
+  --card-parts-padding: var(--space-2);
+  --card-inner-radius: max(
+    calc(var(--card-radius) - var(--card-border-width) - var(--card-parts-padding)),
+    0px
+  );
   gap: 0;
   padding: 0;
   overflow: hidden;
+  background: var(--paper-card-body);
+  box-shadow: var(--shadow-card-raised);
 }
 
 .card__head,
 .card__body,
 .card__foot {
-  padding: var(--space-2);
+  padding: var(--card-parts-padding);
 }
 
 .card__body {
@@ -810,13 +832,18 @@ kbd {
   gap: var(--space-1);
 }
 
+/* The line above the code box stands over its rounded corner. */
+.card__body .card__text {
+  padding-inline-start: var(--control-text-inset);
+}
+
 .card__head,
 .card__foot {
   background: var(--paper-card-bar);
 }
 
 .card__head {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--card-border-width) solid var(--rule);
 }
 
 /* The foot holds its controls at the end of the line, where a dialog keeps
@@ -825,9 +852,16 @@ kbd {
   display: flex;
   justify-content: flex-end;
   gap: var(--space-1);
-  border-top: 1px solid var(--rule);
+  border-top: var(--card-border-width) solid var(--rule);
 }
 
+.card__foot .button {
+  border-radius: var(--card-inner-radius);
+}
+
+/* A card's glyph stands in front of its title, in the accent, the way the
+   kicker's glyph stands in front of a section's name. A title that wraps keeps
+   the glyph beside its first line. */
 .card__title {
   display: flex;
   align-items: flex-start;
