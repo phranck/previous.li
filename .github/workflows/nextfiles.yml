@@ -1,0 +1,56 @@
+# Tests the builder of the archive page on every pull request, and uploads
+# nextfiles/index.html to nextfiles.previous.li whenever it changes on main.
+#
+# The upload reads three secrets of this repository, which only the owner sets:
+#   NEXTFILES_FTP_URL       ftp://<host>/<folder the subdomain serves>/
+#   NEXTFILES_FTP_USER      the FTP user
+#   NEXTFILES_FTP_PASSWORD  its password
+# It requires TLS, so the password never crosses the network in the clear.
+
+name: Archive page
+
+on:
+  pull_request:
+    paths: [nextfiles/**, index.html, site/**]
+  push:
+    branches: [main]
+    paths: [nextfiles/**, index.html, site/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nextfiles-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Test the builder
+        run: python3 -m unittest discover -s nextfiles
+
+  upload:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Upload the page
+        env:
+          FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
+          FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
+        run: >-
+          curl --fail --show-error --silent --ssl-reqd
+          --user "$FTP_USER:$FTP_PASSWORD"
+          --upload-file nextfiles/index.html
+          "${FTP_URL%/}/index.html"
