@@ -31,7 +31,7 @@ The copy holds the suite `wmlive-trixie` with its signed files and its arm64 ind
 
 ## The page of system archives
 
-nextfiles.previous.li holds the NeXTSTEP and OPENSTEP archives Previously installs, each `<name>.7z` with its `<name>.7z.sha256` beside it. Its page lists every archive with its size and SHA-256, and downloads each one on its own. `nextfiles/build.py` writes that page from the folder that is uploaded, after checking every archive against its checksum:
+nextfiles.previous.li holds the NeXTSTEP and OPENSTEP archives Previously installs in its folder `systems/`, each `<name>.7z` with its `<name>.7z.sha256` beside it. Its page lists every archive with its size and SHA-256, and downloads each one on its own. `nextfiles/build.py` writes that page from the folder that is uploaded to `systems/`, after checking every archive against its checksum:
 
 ```bash
 python3 nextfiles/build.py <folder of archives>

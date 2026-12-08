@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Writes nextfiles/index.html, the page at https://nextfiles.previous.li/.
 
-That host holds the system archives Previously installs, each `<name>.7z` with
-`<name>.7z.sha256` beside it in the format `shasum -a 256 -c` reads. The page
+That host holds the system archives Previously installs in its folder systems/,
+each `<name>.7z` with `<name>.7z.sha256` beside it in the format `shasum -a 256 -c` reads. The page
 lists every archive with its size and SHA-256 and downloads each one on its own.
 
     python3 nextfiles/build.py <folder>
 
-<folder> is the folder that is uploaded to the host. Every archive in it is
+<folder> is the folder that is uploaded to systems/ on the host. Every archive in it is
 checked against its .sha256 file first, and nothing is written unless all of
 them match.
 
@@ -35,6 +35,9 @@ SITE_ADDRESS = "https://previous.li/"
 
 #: Where the page itself is served.
 PAGE_ADDRESS = "https://nextfiles.previous.li/"
+
+#: The folder of the host that holds the archives, relative to the page.
+ARCHIVE_FOLDER = "systems/"
 
 #: What an archive's file name ends in, and what its checksum file adds to that.
 ARCHIVE_SUFFIX = ".7z"
@@ -169,7 +172,7 @@ def card(archive, size, digest):
             </button>
           </div>
           <div class="download">
-            <a class="button" href="{name}" download>
+            <a class="button" href="{ARCHIVE_FOLDER}{name}" download>
               <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
               Download
             </a>
