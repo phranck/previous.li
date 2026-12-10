@@ -800,6 +800,26 @@ kbd {
   border-radius: var(--folder-tab-radius) var(--folder-tab-radius) 0 0;
 }
 
+/* The tab not picked shows its label and glyph dimmed, and at full strength
+   again under the pointer or with the keyboard's focus. The dimming is an
+   opacity rather than a color, so it changes on the compositor alone. Over
+   the tab's own shade, --paper-sunk, it leaves the label as near --ink-soft
+   as an opacity of --ink can come, and the glyph's accent drops by the same
+   share. */
+.folder__tab[aria-selected="false"] {
+  --folder-tab-dim: 0.66;
+}
+
+.folder__tab[aria-selected="false"] > .folder__label,
+.folder__tab[aria-selected="false"] > .icon {
+  opacity: var(--folder-tab-dim);
+}
+
+.folder__tab[aria-selected="false"]:is(:hover, :focus-visible) > .folder__label,
+.folder__tab[aria-selected="false"]:is(:hover, :focus-visible) > .icon {
+  opacity: 1;
+}
+
 /* The first tab stands on the panel's left corner, so that corner is
    square, and the right one keeps the folder's curve. */
 .folder__panel {

@@ -28,10 +28,12 @@ a {
     transform var(--duration) var(--ease);
 }
 
-/* A tab's surface comes and goes by its opacity alone, so a switch is drawn
-   by the compositor. */
+/* A tab's surface, label and glyph come and go by their opacity alone, so a
+   switch is drawn by the compositor. */
 .folder__tab::before,
-.folder__tab::after {
+.folder__tab::after,
+.folder__tab > .folder__label,
+.folder__tab > .icon {
   transition: opacity var(--duration) var(--ease);
 }
 
