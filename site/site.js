@@ -250,29 +250,28 @@ function pageMotion() {
 
 /* --- the version to install -----------------------------------------------
 
-   The cards of the two versions pick which version's install steps the page
-   shows. Without the script each card's button links to its install block,
-   and both blocks stand one under the other. The script makes the cards a row
-   of tabs and hides the block that is not picked, so the page shows one way of
-   installing at a time.
+   The versions are the tabs of a folder whose panel holds their install
+   blocks. Without the script each tab links to its block, and the panel holds
+   both, one under the other. The script makes them tabs and hides the block
+   that is not picked, so the page shows one way of installing at a time.
 
    Each block's id is also the address that picks it, such as #install-bm, so
-   a link elsewhere on the page or from another site opens the section with
-   that version shown. Picking a card writes its address into the location
+   a link elsewhere on the page or from another site opens the folder with
+   that version shown. Picking a tab writes its address into the location
    without moving the page. */
 
-/** The row of version cards. */
+/** The row of tabs. */
 const versionList = document.querySelector("[data-versions]");
 
-/** Each version's card, with the install block it shows, in the page's order. */
-const versions = [...versionList.querySelectorAll(".card")].map((card) => {
-  const link = card.querySelector(".card__foot .button");
-  return { card, link, block: document.getElementById(link.hash.slice(1)), address: link.hash };
-});
+/** The folder the tabs head, whose top a link to a version brings into view. */
+const versionFolder = versionList.closest(".folder");
 
-/** The glyph a card's button shows while its version is picked, and while it is not. */
-const PICKED_GLYPH = "check";
-const UNPICKED_GLYPH = "download-simple";
+/** Each version's tab, with the install block it shows, in the page's order. */
+const versions = [...versionList.querySelectorAll(".folder__tab")].map((tab) => ({
+  tab,
+  block: document.getElementById(tab.hash.slice(1)),
+  address: tab.hash,
+}));
 
 /** Keys that move along a row of tabs, and where each one moves from the current tab. */
 const TAB_MOVES = {
@@ -283,9 +282,9 @@ const TAB_MOVES = {
 };
 
 /**
- * Shows one version's install block and marks its card as picked.
+ * Shows one version's install block and marks its tab as picked.
  *
- * @param {{card: HTMLElement, link: HTMLAnchorElement, block: HTMLElement}} picked The version to show.
+ * @param {{tab: HTMLAnchorElement, block: HTMLElement}} picked The version to show.
  * @param {boolean} fadeIn Whether the block that appears fades in, which it
  *   does whenever somebody picks it rather than the page opening with it.
  */
@@ -293,9 +292,8 @@ function showVersion(picked, fadeIn) {
   for (const version of versions) {
     const isPicked = version === picked;
     const wasHidden = version.block.hidden;
-    version.card.setAttribute("aria-selected", String(isPicked));
-    version.card.tabIndex = isPicked ? 0 : -1;
-    showGlyph(version.link.querySelector("use"), isPicked ? PICKED_GLYPH : UNPICKED_GLYPH);
+    version.tab.setAttribute("aria-selected", String(isPicked));
+    version.tab.tabIndex = isPicked ? 0 : -1;
     version.block.hidden = !isPicked;
     if (isPicked && wasHidden && fadeIn) {
       version.block.animate([{ opacity: 0 }, { opacity: 1 }], pageMotion());
@@ -304,9 +302,9 @@ function showVersion(picked, fadeIn) {
 }
 
 /**
- * Picks a version from its card and keeps its address, without scrolling.
+ * Picks a version from its tab and keeps its address, without scrolling.
  *
- * @param {{card: HTMLElement, address: string}} picked The version picked.
+ * @param {{tab: HTMLAnchorElement, block: HTMLElement, address: string}} picked The version picked.
  */
 function pickVersion(picked) {
   showVersion(picked, true);
@@ -323,27 +321,26 @@ function versionAt(address) {
   return versions.find((version) => version.address === address);
 }
 
-/* The cards become tabs. A tab's contents are read as one, so its name is the
-   card's title and the rest of the card describes it. The button in a card's
-   foot stays as what it looks like, but the whole card takes the click, and a
-   link inside a tab would be a control inside a control. */
+/* The links become tabs. A tab's contents are read as one, so its name is its
+   title and the sentence under the title describes it. The link loses its
+   address, because the tab now picks rather than goes. */
 versionList.setAttribute("role", "tablist");
 versionList.setAttribute("aria-labelledby", "versions-title");
 for (const version of versions) {
-  const { card, link, block } = version;
-  card.setAttribute("role", "tab");
-  card.setAttribute("aria-labelledby", card.querySelector(".card__title").id);
-  card.setAttribute("aria-describedby", card.querySelector(".card__body").id);
-  card.id = `${block.id}-tab`;
-  card.setAttribute("aria-controls", block.id);
-  link.removeAttribute("href");
+  const { tab, block } = version;
+  tab.setAttribute("role", "tab");
+  tab.setAttribute("aria-labelledby", tab.querySelector(".card__title").id);
+  tab.setAttribute("aria-describedby", tab.querySelector(".folder__text").id);
+  tab.id = `${block.id}-tab`;
+  tab.setAttribute("aria-controls", block.id);
+  tab.removeAttribute("href");
   block.setAttribute("role", "tabpanel");
-  block.setAttribute("aria-labelledby", card.id);
-  card.addEventListener("click", () => pickVersion(version));
+  block.setAttribute("aria-labelledby", tab.id);
+  tab.addEventListener("click", () => pickVersion(version));
 }
 
 versionList.addEventListener("keydown", (event) => {
-  const index = versions.findIndex((version) => version.card === document.activeElement);
+  const index = versions.findIndex((version) => version.tab === document.activeElement);
   if (index < 0) {
     return;
   }
@@ -359,12 +356,28 @@ versionList.addEventListener("keydown", (event) => {
   event.preventDefault();
   const next = versions[move(index, versions.length)];
   pickVersion(next);
-  next.card.focus();
+  next.tab.focus();
 });
 
-/* A link to a version's address shows that version and brings its block into
-   view. The browser has already tried to scroll to it by then, and failed
-   where the block was hidden. */
+/**
+ * Gives every block a scroll margin as tall as what stands above it in the
+ * folder, so that arriving at a block shows the tabs above it as well. The
+ * browser scrolls to a block an address names by itself, on opening and again
+ * whenever the layout settles, and this is the one way to have it stop at the
+ * folder. The tabs change their height with the window and the fonts, so the
+ * margin follows them.
+ */
+function keepTabsInView() {
+  const shown = versions.find((version) => !version.block.hidden);
+  const above = shown.block.getBoundingClientRect().top - versionFolder.getBoundingClientRect().top;
+  for (const version of versions) {
+    version.block.style.scrollMarginTop = `${above}px`;
+  }
+}
+
+/* A link to a version's address shows that version and brings it into view.
+   The browser has already tried to scroll to it by then, and failed where the
+   block was hidden. */
 window.addEventListener("hashchange", () => {
   const named = versionAt(location.hash);
   if (named) {
@@ -374,10 +387,10 @@ window.addEventListener("hashchange", () => {
 });
 
 /* The page opens with the version its address names, and otherwise with the
-   first. Hiding the other block moves the named one, so the page is put back
-   in front of it at once. */
+   first. */
 const openingVersion = versionAt(location.hash);
 showVersion(openingVersion ?? versions[0], false);
+new ResizeObserver(keepTabsInView).observe(versionList);
 openingVersion?.block.scrollIntoView({ behavior: "instant" });
 
 /* --- the answers ----------------------------------------------------------

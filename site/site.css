@@ -180,6 +180,13 @@
   --window-radius: var(--control-radius);
   --window-text-inset: calc(var(--window-radius) / 2);
 
+  /* The folder of the versions holds windows, so its corner is a window's
+     corner plus the padding around it, and a window inside lies concentric
+     with it. A heading above it begins half that corner in. */
+  --folder-padding: var(--space-2);
+  --folder-radius: calc(var(--window-radius) + var(--folder-padding));
+  --folder-text-inset: calc(var(--folder-radius) / 2);
+
   /* The corner of a frame around something that runs, the browser window and
      the film alike, so the two pictures of the running thing read as one
      kind. */
@@ -502,6 +509,10 @@ kbd {
   padding-inline-start: var(--card-text-inset);
 }
 
+.section:has(.folder) .section__head {
+  padding-inline-start: var(--folder-text-inset);
+}
+
 /* The same glyph the bar carries for this section, so the entry a reader
    followed and the section they arrive in name themselves the same way. */
 .section__kicker {
@@ -613,8 +624,7 @@ kbd {
 /* --- the install block --------------------------------------------------- */
 
 /* The ways onto a Pi, one above the other, so each is read whole before the
-   other begins. They take the whole column, as the cards of the versions above
-   them do, so both begin at the same edge. */
+   other begins. They take the whole width of the folder's panel. */
 .ways {
   display: grid;
   gap: var(--space-6);
@@ -646,9 +656,117 @@ kbd {
 }
 
 /* The first group of answers follows the section's head, which keeps its own
-   distance already. */
-.section__head + .version {
+   distance already. In the folder a version begins at the panel's padding
+   when it is the first, and always once the panel shows one at a time. */
+.section__head + .version,
+.folder__panel > .version:first-child,
+.folder__panel > [role="tabpanel"] {
   margin-top: 0;
+}
+
+/* What a version is, at the top of its install block: a sentence, and the
+   same facts in the same order as the other version's, so switching between
+   the two compares them row by row. */
+.version__about {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.version__text {
+  padding-inline-start: var(--window-text-inset);
+  color: var(--ink-soft);
+}
+
+/* --- the folder of the versions ------------------------------------------ */
+
+/* The versions are the tabs of one folder, and its panel holds the install
+   block of the version picked. Without site.js the tabs link to the blocks,
+   and the panel holds both. With it they are tabs: the one picked takes the
+   panel's surface and covers the panel's top line, so tab and panel read as
+   one sheet. The other lies behind, on the section's own shade, with the
+   panel's line under it. */
+.folder__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+/* Each tab is positioned, so it paints over the panel's top line. The one
+   picked reaches one border's width further down and covers that line. */
+.folder__tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--folder-padding);
+  border: var(--card-border-width) solid var(--rule);
+  border-bottom: 0;
+  border-radius: var(--folder-radius) var(--folder-radius) 0 0;
+  background: var(--paper-sunk);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.folder__tab[role="tab"] {
+  cursor: pointer;
+}
+
+.folder__tab:not([aria-selected="true"]):hover {
+  background: var(--paper-stripe);
+}
+
+.folder__tab[aria-selected="true"] {
+  margin-bottom: calc(var(--card-border-width) * -1);
+  background: var(--paper-card-body);
+  cursor: default;
+}
+
+/* The ring of focus follows the tab's own corners. */
+.folder__tab:focus-visible {
+  border-radius: var(--folder-radius) var(--folder-radius) 0 0;
+}
+
+/* The short name stands in for the long one on a phone only. */
+.folder__short {
+  display: none;
+}
+
+.folder__panel {
+  padding: var(--folder-padding);
+  border: var(--card-border-width) solid var(--rule);
+  border-radius: 0 0 var(--folder-radius) var(--folder-radius);
+  background: var(--paper-card-body);
+}
+
+/* The tab names the version, so the heading that names it for a reader
+   without the script is not shown twice. */
+.folder__panel > [role="tabpanel"] > .version__head {
+  display: none;
+}
+
+/* Two tabs side by side on a phone hold a short name and nothing else, since
+   half a phone's column is narrower than "Raspberry" and its glyph together.
+   The long name stays for whoever reads the page aloud, because it is the
+   tab's name. */
+@media (max-width: 640px) {
+  .folder__text,
+  .folder__tab .icon {
+    display: none;
+  }
+
+  .folder__short {
+    display: inline;
+  }
+
+  .folder__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* One way: what it is for, above the window that does it. */
@@ -725,8 +843,8 @@ kbd {
 
 /* --- the button ---------------------------------------------------------- */
 
-/* What hands the reader something to do next: going to the install steps of a
-   version, and fetching the file Raspberry Pi Imager opens Previously from.
+/* What hands the reader something to do next: fetching the file Raspberry
+   Pi Imager opens Previously from.
    Filled with the accent, so it is seen as a thing to press before its words
    are read, and as wide as its label, which is set at the size of the release
    line beside it. */
@@ -922,34 +1040,6 @@ kbd {
   margin: var(--space-1) 0 0;
   padding-inline-start: var(--control-text-inset);
   font-size: var(--text-sm);
-}
-
-/* The cards of the versions as tabs, which site.js makes of them: the whole
-   card is pressed, and the one picked carries the accent on its edge and the
-   accent's wash on its button, beside a check mark, so it does not read as a
-   thing still to press. The button of the other stays filled, as the version
-   on offer. */
-.card[role="tab"] {
-  cursor: pointer;
-}
-
-.card[role="tab"][aria-selected="true"] {
-  border-color: var(--accent);
-  cursor: default;
-}
-
-.card[role="tab"]:hover .button {
-  background: var(--accent-hover);
-}
-
-.card[role="tab"][aria-selected="true"] .button {
-  background: var(--accent-wash);
-  color: var(--accent);
-}
-
-/* The ring of focus follows the card's own corner. */
-.card[role="tab"]:focus-visible {
-  border-radius: var(--card-radius);
 }
 
 .facts dt {

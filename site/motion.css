@@ -28,8 +28,8 @@ a {
     transform var(--duration) var(--ease);
 }
 
-.card[role="tab"] {
-  transition: border-color var(--duration) var(--ease);
+.folder__tab {
+  transition: background-color var(--duration) var(--ease);
 }
 
 .player__bar {
