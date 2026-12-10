@@ -656,6 +656,40 @@ Description: GNUstep web browser based on Netsurf
  This version uses the GNUstep toolkit.
 
 Package: palemoon
+Version: 35.1.0-0wmlive1
+Architecture: arm64
+Maintainer: Window Maker Live <wmlive@rumbero.org>
+Installed-Size: 114833
+Depends: libavcodec60 | libavcodec-extra60 | libavcodec61 | libavcodec-extra61, yad | yad-gtk2, libasound2t64 (>= 1.0.16), libatk1.0-0t64 (>= 1.12.4), libc6 (>= 2.38), libcairo2 (>= 1.2.4), libdbus-1-3 (>= 1.10), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), libgcc-s1 (>= 4.2), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.24.0), libgtk2.0-0t64 (>= 2.24.0), libpango-1.0-0 (>= 1.22.0), libpangocairo-1.0-0 (>= 1.14.0), libstdc++6 (>= 12), libx11-6, libx11-xcb1, libxcb-shm0, libxcb1, libxext6, libxrender1 (>= 1:0.9.12), libxt6t64
+Conflicts: palemoon-nonsse2
+Replaces: palemoon-nonsse2
+Provides: gnome-www-browser, www-browser, x-www-browser
+Homepage: http://www.palemoon.org/
+Priority: optional
+Section: web
+Filename: pool/main/p/palemoon/palemoon_35.1.0-0wmlive1_arm64.deb
+Size: 38155080
+SHA512: 4dd1a1bddb442fad60fa1658c51233a046df3517f093be0255e6a25695a879bf15cc80b4516e0130b63a91a930d19ae678295830756cd7d24545e8001c6ec543
+SHA256: 79b99964c97bdc7e99123eeaeb55c064a2314703d6ceb96f4e8521feb35f5886
+SHA1: c8cffb4a3d1b5e4047adb8136852e4e8e2263820
+MD5sum: c2cc40f3bd5ce08d1c26426e395e9ead
+Description: Goanna-based, efficient and easy to use web browser (gtk2 build)
+ Pale Moon offers you a browsing experience in a browser completely built from
+ its own, independently developed source that has been forked off from
+ Firefox/Mozilla code a number of years ago, with carefully selected features
+ and optimizations to improve the browser's stability and user experience,
+ while offering full customization and a growing collection of extensions and
+ themes to make the browser truly your own.
+ .
+ Pale Moon requires a processor that supports the SSE2 instruction set.
+ Run "/proc/cpuinfo" in a terminal, and look for sse2 in the flags to ensure
+ that your processor supports it.
+ .
+ Though Palemoon has removed support for older non-AVX processors on their
+ official builds as of 33.3.0, this MX version still supports SSE2 for x86.
+Original-Maintainer: Marian Kadanka <marian.kadanka@openmailbox.org>, Steven Pusser <stevep@mxlinux.org>
+
+Package: palemoon
 Version: 35.0.3-0wmlive1.1
 Architecture: arm64
 Maintainer: Window Maker Live <wmlive@rumbero.org>
