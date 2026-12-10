@@ -76,6 +76,21 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* The face of the folder's tabs on a phone, where the wordmark's face is too
+   wide for both tabs. Fontsource's latin file at the one weight the tabs use,
+   whose strokes ink about as much of a line as the wordmark's dots. Only the
+   phone's rule names it, so no other screen fetches it. */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/barlow-condensed-300-latin.woff2?v=8e0eaa0d") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* --- the tokens ---------------------------------------------------------- */
 
 :root {
@@ -803,14 +818,23 @@ kbd {
   display: none;
 }
 
-/* Both tabs stand side by side on a phone as well. Their labels step down one
-   size there, and a label may take a second line, because "For Raspberry Pi
-   OS" and "Bare Metal" in the heading face are wider together than a phone's
-   column at any size of the scale. */
+/* Both tabs stand side by side on a phone as well. "For Raspberry Pi OS" and
+   "Bare Metal" in the heading face are wider together than a phone's column at
+   any size of the scale, so their labels take the condensed face there, at the
+   largest size at which both keep to one line in a column of 327 pixels. Both
+   tabs together are 302 pixels wide at that size, which a screen narrower
+   than 350 pixels no longer holds, so there the labels step down once more. */
 @media (max-width: 640px) {
   .folder__tab {
+    font-family: "Barlow Condensed", var(--font);
+    font-weight: 300;
     font-size: var(--text-base);
-    white-space: normal;
+  }
+}
+
+@media (max-width: 349px) {
+  .folder__tab {
+    font-size: var(--text-xs);
   }
 }
 
