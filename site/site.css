@@ -1256,10 +1256,12 @@ kbd {
 }
 
 /* A question is set a step larger than the other small headings, at the size
-   of a card's title, and the caret beside it takes the same size. */
+   of a card's title, and the caret beside it takes the same size. Two answers
+   share the space between them, half each, so one question row stands
+   --space-1 from the next, across the groups as well. */
 .answer {
   --question-size: var(--text-xl);
-  padding-block: var(--space-1);
+  padding-block: calc(var(--space-1) / 2);
 }
 
 .answer__question {
