@@ -36,7 +36,7 @@
 
 <link rel="preload" href="site/fonts/inter-tight-variable-latin.woff2?v=77fefe8c" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="site/fonts/bitcount-grid-single-variable-latin.woff2?v=04cd4c4a" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/site.css?v=a764ee17">
+<link rel="stylesheet" href="site/site.css?v=ee4004d3">
 <link rel="stylesheet" href="site/motion.css?v=bba01ad1">
 
 <script type="application/ld+json">
@@ -89,13 +89,13 @@
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#info"></use></svg>
         What it is
       </a>
-      <a href="#admin">
-        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#sliders-horizontal"></use></svg>
-        The admin
-      </a>
       <a href="#install">
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
         Install
+      </a>
+      <a href="#admin">
+        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#sliders-horizontal"></use></svg>
+        The admin
       </a>
       <a href="#questions">
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#question"></use></svg>
@@ -559,7 +559,7 @@
         <p class="section__lead">A few things worth knowing before the card is written.</p>
       </div>
 
-      <div class="version">
+      <div class="version" data-answers-for="install-os">
         <h3 class="version__head">Previously for Raspberry Pi OS</h3>
         <div class="answers">
           <details class="answer">
@@ -569,7 +569,7 @@
             </summary>
             <div class="answer__body">
               <div class="answer__content">
-                <p class="answer__text">Yes. Previously is built and tested on both. The cube it
+                <p class="answer__text">Yes, a Pi 4 is enough. Previously is built and tested on both. The cube it
                   emulates out of the box is a NeXTcube Turbo with a 68040 at 33 MHz and 128 MB
                   of memory. Nothing in the installer turns a Pi 3 or a Pi 400 away, but those are
                   not what it is made on.</p>
@@ -706,8 +706,9 @@
             </summary>
             <div class="answer__body">
               <div class="answer__content">
-                <p class="answer__text">No, better not. It takes the first console and the screen
-                  for itself and silences the boot, so it belongs on a Pi of its own.</p>
+                <p class="answer__text">Not really. As soon as the Pi switches on, Previously
+                  fills the whole screen and keyboard with the NeXT, so the Pi no longer works as a
+                  normal desktop. Give Previously a Pi of its own.</p>
               </div>
             </div>
           </details>
@@ -727,7 +728,7 @@
         </div>
       </div>
 
-      <div class="version">
+      <div class="version" data-answers-for="install-bm">
         <h3 class="version__head">Previously on bare metal</h3>
         <div class="answers">
           <details class="answer">
@@ -751,8 +752,8 @@
             </summary>
             <div class="answer__body">
               <div class="answer__content">
-                <p class="answer__text">The NeXT's 1120 by 832 picture, as large as the display takes it in its own
-                  preferred mode, with square pixels. It stays sharp where the picture's height
+                <p class="answer__text">The NeXT's 1120x832 resolution is shown as large as the
+                  display takes it in its own preferred mode, with square pixels. It stays sharp where the picture's height
                   is a whole multiple of 832 lines, and is scaled smoothly at any other size.</p>
               </div>
             </div>
@@ -851,12 +852,9 @@
             </summary>
             <div class="answer__body">
               <div class="answer__content">
-                <p class="answer__text">Copy the files of a new release onto the card over the old ones. Your settings,
-                  ROMs and disk images are not among them and stay as they are. With networking
-                  on, the admin also installs a new kernel.
-                  <a href="https://github.com/phranck/previously-bm/blob/main/docs/getting-started.md#upgrading"
-                  target="_blank" rel="noopener">Installing Previously</a> says which files to
-                  keep.</p>
+                <p class="answer__text">From the web admin. It looks for a new release on its own
+                  and shows it when there is one. One click installs it, and the Pi restarts into
+                  the new release. Your settings, ROMs and disks stay as they are.</p>
               </div>
             </div>
           </details>
@@ -873,13 +871,13 @@
             </summary>
             <div class="answer__body">
               <div class="answer__content">
-                <p class="answer__text">Nothing, and on GitHub, each version in a repository of its own with its
-                  releases beside it:
-                  <a href="https://github.com/phranck/previously" target="_blank" rel="noopener">phranck/previously</a>
-                  for Raspberry Pi OS and
-                  <a href="https://github.com/phranck/previously-bm" target="_blank" rel="noopener">phranck/previously-bm</a>
-                  for bare metal. Questions and anything that does not work go into the issues of
-                  the version it is about.</p>
+                <p class="answer__text">It costs nothing. The code is on GitHub, each version in a
+                  repository of its own with its releases beside it:
+                  <a href="https://github.com/phranck/previously" target="_blank" rel="noopener">Previously for Raspberry Pi OS</a>
+                  and
+                  <a href="https://github.com/phranck/previously-bm" target="_blank" rel="noopener">Previously on bare metal</a>.
+                  Questions and anything that does not work go into the issues of the version it
+                  is about.</p>
               </div>
             </div>
           </details>
@@ -971,7 +969,7 @@
 </footer>
 
 <script src="site/copy.js?v=eeed00d0"></script>
-<script src="site/site.js?v=c11e4821"></script>
+<script src="site/site.js?v=ed94bbf3"></script>
 
 <script defer src="https://umami.layered.work/script.js" data-website-id="490691ab-30ee-4131-87d3-ca58d8da2d5a" data-domains="previous.li"></script>
 </body>

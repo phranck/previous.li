@@ -186,6 +186,11 @@
   --folder-padding: var(--space-2);
   --folder-radius: calc(var(--window-radius) + var(--folder-padding));
   --folder-text-inset: calc(var(--folder-radius) / 2);
+  /* The surface of the folder's panel and of the tab picked, which share it so
+     the two read as one sheet. It is the lighter of the card surfaces, so the
+     sheet stands above the tab behind it and the windows it holds sink into
+     it. */
+  --folder-surface: var(--paper-card-bar);
 
   /* The corner of a frame around something that runs, the browser window and
      the film alike, so the two pictures of the running thing read as one
@@ -731,7 +736,7 @@ kbd {
   cursor: default;
 }
 
-/* The panel's surface lies over the tab's own shade and shows as far as the
+/* The folder's surface lies over the tab's own shade and shows as far as the
    tab's state says: whole on the tab picked, in part under the pointer, and
    not at all otherwise. Under the tab picked a strip of it covers the
    panel's line between the tab's side edges. Both are drawn rather than laid
@@ -742,7 +747,7 @@ kbd {
   content: "";
   position: absolute;
   z-index: -1;
-  background: var(--paper-card-body);
+  background: var(--folder-surface);
   opacity: 0;
   pointer-events: none;
 }
@@ -780,7 +785,7 @@ kbd {
   padding: var(--folder-padding);
   border: var(--card-border-width) solid var(--rule);
   border-radius: 0 var(--folder-radius) var(--folder-radius);
-  background: var(--paper-card-body);
+  background: var(--folder-surface);
 }
 
 /* Once the panel shows one version at a time, every version lies in the same
@@ -1199,6 +1204,18 @@ kbd {
    towards. The marker a browser draws in front of a summary goes, because the
    caret says the same. A question stands nearer its own answer than the
    answer above it, which is what tells the two apart without a rule. */
+/* Once site.js shows only the answers of the version picked in the folder,
+   the groups read as one list: the picked version's answers, then those for
+   both. The headings that told the versions apart go, and so does the space
+   between the groups. */
+[data-follows-version] .version__head {
+  display: none;
+}
+
+[data-follows-version] .version {
+  margin-top: 0;
+}
+
 /* A question is set a step larger than the other small headings, at the size
    of a card's title, and the caret beside it takes the same size. */
 .answer {

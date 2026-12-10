@@ -1,6 +1,7 @@
 /* Four of the things on this page that do anything: the film's player,
-   saying which release each download fetches, showing the install steps of
-   the version picked, and folding the answers under their questions. Copying a command is site/copy.js, which this page loads
+   saying which release each download fetches, showing the install steps and
+   the answers of the version picked, and folding the answers under their
+   questions. Copying a command is site/copy.js, which this page loads
    first, and showGlyph comes from there. Everything else the page does is
    layout and a link. */
 
@@ -253,7 +254,9 @@ function pageMotion() {
    The versions are the tabs of a folder whose panel holds their install
    blocks. Without the script each tab links to its block, and the panel holds
    both, one under the other. The script makes them tabs and hides the block
-   that is not picked, so the page shows one way of installing at a time.
+   that is not picked, so the page shows one way of installing at a time. The
+   answers further down follow the tabs: those for the version picked show,
+   with those for both, and those for the other version are hidden.
 
    Each block's id is also the address that picks it, such as #install-bm, so
    a link elsewhere on the page or from another site opens the folder with
@@ -280,6 +283,20 @@ const TAB_MOVES = {
   Home: () => 0,
   End: (index, count) => count - 1,
 };
+
+/** The groups of answers that hold for one version only, each naming its version's install block. */
+const versionAnswers = [...document.querySelectorAll("[data-answers-for]")];
+
+/**
+ * The version a group of answers belongs to, for an element inside one.
+ *
+ * @param {Element | null} element Any element of the page, or none.
+ * @returns {object | undefined} The version, or none where the element holds for both or lies elsewhere.
+ */
+function versionHolding(element) {
+  const group = element?.closest("[data-answers-for]");
+  return versions.find((version) => version.block.id === group?.dataset.answersFor);
+}
 
 /** Whether somebody asked for less motion, which makes a switch instant. */
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -327,6 +344,9 @@ function showVersion(picked, crossFade) {
     const isPicked = version === picked;
     version.tab.setAttribute("aria-selected", String(isPicked));
     version.tab.tabIndex = isPicked ? 0 : -1;
+  }
+  for (const group of versionAnswers) {
+    group.hidden = group.dataset.answersFor !== picked.block.id;
   }
   if (!crossFade || !leaving || leaving === picked || lessMotion.matches) {
     endSwitch(picked);
@@ -416,23 +436,42 @@ function keepTabsInView() {
   }
 }
 
-/* A link to a version's address shows that version and brings it into view.
-   The browser has already tried to scroll to it by then, and failed where the
-   block was hidden. */
+/**
+ * The place an address names, and the version it belongs to: a version's
+ * install block, or anything inside the answers of one version.
+ *
+ * @param {string} address A location's hash, such as "#install-bm".
+ * @returns {{place: Element | null, version: object | undefined}} The place, and its version or none.
+ */
+function placeAt(address) {
+  const place = address.length > 1 ? document.getElementById(decodeURIComponent(address.slice(1))) : null;
+  return { place, version: versionAt(address) ?? versionHolding(place) };
+}
+
+/* A link to a version's address, or to anything among the answers of one
+   version, shows that version first and then brings the place into view. The
+   browser has already tried to scroll to it by then, and failed where it was
+   hidden. A place below the folder is shown without the fade, because the
+   panel takes its new height when a fade ends and would move that place
+   whilst the page scrolls to it. Picking a tab writes its address without this
+   event, so a tab never scrolls the page. */
 window.addEventListener("hashchange", () => {
-  const named = versionAt(location.hash);
-  if (named) {
-    showVersion(named, true);
-    named.block.scrollIntoView();
+  const { place, version } = placeAt(location.hash);
+  if (version) {
+    showVersion(version, place === version.block);
+    place.scrollIntoView();
   }
 });
 
 /* The page opens with the version its address names, and otherwise with the
-   first. */
-const openingVersion = versionAt(location.hash);
-showVersion(openingVersion ?? versions[0], false);
+   first, and the answers follow the version from then on. */
+const opening = placeAt(location.hash);
+document.querySelector("[data-answers-for]").parentElement.toggleAttribute("data-follows-version", true);
+showVersion(opening.version ?? versions[0], false);
 new ResizeObserver(keepTabsInView).observe(versionList);
-openingVersion?.block.scrollIntoView({ behavior: "instant" });
+if (opening.version) {
+  opening.place.scrollIntoView({ behavior: "instant" });
+}
 
 /* --- the answers ----------------------------------------------------------
 
