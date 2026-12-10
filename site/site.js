@@ -281,24 +281,76 @@ const TAB_MOVES = {
   End: (index, count) => count - 1,
 };
 
+/** The panel the install blocks lie in, one over the other. */
+const versionPanel = versionFolder.querySelector(".folder__panel");
+
+/** Whether somebody asked for less motion, which makes a switch instant. */
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+/** The version whose block the panel shows, or is fading in. */
+let shownVersion = null;
+
+/** The movements of a switch still running, which the next switch ends. */
+let switchMovements = [];
+
+/** Leaves the panel showing the shown version's block alone, at its own height. */
+function settleVersions() {
+  for (const movement of switchMovements) {
+    movement.cancel();
+  }
+  switchMovements = [];
+  versionPanel.style.overflow = "";
+  for (const version of versions) {
+    version.block.hidden = version !== shownVersion;
+  }
+}
+
 /**
  * Shows one version's install block and marks its tab as picked.
  *
+ * When somebody switches, the two blocks lie in the same place whilst one
+ * fades out and the other fades in, and the panel's height moves from the one
+ * to the other. The block that left is hidden once the movement ends, or as
+ * soon as another switch begins.
+ *
  * @param {{tab: HTMLAnchorElement, block: HTMLElement}} picked The version to show.
- * @param {boolean} fadeIn Whether the block that appears fades in, which it
- *   does whenever somebody picks it rather than the page opening with it.
+ * @param {boolean} crossFade Whether the switch moves, which it does whenever
+ *   somebody picks a version rather than the page opening with it.
  */
-function showVersion(picked, fadeIn) {
+function showVersion(picked, crossFade) {
+  const leaving = shownVersion;
   for (const version of versions) {
     const isPicked = version === picked;
-    const wasHidden = version.block.hidden;
     version.tab.setAttribute("aria-selected", String(isPicked));
     version.tab.tabIndex = isPicked ? 0 : -1;
-    version.block.hidden = !isPicked;
-    if (isPicked && wasHidden && fadeIn) {
-      version.block.animate([{ opacity: 0 }, { opacity: 1 }], pageMotion());
-    }
   }
+  if (!crossFade || !leaving || leaving === picked || lessMotion.matches) {
+    shownVersion = picked;
+    settleVersions();
+    return;
+  }
+
+  // The height the panel has now, even halfway through another switch.
+  const from = versionPanel.getBoundingClientRect().height;
+  shownVersion = leaving;
+  settleVersions();
+  shownVersion = picked;
+  picked.block.hidden = false;
+
+  const frame = getComputedStyle(versionPanel);
+  const around = ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"]
+    .reduce((sum, side) => sum + parseFloat(frame[side]), 0);
+  const to = around + picked.block.getBoundingClientRect().height;
+  const timing = pageMotion();
+
+  versionPanel.style.overflow = "clip";
+  const growth = versionPanel.animate([{ height: `${from}px` }, { height: `${to}px` }], timing);
+  switchMovements = [
+    growth,
+    leaving.block.animate([{ opacity: 1 }, { opacity: 0 }], { ...timing, fill: "forwards" }),
+    picked.block.animate([{ opacity: 0 }, { opacity: 1 }], timing),
+  ];
+  growth.addEventListener("finish", settleVersions);
 }
 
 /**
@@ -321,16 +373,14 @@ function versionAt(address) {
   return versions.find((version) => version.address === address);
 }
 
-/* The links become tabs. A tab's contents are read as one, so its name is its
-   title and the sentence under the title describes it. The link loses its
-   address, because the tab now picks rather than goes. */
+/* The links become tabs. Each names its version in full through its
+   aria-label, which the page gives it, because the label it shows is short.
+   The link loses its address, because the tab now picks rather than goes. */
 versionList.setAttribute("role", "tablist");
 versionList.setAttribute("aria-labelledby", "versions-title");
 for (const version of versions) {
   const { tab, block } = version;
   tab.setAttribute("role", "tab");
-  tab.setAttribute("aria-labelledby", tab.querySelector(".card__title").id);
-  tab.setAttribute("aria-describedby", tab.querySelector(".folder__text").id);
   tab.id = `${block.id}-tab`;
   tab.setAttribute("aria-controls", block.id);
   tab.removeAttribute("href");
@@ -368,8 +418,7 @@ versionList.addEventListener("keydown", (event) => {
  * margin follows them.
  */
 function keepTabsInView() {
-  const shown = versions.find((version) => !version.block.hidden);
-  const above = shown.block.getBoundingClientRect().top - versionFolder.getBoundingClientRect().top;
+  const above = shownVersion.block.getBoundingClientRect().top - versionFolder.getBoundingClientRect().top;
   for (const version of versions) {
     version.block.style.scrollMarginTop = `${above}px`;
   }
