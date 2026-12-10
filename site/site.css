@@ -11,7 +11,7 @@
                        design/kit/base.css. Every screenshot on this page lies
                        on it, which is where a NeXTSTEP window lies.
      The title bar     Black, with its name centred in white and bold. The
-                       two install blocks wear one, because they are the
+                       install blocks wear one, because they are the
                        things you operate, and it is the one shape of the
                        original that everybody recognises.
      The face          Inter Tight, Inter with closer spacing, a
@@ -41,7 +41,7 @@
      The counting       Umami counts on previous.li alone, as data-domains
                         on its script says, so a preview or a checkout opened
                         on another host sends it nothing. The Copy buttons
-                        and the download name their events in
+                        and the downloads name their events in
                         data-umami-event.
    --------------------------------------------------------------------------- */
 
@@ -622,6 +622,43 @@ kbd {
   margin-inline: auto;
 }
 
+/* --- the versions -------------------------------------------------------- */
+
+/* What belongs to one version of Previously, under a heading that names it:
+   its ways onto a Pi, or the answers about it. Versions stand four times as far
+   apart as the cards before them, so each reads as one block, as the groups of
+   cards on the archive page do. */
+.version {
+  margin-top: var(--space-12);
+}
+
+.version__head {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-2xl);
+}
+
+/* Ways stand centred and narrower than the column, so the heading above them
+   takes their width and begins where the text above a window begins. */
+.version:has(.ways) {
+  max-width: 1008px;
+  margin-inline: auto;
+}
+
+.version:has(.ways) .version__head {
+  padding-inline-start: var(--window-text-inset);
+}
+
+/* Above answers the heading begins where the questions begin. */
+.version:has(.answers) .version__head {
+  padding-inline-start: var(--card-padding);
+}
+
+/* The first group of answers follows the section's head, which keeps its own
+   distance already. */
+.section__head + .version {
+  margin-top: 0;
+}
+
 /* One way: what it is for, above the window that does it. */
 .way {
   display: grid;
@@ -696,11 +733,11 @@ kbd {
 
 /* --- the button ---------------------------------------------------------- */
 
-/* The one thing on this page that hands the reader something to do next:
-   fetching the file Raspberry Pi Imager opens Previously from. Filled with the
-   accent, so it is seen as a thing to press before its words are read, and as
-   wide as its label, which is set at the size of the release line beside
-   it. */
+/* What hands the reader something to do next: going to the install steps of a
+   version, and fetching the file Raspberry Pi Imager opens Previously from.
+   Filled with the accent, so it is seen as a thing to press before its words
+   are read, and as wide as its label, which is set at the size of the release
+   line beside it. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -883,6 +920,28 @@ kbd {
   color: var(--ink-soft);
 }
 
+/* The same few facts in the card of each version, in the same order, so the
+   two cards side by side read as a comparison row by row. The name of a fact
+   stands in the column of its own width, and the fact beside it. */
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-1) 0 0;
+  padding-inline-start: var(--control-text-inset);
+  font-size: var(--text-sm);
+}
+
+.facts dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
 /* --- the steps ----------------------------------------------------------- */
 
 /* A list of steps fills a window's body, so it takes none of the indent and
@@ -1023,7 +1082,7 @@ kbd {
 
 /* Heavier than the other headings, because the questions are what a reader
    scans the list by. */
-.answer__question h3 {
+.answer__question h4 {
   font-size: var(--question-size);
   font-weight: 400;
 }
@@ -1034,7 +1093,7 @@ kbd {
   color: var(--ink-soft);
 }
 
-.answer__question:hover h3,
+.answer__question:hover h4,
 .answer__question:hover .answer__caret {
   color: var(--accent);
 }
@@ -1426,6 +1485,12 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+/* The version a row of links belongs to, in the soft ink of the text around
+   the links, so it reads as a label rather than as one more link. */
+.foot__label {
+  font-weight: 600;
 }
 
 /* LAYERED's accounts, the way new.layered.work shows them in its footer: each

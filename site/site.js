@@ -1,5 +1,5 @@
 /* Three of the things on this page that do anything: the film's player,
-   saying which release the download fetches, and folding the answers under
+   saying which release each download fetches, and folding the answers under
    their questions. Copying a command is site/copy.js, which this page loads
    first, and showGlyph comes from there. Everything else the page does is
    layout and a link. */
@@ -146,7 +146,7 @@ film.addEventListener("volumechange", showSound);
 
 /* Umami counts how many visitors start the film, so only the first start of a
    page view is sent: a pause and a second start are the same visitor. The
-   Copy buttons and the download are counted by their data-umami-event
+   Copy buttons and the downloads are counted by their data-umami-event
    attribute, which Umami's script reads on every click. Its script loads
    deferred and a blocker may keep it away, so a missing umami sends
    nothing. */
@@ -165,54 +165,74 @@ showPosition();
 showSound();
 showScreen();
 
-/* --- the newest release ---------------------------------------------------
+/* --- the newest releases --------------------------------------------------
 
-   The download points at the newest release by an address that never changes,
-   so it works without any of this. What the script adds beside it is which
-   release that is, how large its image is and when it came out, read from the
-   endpoint the admin asks about releases as well. */
+   Each download points at the newest release of its version by an address
+   that never changes, so it works without any of this. What the script adds
+   beside it is which release that is, how large its image is where that is
+   the whole download, and when it came out, read from the endpoint the admin
+   of Previously for Raspberry Pi OS asks about releases as well.
 
-/** The newest release of Previously, as GitHub's API describes it. */
-const RELEASE_API = "https://api.github.com/repos/phranck/previously/releases/latest";
+   Each line names its repository in data-release-repository and the version
+   in data-release-name. data-release-image names the image the size is read
+   from. Previously on bare metal has none, because its Imager writes a small
+   card image and the first start fetches the system, so a size would say
+   less than it seems to. */
 
-/** What a release calls the image Raspberry Pi Imager writes. */
-const IMAGE_ASSET = "previously-raspberry-pi.img.xz";
+/**
+ * The newest release of a repository, as GitHub's API describes it.
+ *
+ * @param {string} repository The owner and the name, such as "phranck/previously".
+ * @returns {string} The address of that release in GitHub's API.
+ */
+function releaseApi(repository) {
+  return `https://api.github.com/repos/${repository}/releases/latest`;
+}
 
 /** Bytes in the megabyte a download is measured in, as browsers count it. */
 const BYTES_PER_MEGABYTE = 1000 * 1000;
 
 /**
- * Says which release the download fetches, beside the button that fetches it.
+ * Says which release a download fetches, beside the button that fetches it.
  *
  * Left hidden where GitHub does not answer, answers with something else, or
- * the release carries no image, because the download works either way.
+ * the release lacks the image the line names, because the download works
+ * either way.
  *
+ * @param {HTMLElement} line The release line, with its data-release attributes.
  * @returns {Promise<void>}
  */
-async function showRelease() {
-  const line = document.getElementById("release");
+async function showRelease(line) {
+  const { releaseRepository, releaseName, releaseImage } = line.dataset;
   try {
-    const answer = await fetch(RELEASE_API, { headers: { Accept: "application/vnd.github+json" } });
+    const answer = await fetch(releaseApi(releaseRepository), {
+      headers: { Accept: "application/vnd.github+json" },
+    });
     if (!answer.ok) {
       return;
     }
     const release = await answer.json();
-    const image = release.assets.find((asset) => asset.name === IMAGE_ASSET);
-    if (!image) {
-      return;
+    const parts = [`${releaseName} ${release.tag_name.replace(/^v/, "")}`];
+    if (releaseImage) {
+      const image = release.assets.find((asset) => asset.name === releaseImage);
+      if (!image) {
+        return;
+      }
+      parts.push(`${Math.round(image.size / BYTES_PER_MEGABYTE)} MB`);
     }
-    const megabytes = Math.round(image.size / BYTES_PER_MEGABYTE);
-    const published = new Date(release.published_at).toLocaleDateString("en-GB", {
+    parts.push(new Date(release.published_at).toLocaleDateString("en-GB", {
       day: "numeric", month: "short", year: "numeric",
-    });
-    line.textContent = `Previously ${release.tag_name.replace(/^v/, "")} · ${megabytes} MB · ${published}`;
+    }));
+    line.textContent = parts.join(" · ");
     line.hidden = false;
   } catch {
     // No network or no GitHub: the line stays away and the link stays.
   }
 }
 
-showRelease();
+for (const line of document.querySelectorAll(".download__release")) {
+  showRelease(line);
+}
 
 /* --- the answers ----------------------------------------------------------
 
