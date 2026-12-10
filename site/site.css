@@ -697,45 +697,75 @@ kbd {
   gap: var(--space-1);
 }
 
-/* Each tab is positioned, so it paints over the panel's top line. The one
-   picked reaches one border's width further down and covers that line. Its
-   label is set like a button's, lifted as a button's is, and never wraps. */
+/* Each tab is positioned, so it paints over the panel's top line, and holds
+   its own layers, so its surfaces lie between its edge and its label. Its
+   label is set as a card's title is, in the heading face with the glyph
+   beside its first line, and keeps to one line. */
 .folder__tab {
+  /* How much of the picked surface a tab under the pointer shows. */
+  --folder-tab-hover: 0.5;
   position: relative;
+  isolation: isolate;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-1);
   padding: var(--folder-padding);
-  padding-bottom: calc(var(--folder-padding) + var(--label-lift) * 2);
   border: var(--card-border-width) solid var(--rule);
   border-bottom: 0;
   border-radius: var(--folder-radius) var(--folder-radius) 0 0;
   background: var(--paper-sunk);
-  color: var(--ink-soft);
-  font-size: var(--text-base);
-  font-weight: 600;
+  color: var(--ink);
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
+  font-size: var(--text-card-title);
+  line-height: var(--line-tight);
   text-decoration: none;
   white-space: nowrap;
-}
-
-.folder__tab .icon {
-  color: var(--accent);
 }
 
 .folder__tab[role="tab"] {
   cursor: pointer;
 }
 
-.folder__tab:not([aria-selected="true"]):hover {
-  background: var(--paper-stripe);
-  color: var(--ink);
+.folder__tab[aria-selected="true"] {
+  cursor: default;
 }
 
-.folder__tab[aria-selected="true"] {
-  margin-bottom: calc(var(--card-border-width) * -1);
+/* The panel's surface lies over the tab's own shade and shows as far as the
+   tab's state says: whole on the tab picked, in part under the pointer, and
+   not at all otherwise. Under the tab picked a strip of it covers the
+   panel's line between the tab's side edges. Both are drawn rather than laid
+   out and change only their opacity, so switching tabs neither moves the page
+   nor paints anything again whilst it fades. */
+.folder__tab::before,
+.folder__tab::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
   background: var(--paper-card-body);
-  color: var(--ink);
-  cursor: default;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.folder__tab::before {
+  inset: 0;
+  border-radius: calc(var(--folder-radius) - var(--card-border-width))
+    calc(var(--folder-radius) - var(--card-border-width)) 0 0;
+}
+
+.folder__tab::after {
+  inset-inline: 0;
+  bottom: calc(var(--card-border-width) * -1);
+  height: var(--card-border-width);
+}
+
+.folder__tab:hover::before {
+  opacity: var(--folder-tab-hover);
+}
+
+.folder__tab[aria-selected="true"]::before,
+.folder__tab[aria-selected="true"]::after {
+  opacity: 1;
 }
 
 /* The ring of focus follows the tab's own corners. */
@@ -768,13 +798,14 @@ kbd {
   display: none;
 }
 
-/* Both tabs stand side by side on a phone as well. Their labels take the size
-   of a button's there, and the tabs come closer to them, so "For Raspberry Pi
-   OS" and "Bare Metal" fit the column together. */
+/* Both tabs stand side by side on a phone as well. Their labels step down one
+   size there, and a label may take a second line, because "For Raspberry Pi
+   OS" and "Bare Metal" in the heading face are wider together than a phone's
+   column at any size of the scale. */
 @media (max-width: 640px) {
   .folder__tab {
-    padding-inline: var(--space-1);
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
+    white-space: normal;
   }
 }
 
@@ -841,14 +872,12 @@ kbd {
 
 .window__title .icon,
 .bar__links a .icon,
-.button .icon,
-.folder__tab .icon {
+.button .icon {
   transform: translateY(calc(var(--label-lift) / var(--icon-scale)));
 }
 
 .bar__links a .icon,
-.button .icon,
-.folder__tab .icon {
+.button .icon {
   font-size: calc(1em * var(--icon-scale));
 }
 
@@ -1029,8 +1058,10 @@ kbd {
 
 /* As wide as every glyph beside text on this page, and as tall as the title's
    line, so the glyph centers on the middle of the first line. On this face at
-   --line-tight that middle is the cap midline. */
-.card__title .icon {
+   --line-tight that middle is the cap midline. A tab of the versions' folder
+   is set as such a title. */
+.card__title .icon,
+.folder__tab .icon {
   width: calc(1em * var(--icon-scale));
   height: calc(1em * var(--line-tight));
   color: var(--accent);

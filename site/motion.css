@@ -28,8 +28,11 @@ a {
     transform var(--duration) var(--ease);
 }
 
-.folder__tab {
-  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+/* A tab's surface comes and goes by its opacity alone, so a switch is drawn
+   by the compositor. */
+.folder__tab::before,
+.folder__tab::after {
+  transition: opacity var(--duration) var(--ease);
 }
 
 .player__bar {

@@ -281,76 +281,68 @@ const TAB_MOVES = {
   End: (index, count) => count - 1,
 };
 
-/** The panel the install blocks lie in, one over the other. */
-const versionPanel = versionFolder.querySelector(".folder__panel");
-
 /** Whether somebody asked for less motion, which makes a switch instant. */
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 /** The version whose block the panel shows, or is fading in. */
 let shownVersion = null;
 
-/** The movements of a switch still running, which the next switch ends. */
-let switchMovements = [];
+/** The fades of a switch still running, which the next switch ends. */
+let switchFades = [];
 
-/** Leaves the panel showing the shown version's block alone, at its own height. */
-function settleVersions() {
-  for (const movement of switchMovements) {
-    movement.cancel();
+/**
+ * Ends any switch still running and hides every block but the ones given.
+ *
+ * @param {...{block: HTMLElement}} kept The versions whose blocks stay shown.
+ */
+function endSwitch(...kept) {
+  for (const fade of switchFades) {
+    fade.cancel();
   }
-  switchMovements = [];
-  versionPanel.style.overflow = "";
+  switchFades = [];
   for (const version of versions) {
-    version.block.hidden = version !== shownVersion;
+    version.block.style.willChange = "";
+    version.block.hidden = !kept.includes(version);
   }
 }
 
 /**
  * Shows one version's install block and marks its tab as picked.
  *
- * When somebody switches, the two blocks lie in the same place whilst one
- * fades out and the other fades in, and the panel's height moves from the one
- * to the other. The block that left is hidden once the movement ends, or as
- * soon as another switch begins.
+ * When somebody switches, both blocks lie in the same place, one fading out
+ * and the other in. Only their opacity moves, which the compositor draws on
+ * its own, so nothing is laid out or painted again whilst they fade. The panel
+ * stays as tall as the taller of the two until the fade ends, and then takes
+ * the new block's height in one step, when the block that left is hidden.
+ * Nothing here scrolls the page.
  *
  * @param {{tab: HTMLAnchorElement, block: HTMLElement}} picked The version to show.
- * @param {boolean} crossFade Whether the switch moves, which it does whenever
+ * @param {boolean} crossFade Whether the switch fades, which it does whenever
  *   somebody picks a version rather than the page opening with it.
  */
 function showVersion(picked, crossFade) {
   const leaving = shownVersion;
+  shownVersion = picked;
   for (const version of versions) {
     const isPicked = version === picked;
     version.tab.setAttribute("aria-selected", String(isPicked));
     version.tab.tabIndex = isPicked ? 0 : -1;
   }
   if (!crossFade || !leaving || leaving === picked || lessMotion.matches) {
-    shownVersion = picked;
-    settleVersions();
+    endSwitch(picked);
     return;
   }
 
-  // The height the panel has now, even halfway through another switch.
-  const from = versionPanel.getBoundingClientRect().height;
-  shownVersion = leaving;
-  settleVersions();
-  shownVersion = picked;
-  picked.block.hidden = false;
-
-  const frame = getComputedStyle(versionPanel);
-  const around = ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"]
-    .reduce((sum, side) => sum + parseFloat(frame[side]), 0);
-  const to = around + picked.block.getBoundingClientRect().height;
+  endSwitch(leaving, picked);
+  leaving.block.style.willChange = "opacity";
+  picked.block.style.willChange = "opacity";
   const timing = pageMotion();
-
-  versionPanel.style.overflow = "clip";
-  const growth = versionPanel.animate([{ height: `${from}px` }, { height: `${to}px` }], timing);
-  switchMovements = [
-    growth,
+  const fadeIn = picked.block.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+  switchFades = [
     leaving.block.animate([{ opacity: 1 }, { opacity: 0 }], { ...timing, fill: "forwards" }),
-    picked.block.animate([{ opacity: 0 }, { opacity: 1 }], timing),
+    fadeIn,
   ];
-  growth.addEventListener("finish", settleVersions);
+  fadeIn.addEventListener("finish", () => endSwitch(picked));
 }
 
 /**
@@ -406,7 +398,7 @@ versionList.addEventListener("keydown", (event) => {
   event.preventDefault();
   const next = versions[move(index, versions.length)];
   pickVersion(next);
-  next.tab.focus();
+  next.tab.focus({ preventScroll: true });
 });
 
 /**
