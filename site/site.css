@@ -11,7 +11,7 @@
                        design/kit/base.css. Every screenshot on this page lies
                        on it, which is where a NeXTSTEP window lies.
      The title bar     Black, with its name centred in white and bold. The
-                       two install blocks wear one, because they are the
+                       install blocks wear one, because they are the
                        things you operate, and it is the one shape of the
                        original that everybody recognises.
      The face          Inter Tight, Inter with closer spacing, a
@@ -41,7 +41,7 @@
      The counting       Umami counts on previous.li alone, as data-domains
                         on its script says, so a preview or a checkout opened
                         on another host sends it nothing. The Copy buttons
-                        and the download name their events in
+                        and the downloads name their events in
                         data-umami-event.
    --------------------------------------------------------------------------- */
 
@@ -71,6 +71,21 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("fonts/bitcount-grid-single-variable-latin.woff2?v=04cd4c4a") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* The face of the folder's tabs on a phone, where the wordmark's face is too
+   wide for both tabs. Fontsource's latin file at the one weight the tabs use,
+   whose strokes ink about as much of a line as the wordmark's dots. Only the
+   phone's rule names it, so no other screen fetches it. */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/barlow-condensed-300-latin.woff2?v=8e0eaa0d") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
@@ -179,6 +194,20 @@
      edge. */
   --window-radius: var(--control-radius);
   --window-text-inset: calc(var(--window-radius) / 2);
+
+  /* The folder of the versions holds windows, so its corner is a window's
+     corner plus the padding around it, and a window inside lies concentric
+     with it. A heading above it begins half that corner in. */
+  --folder-padding: var(--space-2);
+  --folder-radius: calc(var(--window-radius) + var(--folder-padding));
+  --folder-text-inset: calc(var(--folder-radius) / 2);
+  /* The tabs' top corners, half the folder's curve. */
+  --folder-tab-radius: calc(var(--folder-radius) / 2);
+  /* The surface of the folder's panel and of the tab picked, which share it so
+     the two read as one sheet. It is the lighter of the card surfaces, so the
+     sheet stands above the tab behind it and the windows it holds sink into
+     it. */
+  --folder-surface: var(--paper-card-bar);
 
   /* The corner of a frame around something that runs, the browser window and
      the film alike, so the two pictures of the running thing read as one
@@ -502,6 +531,10 @@ kbd {
   padding-inline-start: var(--card-text-inset);
 }
 
+.section:has(.folder) .section__head {
+  padding-inline-start: var(--folder-text-inset);
+}
+
 /* The same glyph the bar carries for this section, so the entry a reader
    followed and the section they arrive in name themselves the same way. */
 .section__kicker {
@@ -612,14 +645,227 @@ kbd {
 
 /* --- the install block --------------------------------------------------- */
 
-/* The two ways onto a Pi, one above the other, so each is read whole before
-   the other begins. They stand centred, 32 pixels in from either side of the
-   column, which is 1072 wide inside the measure's padding. */
+/* The ways onto a Pi, one above the other, so each is read whole before the
+   other begins. They take the whole width of the folder's panel. */
 .ways {
   display: grid;
   gap: var(--space-6);
-  max-width: 1008px;
-  margin-inline: auto;
+}
+
+/* --- the versions -------------------------------------------------------- */
+
+/* What belongs to one version of Previously, under a heading that names it:
+   its ways onto a Pi, or the answers about it. Versions stand four times as far
+   apart as the cards before them, so each reads as one block, as the groups of
+   cards on the archive page do. */
+.version {
+  margin-top: var(--space-12);
+}
+
+.version__head {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-2xl);
+}
+
+/* Above ways the heading begins where the text above a window begins. */
+.version:has(.ways) .version__head {
+  padding-inline-start: var(--window-text-inset);
+}
+
+/* Above answers the heading begins where the questions begin. */
+.version:has(.answers) .version__head {
+  padding-inline-start: var(--card-padding);
+}
+
+/* The first group of answers follows the section's head, which keeps its own
+   distance already. In the folder a version begins at the panel's padding
+   when it is the first, and always once the panel shows one at a time. */
+.section__head + .version,
+.folder__panel > .version:first-child,
+.folder__panel > [role="tabpanel"] {
+  margin-top: 0;
+}
+
+/* What a version is, at the top of its install block: a sentence, and the
+   same facts in the same order as the other version's, so switching between
+   the two compares them row by row. */
+.version__about {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.version__text {
+  padding-inline-start: var(--window-text-inset);
+  color: var(--ink-soft);
+}
+
+/* Whom the version suits opens it, in the ink of the steps that follow. */
+.version__suits {
+  color: var(--ink);
+}
+
+/* --- the folder of the versions ------------------------------------------ */
+
+/* The versions are the tabs of one folder, and its panel holds the install
+   block of the version picked. Without site.js the tabs link to the blocks,
+   and the panel holds both. With it they are tabs: the one picked takes the
+   panel's surface and covers the panel's top line, so tab and panel read as
+   one sheet. The other lies behind, on the section's own shade, with the
+   panel's line under it. Each tab is as wide as its glyph and label, from the
+   panel's left edge, and the panel's line runs on beside them. */
+.folder__tabs {
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* Each tab is positioned, so it paints over the panel's top line, and holds
+   its own layers, so its surfaces lie between its edge and its label. Its
+   label is set as a card's title is, in the heading face with the glyph
+   beside it, and keeps to one line. A tab is one step lower than the panel's
+   padding above and below its label, so the row stays low over the panel. */
+.folder__tab {
+  /* How much of the picked surface a tab under the pointer shows. */
+  --folder-tab-hover: 0.5;
+  /* How far the glyph rises so its ink centers on the capitals of the heading
+     face, whose cap band sits above the middle of its line. The two glyphs'
+     ink differs by a little, so the shift centers the pair. */
+  --folder-tab-glyph-shift: -0.078em;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--folder-padding);
+  border: var(--card-border-width) solid var(--rule);
+  border-bottom: 0;
+  border-radius: var(--folder-tab-radius) var(--folder-tab-radius) 0 0;
+  background: var(--paper-sunk);
+  color: var(--ink);
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
+  font-size: var(--text-card-title);
+  line-height: var(--line-tight);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.folder__tab[role="tab"] {
+  cursor: pointer;
+}
+
+.folder__tab[aria-selected="true"] {
+  cursor: default;
+}
+
+/* The folder's surface lies over the tab's own shade and shows as far as the
+   tab's state says: whole on the tab picked, in part under the pointer, and
+   not at all otherwise. Under the tab picked a strip of it covers the
+   panel's line between the tab's side edges. Both are drawn rather than laid
+   out and change only their opacity, so switching tabs neither moves the page
+   nor paints anything again whilst it fades. */
+.folder__tab::before,
+.folder__tab::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--folder-surface);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.folder__tab::before {
+  inset: 0;
+  border-radius: calc(var(--folder-tab-radius) - var(--card-border-width))
+    calc(var(--folder-tab-radius) - var(--card-border-width)) 0 0;
+}
+
+.folder__tab::after {
+  inset-inline: 0;
+  bottom: calc(var(--card-border-width) * -1);
+  height: var(--card-border-width);
+}
+
+.folder__tab:hover::before {
+  opacity: var(--folder-tab-hover);
+}
+
+.folder__tab[aria-selected="true"]::before,
+.folder__tab[aria-selected="true"]::after {
+  opacity: 1;
+}
+
+/* The ring of focus follows the tab's own corners. */
+.folder__tab:focus-visible {
+  border-radius: var(--folder-tab-radius) var(--folder-tab-radius) 0 0;
+}
+
+/* The tab not picked shows its label and glyph dimmed, and at full strength
+   again under the pointer or with the keyboard's focus. The dimming is an
+   opacity rather than a color, so it changes on the compositor alone. Over
+   the tab's own shade, --paper-sunk, it leaves the label as near --ink-soft
+   as an opacity of --ink can come, and the glyph's accent drops by the same
+   share. */
+.folder__tab[aria-selected="false"] {
+  --folder-tab-dim: 0.66;
+}
+
+.folder__tab[aria-selected="false"] > .folder__label,
+.folder__tab[aria-selected="false"] > .icon {
+  opacity: var(--folder-tab-dim);
+}
+
+.folder__tab[aria-selected="false"]:is(:hover, :focus-visible) > .folder__label,
+.folder__tab[aria-selected="false"]:is(:hover, :focus-visible) > .icon {
+  opacity: 1;
+}
+
+/* The first tab stands on the panel's left corner, so that corner is
+   square, and the right one keeps the folder's curve. */
+.folder__panel {
+  display: grid;
+  padding: var(--folder-padding);
+  border: var(--card-border-width) solid var(--rule);
+  border-radius: 0 var(--folder-radius) var(--folder-radius);
+  background: var(--folder-surface);
+}
+
+/* Once the panel shows one version at a time, every version lies in the same
+   place, so the one leaving and the one arriving overlap whilst site.js fades
+   one into the other. Each keeps its own height, which the panel's height
+   moves between. */
+.folder__panel > [role="tabpanel"] {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+/* The tab names the version, so the heading that names it for a reader
+   without the script is not shown twice. */
+.folder__panel > [role="tabpanel"] > .version__head {
+  display: none;
+}
+
+/* Both tabs stand side by side on a phone as well. "For Raspberry Pi OS" and
+   "Bare Metal" in the heading face are wider together than a phone's column at
+   any size of the scale, so their labels take the condensed face there, at the
+   largest size at which both keep to one line in a column of 327 pixels. Both
+   tabs together are 302 pixels wide at that size, which a screen narrower
+   than 350 pixels no longer holds, so there the labels step down once more. */
+@media (max-width: 640px) {
+  .folder__tab {
+    font-family: "Barlow Condensed", var(--font);
+    font-weight: 300;
+    font-size: var(--text-base);
+    /* The condensed face's capitals center on its line, so the glyph barely
+       moves. */
+    --folder-tab-glyph-shift: -0.01em;
+  }
+}
+
+@media (max-width: 349px) {
+  .folder__tab {
+    font-size: var(--text-xs);
+  }
 }
 
 /* One way: what it is for, above the window that does it. */
@@ -696,11 +942,11 @@ kbd {
 
 /* --- the button ---------------------------------------------------------- */
 
-/* The one thing on this page that hands the reader something to do next:
-   fetching the file Raspberry Pi Imager opens Previously from. Filled with the
-   accent, so it is seen as a thing to press before its words are read, and as
-   wide as its label, which is set at the size of the release line beside
-   it. */
+/* What hands the reader something to do next: fetching the file Raspberry
+   Pi Imager opens Previously from.
+   Filled with the accent, so it is seen as a thing to press before its words
+   are read, and as wide as its label, which is set at the size of the release
+   line beside it. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -870,16 +1116,45 @@ kbd {
 }
 
 /* As wide as every glyph beside text on this page, and as tall as the title's
-   line, so the glyph centers on the middle of the first line. On this face at
-   --line-tight that middle is the cap midline. */
-.card__title .icon {
+   line, so the glyph's box centers on the middle of the first line. A tab of
+   the versions' folder is set as such a title. */
+.card__title .icon,
+.folder__tab .icon {
   width: calc(1em * var(--icon-scale));
   height: calc(1em * var(--line-tight));
   color: var(--accent);
 }
 
+/* A tab's glyph moves so its ink centers on the band of the label's capitals
+   rather than on the line box. The shift is the tab's own, set per face. */
+.folder__tab .icon {
+  translate: 0 var(--folder-tab-glyph-shift);
+}
+
 .card__text {
   font-size: var(--text-prose);
+  color: var(--ink-soft);
+}
+
+/* The same few facts in the card of each version, in the same order, so the
+   two cards side by side read as a comparison row by row. The name of a fact
+   stands in the column of its own width, and the fact beside it. */
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-1) 0 0;
+  padding-inline-start: var(--control-text-inset);
+  font-size: var(--text-sm);
+}
+
+.facts dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.facts dd {
+  margin: 0;
   color: var(--ink-soft);
 }
 
@@ -988,11 +1263,25 @@ kbd {
    towards. The marker a browser draws in front of a summary goes, because the
    caret says the same. A question stands nearer its own answer than the
    answer above it, which is what tells the two apart without a rule. */
+/* Once site.js shows only the answers of the version picked in the folder,
+   the groups read as one list: the picked version's answers, then those for
+   both. The headings that told the versions apart go, and so does the space
+   between the groups. */
+[data-follows-version] .version__head {
+  display: none;
+}
+
+[data-follows-version] .version {
+  margin-top: 0;
+}
+
 /* A question is set a step larger than the other small headings, at the size
-   of a card's title, and the caret beside it takes the same size. */
+   of a card's title, and the caret beside it takes the same size. Two answers
+   share the space between them, half each, so one question row stands
+   --space-1 from the next, across the groups as well. */
 .answer {
   --question-size: var(--text-xl);
-  padding-block: var(--space-1);
+  padding-block: calc(var(--space-1) / 2);
 }
 
 .answer__question {
@@ -1023,7 +1312,7 @@ kbd {
 
 /* Heavier than the other headings, because the questions are what a reader
    scans the list by. */
-.answer__question h3 {
+.answer__question h4 {
   font-size: var(--question-size);
   font-weight: 400;
 }
@@ -1034,7 +1323,7 @@ kbd {
   color: var(--ink-soft);
 }
 
-.answer__question:hover h3,
+.answer__question:hover h4,
 .answer__question:hover .answer__caret {
   color: var(--accent);
 }
@@ -1426,6 +1715,12 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+/* The version a row of links belongs to, in the soft ink of the text around
+   the links, so it reads as a label rather than as one more link. */
+.foot__label {
+  font-weight: 600;
 }
 
 /* LAYERED's accounts, the way new.layered.work shows them in its footer: each

@@ -6,7 +6,7 @@
 
 <title>Previously: a Raspberry Pi that boots into NeXTSTEP</title>
 <meta name="description"
-      content="Previously turns a Raspberry Pi 4 or 5 into a NeXT. One line over SSH, and it boots straight into NeXTSTEP under the Previous emulator, set up from a web admin that looks like NeXTSTEP.">
+      content="Previously turns a Raspberry Pi into a NeXT that boots straight into NeXTSTEP under the Previous emulator. It comes in two versions: on Raspberry Pi OS with a web admin that looks like NeXTSTEP, and on bare metal with no operating system at all.">
 <link rel="canonical" href="https://previous.li/">
 
 <meta name="color-scheme" content="dark">
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://previous.li/">
 <meta property="og:title" content="A Raspberry Pi that boots into NeXTSTEP">
 <meta property="og:description"
-      content="One line over SSH, and a Raspberry Pi 4 or 5 boots straight into NeXTSTEP under the Previous emulator. What sets it up afterwards is a web admin that looks like NeXTSTEP.">
+      content="A Raspberry Pi that boots straight into NeXTSTEP under the Previous emulator, in two versions: on Raspberry Pi OS with a web admin that looks like NeXTSTEP, or on bare metal with no operating system at all.">
 <meta property="og:image" content="https://previous.li/site/shots/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A Raspberry Pi that boots into NeXTSTEP">
 <meta name="twitter:description"
-      content="One line over SSH, and a Raspberry Pi boots straight into NeXTSTEP under the Previous emulator.">
+      content="A Raspberry Pi that boots straight into NeXTSTEP, on Raspberry Pi OS or on bare metal.">
 <meta name="twitter:image" content="https://previous.li/site/shots/og.png">
 
 <link rel="icon" href="site/favicon.ico?v=b1736d6b" sizes="16x16 32x32 48x48 64x64">
@@ -36,26 +36,44 @@
 
 <link rel="preload" href="site/fonts/inter-tight-variable-latin.woff2?v=77fefe8c" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="site/fonts/bitcount-grid-single-variable-latin.woff2?v=04cd4c4a" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/site.css?v=c1d3ff5a">
-<link rel="stylesheet" href="site/motion.css?v=2cb4683a">
+<link rel="stylesheet" href="site/site.css?v=51c81b6d">
+<link rel="stylesheet" href="site/motion.css?v=beb6f42f">
 
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Previously",
-  "url": "https://previous.li/",
-  "description": "Turns a Raspberry Pi 4 or 5 into a machine that boots straight into NeXTSTEP under the Previous emulator, set up from a web admin that looks like NeXTSTEP.",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Raspberry Pi OS Lite, 64 bit, Debian 13",
-  "image": "https://previous.li/site/shots/og.png",
-  "author": {
-    "@type": "Person",
-    "name": "phranck",
-    "url": "https://github.com/phranck"
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Previously for Raspberry Pi OS",
+    "url": "https://previous.li/#install-os",
+    "description": "Turns a Raspberry Pi 4 or 5 on Raspberry Pi OS into a machine that boots straight into NeXTSTEP under the Previous emulator, set up from a web admin that looks like NeXTSTEP.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Raspberry Pi OS Lite, 64 bit, Debian 13",
+    "image": "https://previous.li/site/shots/og.png",
+    "author": {
+      "@type": "Person",
+      "name": "phranck",
+      "url": "https://github.com/phranck"
+    },
+    "codeRepository": "https://github.com/phranck/previously"
   },
-  "codeRepository": "https://github.com/phranck/previously"
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Previously on bare metal",
+    "url": "https://previous.li/#install-bm",
+    "description": "Runs the Previous emulator directly on a Raspberry Pi 4, Pi 5 or Pi 500, with no operating system underneath, so the Pi starts straight into NeXTSTEP.",
+    "applicationCategory": "DeveloperApplication",
+    "availableOnDevice": "Raspberry Pi 4, Raspberry Pi 5, Raspberry Pi 500",
+    "image": "https://previous.li/site/shots/og.png",
+    "author": {
+      "@type": "Person",
+      "name": "phranck",
+      "url": "https://github.com/phranck"
+    },
+    "codeRepository": "https://github.com/phranck/previously-bm"
+  }
+]
 </script>
 </head>
 <body>
@@ -71,13 +89,13 @@
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#info"></use></svg>
         What it is
       </a>
-      <a href="#admin">
-        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#sliders-horizontal"></use></svg>
-        The admin
-      </a>
       <a href="#install">
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
         Install
+      </a>
+      <a href="#admin">
+        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#sliders-horizontal"></use></svg>
+        The admin
       </a>
       <a href="#questions">
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#question"></use></svg>
@@ -102,9 +120,10 @@
       <h1>A Raspberry Pi that <s class="hero__struck">boosts</s>…<br>boots directly
         into NeXTSTEP</h1>
 
-      <p class="hero__lead">Previously turns a Raspberry Pi 4 or 5 into a NeXT. Turn it
-        on and it boots direct into NeXTSTEP under the Previous emulator, set up from a
-        browser in an admin that looks like NeXTSTEP.</p>
+      <p class="hero__lead">Previously turns a Raspberry Pi into a NeXT. Turn it on and
+        it boots straight into NeXTSTEP under the Previous emulator. It comes in two
+        versions: one on Raspberry Pi OS, and one on bare metal with no operating system
+        at all.</p>
     </div>
   </section>
 
@@ -115,89 +134,200 @@
           <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
           Install
         </p>
-        <h2>Two ways to get NeXTSTEP onto your Pi</h2>
+        <h2 id="versions-title">Two versions of Previously, pick the one you like best</h2>
+        <p class="section__lead">Both boot a Raspberry Pi straight into NeXTSTEP under the
+          Previous emulator. They differ in what lies under the emulator and in how you
+          look after the NeXT.</p>
       </div>
 
-      <div class="ways">
-        <div class="way">
-          <p class="way__text">Install it onto a Pi that runs Raspberry Pi OS Lite, 64 bit.</p>
-          <div class="window">
-            <div class="window__title">
-              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#terminal-window"></use></svg>
-              Terminal
-            </div>
-            <div class="window__body">
-              <ol class="steps">
-                <li class="step">
-                  <p class="step__text">Write Raspberry Pi OS Lite (64-bit) with Raspberry Pi
-                    Imager, and let it set your user, Wi-Fi and SSH.</p>
-                </li>
-                <li class="step">
-                  <div class="step__body">
-                    <p class="step__text">Log in over SSH as your own user, not as root, and run
-                      this. It asks for your password once, and a few minutes later NeXTSTEP is
-                      on the Pi's screen.</p>
-                    <div class="codebox">
-                      <code class="codebox__code"><span class="codebox__prompt" aria-hidden="true">$</span> <span id="command"><span class="syntax__command">curl</span> <span class="syntax__flag">-fsSL</span> <span class="syntax__path">https://previous.li/install.sh</span> <span class="syntax__operator">|</span> <span class="syntax__command">bash</span></span></code>
-                      <button class="codebox__copy" type="button" aria-label="Copy" data-copy="command" data-umami-event="Copy install line">
-                        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#copy"></use></svg>
-                      </button>
-                    </div>
-                  </div>
-                </li>
-                <li class="step">
-                  <p class="step__text">Open the address it ends with,
-                    <code><span class="syntax__path">http://</span><wbr><span class="syntax__placeholder">&lt;hostname&gt;</span><wbr><span class="syntax__path">.local:8810</span></code>, in a browser on your
-                    network.</p>
-                </li>
-              </ol>
-            </div>
-          </div>
+      <div class="folder">
+        <div class="folder__tabs" data-versions>
+          <a class="folder__tab" href="#install-os" aria-label="Previously for Raspberry Pi OS">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#monitor"></use></svg>
+            <span class="folder__label">For Raspberry Pi OS</span>
+          </a>
+          <a class="folder__tab" href="#install-bm" aria-label="Previously on bare metal">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#terminal-window"></use></svg>
+            <span class="folder__label">Bare Metal</span>
+          </a>
         </div>
 
-        <div class="way">
-          <p class="way__text">Or write the ready image to a new card or USB stick of 8 GB or more, with nothing to type.</p>
-          <div class="window">
-            <div class="window__title">
-              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
-              Raspberry Pi Imager
+        <div class="folder__panel">
+          <div class="version" id="install-os">
+            <h3 class="version__head">Install Previously for Raspberry Pi OS</h3>
+            <div class="version__about">
+              <p class="version__text version__suits">It suits you if you want to look after the
+                NeXT from a browser and keep a Linux shell on the Pi.</p>
+              <p class="version__text">The emulator runs on Raspberry Pi OS Lite, 64 bit. A web
+                admin that looks like NeXTSTEP sets up the NeXT from any browser on your
+                network.</p>
+              <dl class="facts">
+                <dt>Runs on</dt>
+                <dd>Raspberry Pi OS on a Pi 4 or 5</dd>
+                <dt>Installs with</dt>
+                <dd>One line over SSH, or Raspberry Pi Imager</dd>
+                <dt>Systems</dt>
+                <dd>NeXTSTEP 3.3, and five more from the admin</dd>
+                <dt>Set up from</dt>
+                <dd>A web admin on port 8810</dd>
+              </dl>
             </div>
-            <div class="window__body">
-              <ol class="steps">
-                <li class="step">
-                  <p class="step__text">Install <a href="https://www.raspberrypi.com/software/"
-                    target="_blank" rel="noopener">Raspberry Pi Imager 2</a> on your computer, or
-                    update an older one.</p>
-                </li>
-                <li class="step">
-                  <div class="step__body">
-                    <p class="step__text">Download Previously for Raspberry Pi Imager and
-                      double-click the file. It is an Imager manifest. It opens Raspberry Pi
-                      Imager with Previously in its list, and tells the Imager how to customize
-                      the image.</p>
-                    <div class="download">
-                      <p class="download__release" id="release" hidden></p>
-                      <a class="button" href="https://github.com/phranck/previously/releases/latest/download/previously.rpi-imager-manifest" data-umami-event="Download for Imager">
-                        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
-                        Download
-                      </a>
-                    </div>
+            <div class="ways">
+              <div class="way">
+                <p class="way__text">Install it onto a Pi that runs Raspberry Pi OS Lite, 64 bit.</p>
+                <div class="window">
+                  <div class="window__title">
+                    <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#terminal-window"></use></svg>
+                    Terminal
                   </div>
-                </li>
-                <li class="step">
-                  <p class="step__text">Choose your Raspberry Pi 4 or 5, Previously, and the card
-                    or stick.</p>
-                </li>
-                <li class="step">
-                  <p class="step__text">Set the hostname, a user, a password and the Wi-Fi in the
-                    Imager's customization.</p>
-                </li>
-                <li class="step">
-                  <p class="step__text">Write it, put it into the Pi and switch it on. NeXTSTEP
-                    starts, and the admin answers at
-                    <code><span class="syntax__path">http://</span><wbr><span class="syntax__placeholder">&lt;hostname&gt;</span><wbr><span class="syntax__path">.local:8810</span></code>.</p>
-                </li>
-              </ol>
+                  <div class="window__body">
+                    <ol class="steps">
+                      <li class="step">
+                        <p class="step__text">Write Raspberry Pi OS Lite (64-bit) with Raspberry Pi
+                          Imager, and let it set your user, Wi-Fi and SSH.</p>
+                      </li>
+                      <li class="step">
+                        <div class="step__body">
+                          <p class="step__text">Log in over SSH as your own user, not as root, and run
+                            this. It asks for your password once, and a few minutes later NeXTSTEP is
+                            on the Pi's screen.</p>
+                          <div class="codebox">
+                            <code class="codebox__code"><span class="codebox__prompt" aria-hidden="true">$</span> <span id="command"><span class="syntax__command">curl</span> <span class="syntax__flag">-fsSL</span> <span class="syntax__path">https://previous.li/install.sh</span> <span class="syntax__operator">|</span> <span class="syntax__command">bash</span></span></code>
+                            <button class="codebox__copy" type="button" aria-label="Copy" data-copy="command" data-umami-event="Copy install line">
+                              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#copy"></use></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">Open the address it ends with,
+                          <code><span class="syntax__path">http://</span><wbr><span class="syntax__placeholder">&lt;hostname&gt;</span><wbr><span class="syntax__path">.local:8810</span></code>, in a browser on your
+                          network.</p>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <div class="way">
+                <p class="way__text">Or write the ready image to a new card or USB stick of 8 GB or more, with nothing to type.</p>
+                <div class="window">
+                  <div class="window__title">
+                    <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
+                    Raspberry Pi Imager
+                  </div>
+                  <div class="window__body">
+                    <ol class="steps">
+                      <li class="step">
+                        <p class="step__text">Install <a href="https://www.raspberrypi.com/software/"
+                          target="_blank" rel="noopener">Raspberry Pi Imager 2</a> on your computer, or
+                          update an older one.</p>
+                      </li>
+                      <li class="step">
+                        <div class="step__body">
+                          <p class="step__text">Download Previously for Raspberry Pi Imager and
+                            double-click the file. It is an Imager manifest. It opens Raspberry Pi
+                            Imager with Previously in its list, and tells the Imager how to customize
+                            the image.</p>
+                          <div class="download">
+                            <p class="download__release" data-release-repository="phranck/previously" data-release-name="Previously" data-release-image="previously-raspberry-pi.img.xz" hidden></p>
+                            <a class="button" href="https://github.com/phranck/previously/releases/latest/download/previously.rpi-imager-manifest" data-umami-event="Download for Imager">
+                              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
+                              Download
+                            </a>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">Choose your Raspberry Pi 4 or 5, Previously, and the card
+                          or stick.</p>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">Set the hostname, a user, a password and the Wi-Fi in the
+                          Imager's customization.</p>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">Write it, put it into the Pi and switch it on. NeXTSTEP
+                          starts, and the admin answers at
+                          <code><span class="syntax__path">http://</span><wbr><span class="syntax__placeholder">&lt;hostname&gt;</span><wbr><span class="syntax__path">.local:8810</span></code>.</p>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="version" id="install-bm">
+            <h3 class="version__head">Install Previously on bare metal</h3>
+            <div class="version__about">
+              <p class="version__text version__suits">It suits you if you want a Pi that is a NeXT
+                and nothing else.</p>
+              <p class="version__text">There is no operating system. The Pi starts the emulator
+                directly, and the NeXT starts within seconds. The F12 menu sets it up on the
+                Pi's own screen. It is new: 0.2.0 is its first release, tested on a Pi 4, a
+                Pi 5 and a Pi 500.</p>
+              <dl class="facts">
+                <dt>Runs on</dt>
+                <dd>No operating system, on a Pi 4, Pi 5 or Pi 500</dd>
+                <dt>Installs with</dt>
+                <dd>Raspberry Pi Imager</dd>
+                <dt>Systems</dt>
+                <dd>One of six, chosen in the Imager</dd>
+                <dt>Set up from</dt>
+                <dd>The F12 menu, and a web admin on port 8810</dd>
+              </dl>
+            </div>
+            <div class="ways">
+              <div class="way">
+                <p class="way__text">Write a card of 4 GB or more for a Raspberry Pi 4, Pi 5 or
+                  Pi 500, with nothing to type. You need a display on HDMI, a USB keyboard and a
+                  USB mouse, and Ethernet or Wi-Fi for the first start.</p>
+                <div class="window">
+                  <div class="window__title">
+                    <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
+                    Raspberry Pi Imager
+                  </div>
+                  <div class="window__body">
+                    <ol class="steps">
+                      <li class="step">
+                        <p class="step__text">Install <a href="https://www.raspberrypi.com/software/"
+                          target="_blank" rel="noopener">Raspberry Pi Imager 2</a> on your computer, or
+                          update an older one.</p>
+                      </li>
+                      <li class="step">
+                        <div class="step__body">
+                          <p class="step__text">Download Previously on bare metal for Raspberry Pi
+                            Imager and double-click the file. The Imager opens with Previously on
+                            offer once for each system: NeXTSTEP 2.2, 3.0, 3.2 and 3.3, and OPENSTEP
+                            4.0 and 4.2.</p>
+                          <div class="download">
+                            <p class="download__release" data-release-repository="phranck/previously-bm" data-release-name="Previously on bare metal" hidden></p>
+                            <a class="button" href="https://github.com/phranck/previously-bm/releases/latest/download/previously-bm.rpi-imager-manifest" data-umami-event="Download bare metal for Imager">
+                              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
+                              Download
+                            </a>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">Choose your Raspberry Pi, then the system you want,
+                          then the card.</p>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">For Wi-Fi, give the Imager the network's name and
+                          password when it offers to customize the card. Without them, the first start
+                          uses Ethernet.</p>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">Write it, put it into the Pi and switch it on. The first
+                          start fetches the system you chose and its ROMs, then NeXTSTEP starts. F12
+                          opens the menu that sets everything up.</p>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -214,8 +344,8 @@
         </p>
         <h2>The fastest way to get NeXTSTEP on your Raspberry Pi up and running</h2>
         <p class="section__lead">Previous is a NeXT emulator developed by Andreas Grabher.
-          Previously makes a Raspberry Pi boot into it, and puts the emulator's settings
-          into a web admin you open from any browser in your home.</p>
+          Previously makes a Raspberry Pi boot into it, either on Raspberry Pi OS or with
+          no operating system underneath.</p>
       </div>
 
       <figure class="shot film">
@@ -249,7 +379,19 @@
             Nothing but NeXTSTEP
           </h3>
           <p class="card__text">Switch the Pi on and it boots straight into NeXTSTEP. There
-            is no boot message, no Linux login and no desktop in between.</p>
+            is no Linux login and no desktop in between. On bare metal there is no Linux at
+            all, and the NeXT starts within seconds.</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
+            Six systems to choose from
+          </h3>
+          <p class="card__text">NeXTSTEP 2.2, 3.0, 3.2 and 3.3, and OPENSTEP 4.0 and 4.2. On
+            Raspberry Pi OS, 3.3 comes with the installation and the admin fetches the others
+            from archive.org. On bare metal you choose one in Raspberry Pi Imager, and the
+            first start fetches it.</p>
         </article>
 
         <article class="card">
@@ -257,19 +399,19 @@
             <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#sliders-horizontal"></use></svg>
             An admin like NeXTSTEP
           </h3>
-          <p class="card__text">Pick one of eleven NeXT machines and set memory, drives and
-            ports with switches and sliders. Drop a saved configuration onto its window to
-            start it.</p>
+          <p class="card__text">On Raspberry Pi OS, pick one of eleven NeXT machines in the
+            web admin and set memory, drives and ports with switches and sliders. Drop a
+            saved configuration onto its window to start it.</p>
         </article>
 
         <article class="card">
           <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
-            Six systems on one card
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#monitor"></use></svg>
+            The F12 menu
           </h3>
-          <p class="card__text">NeXTSTEP 3.3 comes with the installation. The admin fetches
-            NeXTSTEP 2.2, 3.0 and 3.2 and OPENSTEP 4.0 and 4.2 from archive.org, and the Pi
-            boots whichever you choose.</p>
+          <p class="card__text">On bare metal, F12 opens a menu in NeXTSTEP's look on the
+            Pi's own screen. It sets the machine, the disks, the display, the sound and the
+            network, with the keyboard or the mouse.</p>
         </article>
 
         <article class="card">
@@ -277,8 +419,18 @@
             <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#clock-counter-clockwise"></use></svg>
             Copies of your disks
           </h3>
-          <p class="card__text">Copy a system's disk before you try something new. If it
-            goes wrong, put the copy back.</p>
+          <p class="card__text">On Raspberry Pi OS, the admin copies a system's disk before
+            you try something new. If it goes wrong, put the copy back.</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#archive"></use></svg>
+            Your own ROMs and disks
+          </h3>
+          <p class="card__text">On bare metal, the card shows up on a computer as a drive
+            named PREVIOUSLY. Put your own ROMs into its <code><span class="syntax__path">roms</span></code> folder and
+            your own disk images into <code><span class="syntax__path">disks</span></code>.</p>
         </article>
       </div>
     </div>
@@ -292,7 +444,8 @@
           The admin
         </p>
         <h2>It looks like the machine it configures</h2>
-        <p class="section__lead">The admin is built with great care for detail, as close
+        <p class="section__lead">The web admin of Previously for Raspberry Pi OS is built
+          with great care for detail, as close
           to the original as it gets: the icons, the window buttons, the grays and the
           rasters are NeXTSTEP's own, down to the pixel. It speaks English, German, French,
           Italian, Spanish and Swedish, just like the original.</p>
@@ -309,7 +462,8 @@
         <img src="site/shots/workspace.png?v=8fea0af3" width="2240" height="1664" loading="lazy"
              alt="The admin tool in a browser: the Workspace menu, the About window of the emulated NeXTcube with NeXTdimension, the Info window with a drawing of the Raspberry Pi 5 and the board's readings, the Notifications module of Preferences, the Config Editor on a NeXTcube, Activity Monitor with a row of lamps for each core and charts of the load and the emulator, and in front of them a File Viewer of the machines that come with Previously, the running one greyed.">
       </div>
-      <figcaption class="shot__caption">This is a recent screenshot of Previously. Not
+      <figcaption class="shot__caption">This is a recent screenshot of Previously for
+        Raspberry Pi OS. Not
         only does it look like NeXTSTEP, it feels like it, too. You'll love this admin
         right away.</figcaption>
     </figure>
@@ -323,6 +477,9 @@
           Before you run it
         </p>
         <h2>What the install command does to your Pi, and how it comes off again</h2>
+        <p class="section__lead">This is about Previously for Raspberry Pi OS. On bare
+          metal there is nothing to install and nothing to take off, because the card
+          Raspberry Pi Imager writes is all of it.</p>
       </div>
 
       <div class="cards cards--pairs">
@@ -402,183 +559,329 @@
         <p class="section__lead">A few things worth knowing before the card is written.</p>
       </div>
 
-      <div class="answers">
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>Is a Pi 4 enough, or do I need a Pi 5?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">Yes. Previously is built and tested on both. The cube it
-                emulates out of the box is a NeXTcube Turbo with a 68040 at 33 MHz and 128 MB
-                of memory. Nothing in the installer turns a Pi 3 or a Pi 400 away, but those are
-                not what it is made on.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>What does the Pi's screen show?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">NeXTSTEP's own picture, 1120 by 832 pixels in four grays
-                on the default cube, full screen on whatever hangs on the HDMI port, with black
-                at the sides where your monitor is wider. The NeXT lives on that screen; the
-                admin in the browser only sets it up, and Grab in the admin takes a screenshot of
-                it when asked.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>Where do keyboard and mouse go?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">Into the Pi. The admin passes nothing you type into
-                NeXTSTEP. Inside Previous, F10 is the NeXT's power key, F12 opens the emulator's
-                own settings and F11 leaves full screen.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>Is there sound?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">Yes. Plug a USB speaker into the Pi and NeXTSTEP plays
-                through it. The Info window in the admin names the sound card it sees.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>How do I switch it off?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">In the admin's Info window, with Power Off or Restart.
-                Either one shuts NeXTSTEP down through its power key first and waits for it,
-                because cutting the power under a running NeXTSTEP damages its disk the way it
-                damaged a real one. Power Off in the admin's window for the emulated machine
-                stops only the machine, until Power On or the next boot of the Pi.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>Does the emulated NeXT see my network?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">Its Ethernet is switched on in the configuration the
-                installer writes, and the Config Editor is where you turn it off or change the
-                socket. Previously writes nothing beyond that, so what the NeXT reaches from
-                there is Previous's own default.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>Does it need the internet once it runs?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">No. It reaches out only when asked: to GitHub when the
-                Info window checks for a newer release, to archive.org when you fetch a system,
-                and to the Window Maker Live archive, or its copy on previous.li, when the
-                emulator is installed or updated.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>Can I still get a shell on the Pi?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">Yes. SSH stays the way in, exactly as before. The Terminal
-                window in the admin is that same SSH login in a browser: it asks for a Pi user's
-                password, not the admin's, and takes one session at a time.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>What if I forget the Previously Admin password?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">Remove the password file on the Pi, over SSH. From that
-                moment the admin is unclaimed again, and the next change chooses a new one.</p>
-              <div class="codebox">
-                <code class="codebox__code" id="reset-command"><span class="syntax__command">sudo</span> <span class="syntax__command">rm</span> <span class="syntax__path">/var/lib/previously/password</span></code>
-                <button class="codebox__copy" type="button" aria-label="Copy" data-copy="reset-command" data-umami-event="Copy reset command">
-                  <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#copy"></use></svg>
-                </button>
+      <div class="version" data-answers-for="install-os">
+        <h3 class="version__head">Previously for Raspberry Pi OS</h3>
+        <div class="answers">
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Is a Pi 4 enough, or do I need a Pi 5?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Yes, a Pi 4 is enough. Previously is built and tested on both. The cube it
+                  emulates out of the box is a NeXTcube Turbo with a 68040 at 33 MHz and 128 MB
+                  of memory. Nothing in the installer turns a Pi 3 or a Pi 400 away, but those are
+                  not what it is made on.</p>
               </div>
             </div>
-          </div>
-        </details>
+          </details>
 
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>Can it share a Pi with other things?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">No, better not. It takes the first console and the screen
-                for itself and silences the boot, so it belongs on a Pi of its own.</p>
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>What does the Pi's screen show?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">NeXTSTEP's own picture, 1120 by 832 pixels in four grays
+                  on the default cube, full screen on whatever hangs on the HDMI port, with black
+                  at the sides where your monitor is wider. The NeXT lives on that screen; the
+                  admin in the browser only sets it up, and Grab in the admin takes a screenshot of
+                  it when asked.</p>
+              </div>
             </div>
-          </div>
-        </details>
+          </details>
 
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>What does it cost, and where is the code?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">Nothing, and on GitHub: the admin, the installer and the
-                helper in one repository, with the releases beside them. Questions and anything
-                that does not work go into its issues.</p>
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Where do keyboard and mouse go?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Into the Pi. The admin passes nothing you type into
+                  NeXTSTEP. Inside Previous, F10 is the NeXT's power key, F12 opens the emulator's
+                  own settings and F11 leaves full screen.</p>
+              </div>
             </div>
-          </div>
-        </details>
+          </details>
 
-        <details class="answer">
-          <summary class="answer__question">
-            <h3>Is there a ready made image to write?</h3>
-            <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
-          </summary>
-          <div class="answer__body">
-            <div class="answer__content">
-              <p class="answer__text">Yes. Since 1.11.0 every release comes with one for
-                Raspberry Pi Imager, see <a href="#install">Install</a> above.</p>
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Is there sound?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Yes. Plug a USB speaker into the Pi and NeXTSTEP plays
+                  through it. The Info window in the admin names the sound card it sees.</p>
+              </div>
             </div>
-          </div>
-        </details>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>How do I switch it off?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">In the admin's Info window, with Power Off or Restart.
+                  Either one shuts NeXTSTEP down through its power key first and waits for it,
+                  because cutting the power under a running NeXTSTEP damages its disk the way it
+                  damaged a real one. Power Off in the admin's window for the emulated machine
+                  stops only the machine, until Power On or the next boot of the Pi.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Does the emulated NeXT see my network?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Its Ethernet is switched on in the configuration the
+                  installer writes, and the Config Editor is where you turn it off or change the
+                  socket. Previously writes nothing beyond that, so what the NeXT reaches from
+                  there is Previous's own default.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Does it need the internet once it runs?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">No. It reaches out only when asked: to GitHub when the
+                  Info window checks for a newer release, to archive.org when you fetch a system,
+                  and to the Window Maker Live archive, or its copy on previous.li, when the
+                  emulator is installed or updated.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Can I still get a shell on the Pi?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Yes. SSH stays the way in, exactly as before. The Terminal
+                  window in the admin is that same SSH login in a browser: it asks for a Pi user's
+                  password, not the admin's, and takes one session at a time.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>What if I forget the Previously Admin password?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Remove the password file on the Pi, over SSH. From that
+                  moment the admin is unclaimed again, and the next change chooses a new one.</p>
+                <div class="codebox">
+                  <code class="codebox__code" id="reset-command"><span class="syntax__command">sudo</span> <span class="syntax__command">rm</span> <span class="syntax__path">/var/lib/previously/password</span></code>
+                  <button class="codebox__copy" type="button" aria-label="Copy" data-copy="reset-command" data-umami-event="Copy reset command">
+                    <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#copy"></use></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Can it share a Pi with other things?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Not really. As soon as the Pi switches on, Previously
+                  fills the whole screen and keyboard with the NeXT, so the Pi no longer works as a
+                  normal desktop. Give Previously a Pi of its own.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Is there a ready made image to write?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Yes. Since 1.11.0 every release comes with one for
+                  Raspberry Pi Imager, see <a href="#install-os">Install</a> above.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="version" data-answers-for="install-bm">
+        <h3 class="version__head">Previously on bare metal</h3>
+        <div class="answers">
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Which Raspberry Pi does it run on?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">A Raspberry Pi 4 Model B, a Pi 5 or a Pi 500, which are the boards it is tested
+                  on. A Pi 400 or a Pi 500+ starts the same kernels, but neither has run it yet.
+                  A Pi 3 or older is far too slow for the NeXT's 68030 and 68040.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>What does the Pi's screen show?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">The NeXT's 1120x832 resolution is shown as large as the
+                  display takes it in its own preferred mode, with square pixels. It stays sharp where the picture's height
+                  is a whole multiple of 832 lines, and is scaled smoothly at any other size.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Where do keyboard and mouse go?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Into the Pi, a USB keyboard and a USB mouse. F12 opens the F12 menu, and F10 or
+                  Delete is the NeXT's power key. The Windows key is Command, and Alt is
+                  Alternate.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Is there sound?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Yes, through a USB sound device, HDMI or the headphone jack. The Sound panel in
+                  the F12 menu chooses the output, and Automatic takes a USB sound device
+                  first.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>How do I switch it off?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">With Power Off in the F12 menu. It answers NeXTSTEP's Power panel with Turn It
+                  Off and switches the Pi off once the NeXT is off. A Pi 5's power button or a
+                  Pi 500's power key shuts it down as well, but leaves the Power panel for you
+                  to answer.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>Does the emulated NeXT see my network?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Yes, once the Pi itself is on Ethernet or Wi-Fi. The NeXT lies on a small
+                  network inside Previously and reaches what the Pi reaches, such as web, ftp and
+                  telnet servers. No other computer can open a connection to the NeXT.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>How do I open the web admin?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Choose Ethernet or Wi-Fi in the Network panel of the F12 menu, and restart
+                  Previously. The screen then shows the admin's address, which is
+                  <code><span class="syntax__path">http://previously.local:8810</span></code>
+                  unless you gave the Pi another name. Until the admin has a password, the screen
+                  also shows a code of eight digits, which setting the password asks for.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>What if I forget the admin password?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">Set a new one on the Pi itself, in the Administration panel of the F12 menu. It
+                  replaces the old one, and every browser signs in again.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>How do I update it?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">From the web admin. It looks for a new release on its own
+                  and shows it when there is one. One click installs it, and the Pi restarts into
+                  the new release. Your settings, ROMs and disks stay as they are.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="version">
+        <h3 class="version__head">Both versions</h3>
+        <div class="answers">
+          <details class="answer">
+            <summary class="answer__question">
+              <h4>What does it cost, and where is the code?</h4>
+              <svg class="icon answer__caret" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#caret-circle-double-down"></use></svg>
+            </summary>
+            <div class="answer__body">
+              <div class="answer__content">
+                <p class="answer__text">It costs nothing. The code is on GitHub, each version in a
+                  repository of its own with its releases beside it:
+                  <a href="https://github.com/phranck/previously" target="_blank" rel="noopener">Previously for Raspberry Pi OS</a>
+                  and
+                  <a href="https://github.com/phranck/previously-bm" target="_blank" rel="noopener">Previously on bare metal</a>.
+                  Questions and anything that does not work go into the issues of the version it
+                  is about.</p>
+              </div>
+            </div>
+          </details>
+        </div>
       </div>
     </div>
   </section>
@@ -587,7 +890,8 @@
 
 <footer class="foot">
   <div class="measure foot__row">
-    <nav class="foot__links">
+    <nav class="foot__links" aria-label="Previously for Raspberry Pi OS">
+      <span class="foot__label">Raspberry Pi OS</span>
       <a href="https://github.com/phranck/previously" target="_blank" rel="noopener">
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#github"></use></svg>
         Source
@@ -604,6 +908,29 @@
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#question"></use></svg>
         Issues
       </a>
+    </nav>
+
+    <nav class="foot__links" aria-label="Previously on bare metal">
+      <span class="foot__label">Bare metal</span>
+      <a href="https://github.com/phranck/previously-bm" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#github"></use></svg>
+        Source
+      </a>
+      <a href="https://github.com/phranck/previously-bm/blob/main/docs/guide.md" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#info"></use></svg>
+        Guide
+      </a>
+      <a href="https://github.com/phranck/previously-bm/releases" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
+        Releases
+      </a>
+      <a href="https://github.com/phranck/previously-bm/issues" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#question"></use></svg>
+        Issues
+      </a>
+    </nav>
+
+    <nav class="foot__links" aria-label="More">
       <a href="/nextfiles/">
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#archive"></use></svg>
         NeXTfiles
@@ -642,7 +969,7 @@
 </footer>
 
 <script src="site/copy.js?v=eeed00d0"></script>
-<script src="site/site.js?v=81ed4def"></script>
+<script src="site/site.js?v=ed94bbf3"></script>
 
 <script defer src="https://umami.layered.work/script.js" data-website-id="490691ab-30ee-4131-87d3-ca58d8da2d5a" data-domains="previous.li"></script>
 </body>
