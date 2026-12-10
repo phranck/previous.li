@@ -727,6 +727,10 @@ kbd {
 .folder__tab {
   /* How much of the picked surface a tab under the pointer shows. */
   --folder-tab-hover: 0.5;
+  /* How far the glyph rises so its ink centers on the capitals of the heading
+     face, whose cap band sits above the middle of its line. The two glyphs'
+     ink differs by a little, so the shift centers the pair. */
+  --folder-tab-glyph-shift: -0.078em;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -832,6 +836,9 @@ kbd {
     font-family: "Barlow Condensed", var(--font);
     font-weight: 300;
     font-size: var(--text-base);
+    /* The condensed face's capitals center on its line, so the glyph barely
+       moves. */
+    --folder-tab-glyph-shift: -0.01em;
   }
 }
 
@@ -1089,14 +1096,19 @@ kbd {
 }
 
 /* As wide as every glyph beside text on this page, and as tall as the title's
-   line, so the glyph centers on the middle of the first line. On this face at
-   --line-tight that middle is the cap midline. A tab of the versions' folder
-   is set as such a title. */
+   line, so the glyph's box centers on the middle of the first line. A tab of
+   the versions' folder is set as such a title. */
 .card__title .icon,
 .folder__tab .icon {
   width: calc(1em * var(--icon-scale));
   height: calc(1em * var(--line-tight));
   color: var(--accent);
+}
+
+/* A tab's glyph moves so its ink centers on the band of the label's capitals
+   rather than on the line box. The shift is the tab's own, set per face. */
+.folder__tab .icon {
+  translate: 0 var(--folder-tab-glyph-shift);
 }
 
 .card__text {
