@@ -76,9 +76,10 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* The face of the folder's tabs. Fontsource's latin file at the one weight the
-   tabs use, whose strokes ink about as much of a line as the wordmark's
-   dots. */
+/* The face of the folder's tabs on a phone, where the wordmark's face is too
+   wide for both tabs. Fontsource's latin file at the one weight the tabs use,
+   whose strokes ink about as much of a line as the wordmark's dots. Only the
+   phone's rule names it, so no other screen fetches it. */
 @font-face {
   font-family: "Barlow Condensed";
   font-style: normal;
@@ -202,10 +203,6 @@
   --folder-text-inset: calc(var(--folder-radius) / 2);
   /* The tabs' top corners, half the folder's curve. */
   --folder-tab-radius: calc(var(--folder-radius) / 2);
-  /* The tabs' labels, in a condensed face whose light strokes weigh about as
-     much as the heading face's dots, so both labels fit a phone's column. */
-  --folder-tab-font: "Barlow Condensed", var(--font);
-  --folder-tab-weight: 300;
   /* The surface of the folder's panel and of the tab picked, which share it so
      the two read as one sheet. It is the lighter of the card surfaces, so the
      sheet stands above the tab behind it and the windows it holds sink into
@@ -724,24 +721,25 @@ kbd {
 
 /* Each tab is positioned, so it paints over the panel's top line, and holds
    its own layers, so its surfaces lie between its edge and its label. Its
-   label is set at a card title's size, in the tabs' own face with the glyph
-   beside it, and keeps to one line. */
+   label is set as a card's title is, in the heading face with the glyph
+   beside it, and keeps to one line. A tab is one step lower than the panel's
+   padding above and below its label, so the row stays low over the panel. */
 .folder__tab {
   /* How much of the picked surface a tab under the pointer shows. */
   --folder-tab-hover: 0.5;
   position: relative;
   isolation: isolate;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-1);
-  padding: var(--folder-padding);
+  padding: var(--space-1) var(--folder-padding);
   border: var(--card-border-width) solid var(--rule);
   border-bottom: 0;
   border-radius: var(--folder-tab-radius) var(--folder-tab-radius) 0 0;
   background: var(--paper-sunk);
   color: var(--ink);
-  font-family: var(--folder-tab-font);
-  font-weight: var(--folder-tab-weight);
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
   font-size: var(--text-card-title);
   line-height: var(--line-tight);
   text-decoration: none;
@@ -823,12 +821,16 @@ kbd {
   display: none;
 }
 
-/* Both tabs stand side by side on a phone as well, at the largest size at
-   which both labels keep to one line in a column of 327 pixels. Both tabs
-   together are 302 pixels wide at that size, which a screen narrower than 350
-   pixels no longer holds, so there the labels step down once more. */
+/* Both tabs stand side by side on a phone as well. "For Raspberry Pi OS" and
+   "Bare Metal" in the heading face are wider together than a phone's column at
+   any size of the scale, so their labels take the condensed face there, at the
+   largest size at which both keep to one line in a column of 327 pixels. Both
+   tabs together are 302 pixels wide at that size, which a screen narrower
+   than 350 pixels no longer holds, so there the labels step down once more. */
 @media (max-width: 640px) {
   .folder__tab {
+    font-family: "Barlow Condensed", var(--font);
+    font-weight: 300;
     font-size: var(--text-base);
   }
 }
