@@ -1,6 +1,6 @@
-/* Three of the things on this page that do anything: the film's player,
-   saying which release each download fetches, and folding the answers under
-   their questions. Copying a command is site/copy.js, which this page loads
+/* Four of the things on this page that do anything: the film's player,
+   saying which release each download fetches, showing the install steps of
+   the version picked, and folding the answers under their questions. Copying a command is site/copy.js, which this page loads
    first, and showGlyph comes from there. Everything else the page does is
    layout and a link. */
 
@@ -234,14 +234,159 @@ for (const line of document.querySelectorAll(".download__release")) {
   showRelease(line);
 }
 
+/**
+ * The duration and easing every movement on this page takes, which motion.css
+ * states and shortens for somebody who asked for less motion.
+ *
+ * @returns {{duration: number, easing: string}} Timing for element.animate.
+ */
+function pageMotion() {
+  const motion = getComputedStyle(document.documentElement);
+  return {
+    duration: parseFloat(motion.getPropertyValue("--duration")),
+    easing: motion.getPropertyValue("--ease").trim(),
+  };
+}
+
+/* --- the version to install -----------------------------------------------
+
+   The cards of the two versions pick which version's install steps the page
+   shows. Without the script each card's button links to its install block,
+   and both blocks stand one under the other. The script makes the cards a row
+   of tabs and hides the block that is not picked, so the page shows one way of
+   installing at a time.
+
+   Each block's id is also the address that picks it, such as #install-bm, so
+   a link elsewhere on the page or from another site opens the section with
+   that version shown. Picking a card writes its address into the location
+   without moving the page. */
+
+/** The row of version cards. */
+const versionList = document.querySelector("[data-versions]");
+
+/** Each version's card, with the install block it shows, in the page's order. */
+const versions = [...versionList.querySelectorAll(".card")].map((card) => {
+  const link = card.querySelector(".card__foot .button");
+  return { card, link, block: document.getElementById(link.hash.slice(1)), address: link.hash };
+});
+
+/** The glyph a card's button shows while its version is picked, and while it is not. */
+const PICKED_GLYPH = "check";
+const UNPICKED_GLYPH = "download-simple";
+
+/** Keys that move along a row of tabs, and where each one moves from the current tab. */
+const TAB_MOVES = {
+  ArrowLeft: (index, count) => (index - 1 + count) % count,
+  ArrowRight: (index, count) => (index + 1) % count,
+  Home: () => 0,
+  End: (index, count) => count - 1,
+};
+
+/**
+ * Shows one version's install block and marks its card as picked.
+ *
+ * @param {{card: HTMLElement, link: HTMLAnchorElement, block: HTMLElement}} picked The version to show.
+ * @param {boolean} fadeIn Whether the block that appears fades in, which it
+ *   does whenever somebody picks it rather than the page opening with it.
+ */
+function showVersion(picked, fadeIn) {
+  for (const version of versions) {
+    const isPicked = version === picked;
+    const wasHidden = version.block.hidden;
+    version.card.setAttribute("aria-selected", String(isPicked));
+    version.card.tabIndex = isPicked ? 0 : -1;
+    showGlyph(version.link.querySelector("use"), isPicked ? PICKED_GLYPH : UNPICKED_GLYPH);
+    version.block.hidden = !isPicked;
+    if (isPicked && wasHidden && fadeIn) {
+      version.block.animate([{ opacity: 0 }, { opacity: 1 }], pageMotion());
+    }
+  }
+}
+
+/**
+ * Picks a version from its card and keeps its address, without scrolling.
+ *
+ * @param {{card: HTMLElement, address: string}} picked The version picked.
+ */
+function pickVersion(picked) {
+  showVersion(picked, true);
+  history.replaceState(null, "", picked.address);
+}
+
+/**
+ * The version an address names.
+ *
+ * @param {string} address A location's hash, such as "#install-bm".
+ * @returns {object | undefined} The version, or none where the address names another place.
+ */
+function versionAt(address) {
+  return versions.find((version) => version.address === address);
+}
+
+/* The cards become tabs. A tab's contents are read as one, so its name is the
+   card's title and the rest of the card describes it. The button in a card's
+   foot stays as what it looks like, but the whole card takes the click, and a
+   link inside a tab would be a control inside a control. */
+versionList.setAttribute("role", "tablist");
+versionList.setAttribute("aria-labelledby", "versions-title");
+for (const version of versions) {
+  const { card, link, block } = version;
+  card.setAttribute("role", "tab");
+  card.setAttribute("aria-labelledby", card.querySelector(".card__title").id);
+  card.setAttribute("aria-describedby", card.querySelector(".card__body").id);
+  card.id = `${block.id}-tab`;
+  card.setAttribute("aria-controls", block.id);
+  link.removeAttribute("href");
+  block.setAttribute("role", "tabpanel");
+  block.setAttribute("aria-labelledby", card.id);
+  card.addEventListener("click", () => pickVersion(version));
+}
+
+versionList.addEventListener("keydown", (event) => {
+  const index = versions.findIndex((version) => version.card === document.activeElement);
+  if (index < 0) {
+    return;
+  }
+  if (event.key === " " || event.key === "Enter") {
+    event.preventDefault();
+    pickVersion(versions[index]);
+    return;
+  }
+  const move = TAB_MOVES[event.key];
+  if (!move) {
+    return;
+  }
+  event.preventDefault();
+  const next = versions[move(index, versions.length)];
+  pickVersion(next);
+  next.card.focus();
+});
+
+/* A link to a version's address shows that version and brings its block into
+   view. The browser has already tried to scroll to it by then, and failed
+   where the block was hidden. */
+window.addEventListener("hashchange", () => {
+  const named = versionAt(location.hash);
+  if (named) {
+    showVersion(named, true);
+    named.block.scrollIntoView();
+  }
+});
+
+/* The page opens with the version its address names, and otherwise with the
+   first. Hiding the other block moves the named one, so the page is put back
+   in front of it at once. */
+const openingVersion = versionAt(location.hash);
+showVersion(openingVersion ?? versions[0], false);
+openingVersion?.block.scrollIntoView({ behavior: "instant" });
+
 /* --- the answers ----------------------------------------------------------
 
    Each question is a details element, which opens and closes without any of
    this. What the script adds is the movement: the answer's height travels
    rather than jumping, which a stylesheet cannot do in WebKit, because WebKit
    does not interpolate a height to auto. The movement runs on the browser's
-   own timeline and takes the page's own duration and easing, which
-   motion.css states and shortens for somebody who asked for less motion. */
+   own timeline and takes the page's own duration and easing. */
 
 /**
  * Opens or closes one answer by moving its height from where it stands to
@@ -268,12 +413,8 @@ function fold(answer, body) {
   answer.toggleAttribute("data-closing", closing);
   const to = closing ? 0 : body.getBoundingClientRect().height;
 
-  const motion = getComputedStyle(document.documentElement);
   body.style.overflow = "clip";
-  const movement = body.animate([{ height: `${from}px` }, { height: `${to}px` }], {
-    duration: parseFloat(motion.getPropertyValue("--duration")),
-    easing: motion.getPropertyValue("--ease").trim(),
-  });
+  const movement = body.animate([{ height: `${from}px` }, { height: `${to}px` }], pageMotion());
   movement.addEventListener("finish", () => {
     body.style.overflow = "";
     if (closing) {

@@ -28,6 +28,10 @@ a {
     transform var(--duration) var(--ease);
 }
 
+.card[role="tab"] {
+  transition: border-color var(--duration) var(--ease);
+}
+
 .player__bar {
   transition: opacity var(--duration) var(--ease);
 }

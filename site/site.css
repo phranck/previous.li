@@ -612,14 +612,12 @@ kbd {
 
 /* --- the install block --------------------------------------------------- */
 
-/* The two ways onto a Pi, one above the other, so each is read whole before
-   the other begins. They stand centred, 32 pixels in from either side of the
-   column, which is 1072 wide inside the measure's padding. */
+/* The ways onto a Pi, one above the other, so each is read whole before the
+   other begins. They take the whole column, as the cards of the versions above
+   them do, so both begin at the same edge. */
 .ways {
   display: grid;
   gap: var(--space-6);
-  max-width: 1008px;
-  margin-inline: auto;
 }
 
 /* --- the versions -------------------------------------------------------- */
@@ -637,13 +635,7 @@ kbd {
   font-size: var(--text-2xl);
 }
 
-/* Ways stand centred and narrower than the column, so the heading above them
-   takes their width and begins where the text above a window begins. */
-.version:has(.ways) {
-  max-width: 1008px;
-  margin-inline: auto;
-}
-
+/* Above ways the heading begins where the text above a window begins. */
 .version:has(.ways) .version__head {
   padding-inline-start: var(--window-text-inset);
 }
@@ -930,6 +922,34 @@ kbd {
   margin: var(--space-1) 0 0;
   padding-inline-start: var(--control-text-inset);
   font-size: var(--text-sm);
+}
+
+/* The cards of the versions as tabs, which site.js makes of them: the whole
+   card is pressed, and the one picked carries the accent on its edge and the
+   accent's wash on its button, beside a check mark, so it does not read as a
+   thing still to press. The button of the other stays filled, as the version
+   on offer. */
+.card[role="tab"] {
+  cursor: pointer;
+}
+
+.card[role="tab"][aria-selected="true"] {
+  border-color: var(--accent);
+  cursor: default;
+}
+
+.card[role="tab"]:hover .button {
+  background: var(--accent-hover);
+}
+
+.card[role="tab"][aria-selected="true"] .button {
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+/* The ring of focus follows the card's own corner. */
+.card[role="tab"]:focus-visible {
+  border-radius: var(--card-radius);
 }
 
 .facts dt {

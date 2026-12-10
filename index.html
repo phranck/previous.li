@@ -36,8 +36,8 @@
 
 <link rel="preload" href="site/fonts/inter-tight-variable-latin.woff2?v=77fefe8c" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="site/fonts/bitcount-grid-single-variable-latin.woff2?v=04cd4c4a" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/site.css?v=40cc0d5f">
-<link rel="stylesheet" href="site/motion.css?v=2cb4683a">
+<link rel="stylesheet" href="site/site.css?v=e1f73b5c">
+<link rel="stylesheet" href="site/motion.css?v=2fb32cc2">
 
 <script type="application/ld+json">
 [
@@ -134,21 +134,21 @@
           <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
           Install
         </p>
-        <h2>Two versions of Previously, and which one suits you</h2>
+        <h2 id="versions-title">Two versions of Previously, and which one suits you</h2>
         <p class="section__lead">Both boot a Raspberry Pi straight into NeXTSTEP under the
           Previous emulator. They differ in what lies under the emulator and in how you
           look after the NeXT.</p>
       </div>
 
-      <div class="cards cards--pairs">
+      <div class="cards cards--pairs" data-versions>
         <article class="card card--parts">
           <header class="card__head">
-            <h3 class="card__title">
+            <h3 class="card__title" id="version-os-title">
               <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#terminal-window"></use></svg>
               Previously for Raspberry Pi OS
             </h3>
           </header>
-          <div class="card__body">
+          <div class="card__body" id="version-os-text">
             <p class="card__text">The emulator runs on Raspberry Pi OS Lite, 64 bit. A web
               admin that looks like NeXTSTEP sets up the NeXT from any browser on your
               network.</p>
@@ -175,12 +175,12 @@
 
         <article class="card card--parts">
           <header class="card__head">
-            <h3 class="card__title">
+            <h3 class="card__title" id="version-bm-title">
               <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#monitor"></use></svg>
               Previously on bare metal
             </h3>
           </header>
-          <div class="card__body">
+          <div class="card__body" id="version-bm-text">
             <p class="card__text">There is no operating system. The Pi starts the emulator
               directly, and the NeXT starts within seconds. The F12 menu sets it up on the
               Pi's own screen.</p>
@@ -988,7 +988,7 @@
 </footer>
 
 <script src="site/copy.js?v=eeed00d0"></script>
-<script src="site/site.js?v=5b4bf171"></script>
+<script src="site/site.js?v=81c3dc53"></script>
 
 <script defer src="https://umami.layered.work/script.js" data-website-id="490691ab-30ee-4131-87d3-ca58d8da2d5a" data-domains="previous.li"></script>
 </body>
