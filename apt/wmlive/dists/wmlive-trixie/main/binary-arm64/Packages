@@ -1017,6 +1017,27 @@ Description: interactive post-processing tool for scanned pages
  project.
 
 Package: stepsync
+Version: 1.1-0wmlive1
+Architecture: arm64
+Maintainer: Window Maker Live <wmlive@rumbero.org>
+Installed-Size: 234
+Depends: gnustep-back0.32, gnustep-base-runtime (>= 1.31.1), gnustep-gui-runtime (>= 0.32.0), libc6 (>= 2.34), libgnustep-base1.31 (>= 1.31.1), libgnustep-gui0.32 (>= 0.32.0), libobjc4 (>= 4.2.1)
+Homepage: https://gap.nongnu.org/stepsync
+Priority: optional
+Section: gnustep
+Filename: pool/main/s/stepsync/stepsync_1.1-0wmlive1_arm64.deb
+Size: 40444
+SHA512: 5a72ffaad5d0800fcccd9986d3398a22d816e829eb03831226f9c8cc623ae2b4914769eb6ceed6943ece60afc80a2080aae6455e4810e078aa45f9f937f7ee3e
+SHA256: 8febbb3f01e4d86900a42a9bd981bdd1345d313d780e261b45445e55d3213556
+SHA1: 0c1710ce04513eaab43fb5bde61b0af9b78b51b3
+MD5sum: 176195a2614b1ac742491584c4d969e9
+Description: File sync or back-up tool for GNUstep
+ StepSync allows synchronization of folders, optionally recursively
+ descending in sub-folders. It allows thus various options of performing
+ backups: pure insertion, updates and including full synchronization by
+ importing changes from target to source.
+
+Package: stepsync
 Version: 1.0-1wmlive4
 Architecture: arm64
 Maintainer: Window Maker Live <wmlive@rumbero.org>
@@ -1234,6 +1255,25 @@ Description: Preconfigured firefox-esr profile folder for Window Maker Live
  sample default configuration for the /etc/skel directory.
 
 Package: wmlive-skel-palemoon
+Version: 1.52
+Architecture: all
+Maintainer: Paul Seelig <wmlive@rumbero.org>
+Installed-Size: 32614
+Depends: palemoon (>= 34.1.0)
+Homepage: http://wmlive.rumbero.org
+Priority: optional
+Section: x11
+Filename: pool/main/w/wmlive-skel-palemoon/wmlive-skel-palemoon_1.52_all.deb
+Size: 16349344
+SHA512: 865f04cd426ddcfc14a58985b36397b1cff6940e6220678b0dd3ce49cbcf5abe0b92a35135146e545b744dc9fcaed340e53f11de4a52ddf8c047a73e431d17c3
+SHA256: 61c8d93042c36d652fd4f775817a6c90733a34646f6baaa7222ff17dc544d2af
+SHA1: ef206bfa6d5f2fdd8b10bd06955d0d22b7747e87
+MD5sum: d81b60cc0dc07f7fabe35dd8da167bf2
+Description: Preconfigured palemoon profile folder for Window Maker Live
+ Assorted addons, langpacks, and preconfiguration settings for palemoon to be
+ used as sample default configuration for the /etc/skel directory.
+
+Package: wmlive-skel-palemoon
 Version: 1.51
 Architecture: all
 Maintainer: Paul Seelig <wmlive@rumbero.org>
@@ -1248,25 +1288,6 @@ SHA512: 44e34d60de59132bc50523555048d3b6780f8b61934f499f5920924db3d24182bb3d9030
 SHA256: 6fb226a925628feb54ecb8bb87b03ef1ef233f59ad4ad21b7e944de7c2dcb831
 SHA1: a796943e88971f336b045b1b6d729bf337f077fa
 MD5sum: e677c9e8eab4eb6984d42cdb3e19d14f
-Description: Preconfigured palemoon profile folder for Window Maker Live
- Assorted addons, langpacks, and preconfiguration settings for palemoon to be
- used as sample default configuration for the /etc/skel directory.
-
-Package: wmlive-skel-palemoon
-Version: 1.50
-Architecture: all
-Maintainer: Paul Seelig <wmlive@rumbero.org>
-Installed-Size: 22911
-Depends: palemoon (>= 34.1.0)
-Homepage: http://wmlive.rumbero.org
-Priority: optional
-Section: x11
-Filename: pool/main/w/wmlive-skel-palemoon/wmlive-skel-palemoon_1.50_all.deb
-Size: 9301712
-SHA512: da40e15b2296ec30f7e26a90aba08d43be37c98512e3260b59e53be4dc372a954de3bf0ac5c80823e3f486fd6fed8bb4497cfb6f189e2c2dee947c009231008e
-SHA256: 91f71af587f3aae1cd4baa247a8a48b14f8c5a558e2a530cf000627055315617
-SHA1: 24663da89ad69210eaff00a291884da766150919
-MD5sum: 8a956774f2a8953e7a7bc746f3326e74
 Description: Preconfigured palemoon profile folder for Window Maker Live
  Assorted addons, langpacks, and preconfiguration settings for palemoon to be
  used as sample default configuration for the /etc/skel directory.
