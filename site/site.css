@@ -895,12 +895,14 @@ kbd {
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  height: calc(var(--step) * 4);
+  /* A step taller than the controls inside the window, so the title's line
+     fits with air above and below it. */
+  height: calc(var(--step) * 5);
   background: var(--next-black);
   color: var(--next-white);
-  /* The body's size, a step above the other labels in a window, so the name
-     reads as the window's title. The glyph follows it through its em. */
-  font-size: var(--text-base);
+  /* Two steps above the labels inside the window, so the name reads as the
+     window's heading. The glyph follows it through its em. */
+  font-size: var(--text-lg);
   font-weight: 700;
 }
 
@@ -953,8 +955,7 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  /* The height of a window's title bar, which is the other bar of this size
-     in the same window. */
+  /* The height of a step's number and of the code box's line beside it. */
   height: calc(var(--step) * 4);
   padding-inline: var(--space-2);
   border-radius: var(--button-radius);
