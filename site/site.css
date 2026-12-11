@@ -705,6 +705,17 @@ kbd {
   color: var(--ink);
 }
 
+/* Everything an install block says reads at the size of the prose in the
+   cards and answers around it: what the version is, its facts, each way, its
+   steps and the release a download fetches. */
+.version__text,
+.facts,
+.way__text,
+.step__text,
+.download__release {
+  font-size: var(--text-prose);
+}
+
 /* --- the folder of the versions ------------------------------------------ */
 
 /* The versions are the tabs of one folder, and its panel holds the install
@@ -949,8 +960,7 @@ kbd {
 /* What hands the reader something to do next: fetching the file Raspberry
    Pi Imager opens Previously from.
    Filled with the accent, so it is seen as a thing to press before its words
-   are read, and as wide as its label, which is set at the size of the release
-   line beside it. */
+   are read, and as wide as its label, which is set at a control's size. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -1148,7 +1158,6 @@ kbd {
   gap: var(--space-1) var(--space-2);
   margin: var(--space-1) 0 0;
   padding-inline-start: var(--control-text-inset);
-  font-size: var(--text-sm);
 }
 
 .facts dt {
@@ -1212,7 +1221,6 @@ kbd {
 }
 
 .step__text {
-  font-size: var(--text-prose);
   color: var(--ink-soft);
   max-width: var(--measure-text);
 }
@@ -1238,7 +1246,6 @@ kbd {
 
 .download__release {
   margin-inline-end: auto;
-  font-size: var(--text-sm);
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
