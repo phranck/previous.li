@@ -720,6 +720,12 @@ kbd {
   font-size: var(--text-lead);
 }
 
+/* Code in the panel keeps its pixel below the text around it, which here is
+   the lead. */
+.folder__panel {
+  --code-size: calc(var(--text-lead) - 1px);
+}
+
 /* --- the folder of the versions ------------------------------------------ */
 
 /* The versions are the tabs of one folder, and its panel holds the install
