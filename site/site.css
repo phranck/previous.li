@@ -1184,6 +1184,19 @@ kbd {
   color: var(--ink-soft);
 }
 
+/* On a phone the label column would leave a fact a third of the line, so
+   each name stands above its fact, and the pairs keep a step between them. */
+@media (max-width: 640px) {
+  .facts {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .facts dd + dt {
+    margin-top: var(--space-1);
+  }
+}
+
 /* --- the steps ----------------------------------------------------------- */
 
 /* A list of steps fills a window's body, so it takes none of the indent and
