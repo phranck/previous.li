@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The page and the page of system archives. install.sh is deliberately
-     absent: it is a program to run rather than a document to index, and so are
-     the archives the second page links to. -->
+<!-- The page and the page of system archives. install.sh and install-bm.sh
+     are deliberately absent: they are programs to run rather than documents to
+     index, and so are the archives the second page links to. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://previous.li/</loc>
