@@ -231,9 +231,9 @@
   --text-lead: var(--text-lg);
 
   /* The name in a window's title bar. It stands between the lead the window
-     holds and a card's title, a step above the one and below the other, and
-     keeps that size on a phone, where it still holds "Raspberry Pi Imager" in
-     the bar. */
+     holds and a card's title, a step above the one and below the other. The
+     narrowest screens set it at the lead's size, as the block for them
+     says. */
   --text-window-title: 24px;
 
   /* A card's title, a step above the prose under it at every width. */
@@ -889,7 +889,14 @@ kbd {
   }
 }
 
+/* A window's bar there is too narrow for "Raspberry Pi Imager" at the title's
+   own size as well, so the title takes the size of the text under it, and the
+   bold white on black still sets it apart. */
 @media (max-width: 349px) {
+  :root {
+    --text-window-title: var(--text-lead);
+  }
+
   .folder__tab {
     font-size: var(--text-xs);
   }
