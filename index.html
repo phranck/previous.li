@@ -271,7 +271,7 @@
                 <dt>Runs on</dt>
                 <dd>No operating system, on a Pi 4, Pi 5 or Pi 500</dd>
                 <dt>Installs with</dt>
-                <dd>Raspberry Pi Imager</dd>
+                <dd>One line in a terminal, or Raspberry Pi Imager</dd>
                 <dt>Systems</dt>
                 <dd>One of six, chosen in the Imager</dd>
                 <dt>Set up from</dt>
@@ -281,8 +281,50 @@
             <div class="ways">
               <div class="way">
                 <p class="way__text">Write a card of 4 GB or more for a Raspberry Pi 4, Pi 5 or
-                  Pi 500, with nothing to type. You need a display on HDMI, a USB keyboard and a
-                  USB mouse, and Ethernet or Wi-Fi for the first start.</p>
+                  Pi 500 from a Mac or a Linux computer. You need a display on HDMI, a USB keyboard
+                  and a USB mouse, and Ethernet or Wi-Fi for the first start.</p>
+                <div class="window">
+                  <div class="window__title">
+                    <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#terminal-window"></use></svg>
+                    Terminal
+                  </div>
+                  <div class="window__body">
+                    <ol class="steps">
+                      <li class="step">
+                        <div class="step__body">
+                          <p class="step__text">Open a terminal on your computer and run this. It
+                            installs Raspberry Pi Imager where it is missing, and opens it with
+                            Previously on offer once for each system: NeXTSTEP 2.2, 3.0, 3.2 and 3.3,
+                            and OPENSTEP 4.0 and 4.2.</p>
+                          <div class="codebox">
+                            <code class="codebox__code"><span class="codebox__prompt" aria-hidden="true">$</span> <span id="command-bm"><span class="syntax__command">curl</span> <span class="syntax__flag">-fsSL</span> <span class="syntax__path">https://previous.li/install-bm.sh</span> <span class="syntax__operator">|</span> <span class="syntax__command">bash</span></span></code>
+                            <button class="codebox__copy" type="button" aria-label="Copy" data-copy="command-bm" data-umami-event="Copy bare metal install line">
+                              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#copy"></use></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">Choose your Raspberry Pi, then the system you want,
+                          then the card.</p>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">For Wi-Fi, give the Imager the network's name and
+                          password when it offers to customize the card. Without them, the first start
+                          uses Ethernet.</p>
+                      </li>
+                      <li class="step">
+                        <p class="step__text">Write it, put it into the Pi and switch it on. The first
+                          start fetches the system you chose and its ROMs, then NeXTSTEP starts. F12
+                          opens the menu that sets everything up.</p>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <div class="way">
+                <p class="way__text">Or write the card with Raspberry Pi Imager alone, with nothing to type.</p>
                 <div class="window">
                   <div class="window__title">
                     <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
@@ -307,15 +349,6 @@
                               <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
                               Download
                             </a>
-                          </div>
-                          <p class="step__text">Or run this in a terminal on a Mac or a Linux
-                            computer. It installs Raspberry Pi Imager where it is missing and opens
-                            it with the same systems on offer.</p>
-                          <div class="codebox">
-                            <code class="codebox__code"><span class="codebox__prompt" aria-hidden="true">$</span> <span id="command-bm"><span class="syntax__command">curl</span> <span class="syntax__flag">-fsSL</span> <span class="syntax__path">https://previous.li/install-bm.sh</span> <span class="syntax__operator">|</span> <span class="syntax__command">bash</span></span></code>
-                            <button class="codebox__copy" type="button" aria-label="Copy" data-copy="command-bm" data-umami-event="Copy bare metal install line">
-                              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#copy"></use></svg>
-                            </button>
                           </div>
                         </div>
                       </li>
