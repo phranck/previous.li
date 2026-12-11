@@ -226,6 +226,10 @@
      at one size wherever it stands. The narrow block states a phone's. */
   --text-prose: 19px;
 
+  /* The lead under a section's heading, and everything an install block says,
+     which reads at the same size whether it stands in a window or not. */
+  --text-lead: var(--text-lg);
+
   /* A card's title, a step above the prose under it at every width. */
   --text-card-title: var(--text-xl);
 
@@ -563,7 +567,7 @@ kbd {
    block gives a phone the whole of it. */
 .section__lead {
   max-width: calc(100% * 2 / 3);
-  font-size: var(--text-lg);
+  font-size: var(--text-lead);
   color: var(--ink-soft);
 }
 
@@ -705,15 +709,15 @@ kbd {
   color: var(--ink);
 }
 
-/* Everything an install block says reads at the size of the prose in the
-   cards and answers around it: what the version is, its facts, each way, its
-   steps and the release a download fetches. */
+/* Everything an install block says reads at the size of the section's lead
+   above the folder: what the version is, its facts, each way, its steps and
+   the release a download fetches. */
 .version__text,
 .facts,
 .way__text,
 .step__text,
 .download__release {
-  font-size: var(--text-prose);
+  font-size: var(--text-lead);
 }
 
 /* --- the folder of the versions ------------------------------------------ */
@@ -911,9 +915,13 @@ kbd {
   height: calc(var(--step) * 5);
   background: var(--next-black);
   color: var(--next-white);
-  /* Two steps above the labels inside the window, so the name reads as the
-     window's heading. The glyph follows it through its em. */
-  font-size: var(--text-lg);
+  /* A card title's size, a step above the text in the window, so the name
+     reads as the window's heading. On a phone that step is the text's own
+     size, because a larger one would not hold "Raspberry Pi Imager" in the
+     bar, and the bold white on black tells the two apart. The glyph follows
+     through its em, and the tight line keeps the bar at its height. */
+  font-size: var(--text-card-title);
+  line-height: var(--line-tight);
   font-weight: 700;
 }
 
