@@ -17,7 +17,9 @@ The website for Previously, a Raspberry Pi that boots directly into NeXTSTEP. It
 
 There is no build step. Open `index.html` and it is the page.
 
-The workflow `Publish` uploads the repository into the folder `website` of the webspace whenever main changes, over SFTP. It deletes there what main no longer has, except the system archives described below. It accepts only the host keys in `.github/known_hosts`, and it reads the secrets `NEXTFILES_FTP_URL` (`sftp://<host>`), `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`. `.htaccess` makes the webspace hand out `install.sh` as text instead of running it.
+The workflow `Publish` uploads the repository into the folder `website` of the webspace whenever main changes, over SFTP. It deletes there what main no longer has, except the system archives described below. It accepts only the host keys in `.github/known_hosts`, and it reads the secrets `NEXTFILES_FTP_URL` (`sftp://<host>`), `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`. `.htaccess` makes the webspace hand out `install.sh` and `install-bm.sh` as text instead of running them.
+
+`install.sh` and `install-bm.sh` are the install lines of the two versions. Each is a pointer that fetches the real installer, checks that it starts with `#!/usr/bin/env bash`, and runs it. `install.sh` fetches `install.sh` from main of phranck/previously, and `install-bm.sh` fetches the `install.sh` attached to the latest release of phranck/previously-bm.
 
 Every file the page loads is named with a stamp of its content, such as `site/site.css?v=1a2b3c4d`. After changing one of them, run `python3 site/stamp.py` and commit what it changes. The `Stamps` check fails a pull request whose stamps no longer match their files.
 

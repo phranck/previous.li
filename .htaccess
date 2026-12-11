@@ -1,5 +1,6 @@
-# The webspace runs a .sh file as a program. The install line downloads
-# install.sh and runs it on the Pi, so the server hands it out as text.
+# The webspace runs a .sh file as a program. The install lines download
+# install.sh and install-bm.sh and run them, so the server hands them out as
+# text.
 <FilesMatch "\.sh$">
   SetHandler default-handler
   ForceType "text/plain; charset=utf-8"
