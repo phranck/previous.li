@@ -127,7 +127,108 @@
     </div>
   </section>
 
-  <section class="section section--sunk" id="install">
+  <section class="section section--sunk" id="what">
+    <div class="measure">
+      <div class="section__head">
+        <p class="section__kicker">
+          <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#info"></use></svg>
+          What it is
+        </p>
+        <h2>The fastest way to get NeXTSTEP on your Raspberry Pi up and running</h2>
+        <p class="section__lead">Previous is a NeXT emulator developed by Andreas Grabher.
+          Previously makes a Raspberry Pi boot into it, either on Raspberry Pi OS or with
+          no operating system underneath.</p>
+      </div>
+
+      <figure class="shot film">
+        <div class="player" id="player">
+          <video class="film__video" controls playsinline preload="metadata"
+                 poster="site/film/poster.jpg?v=35a22867" width="1440" height="1080"
+                 aria-label="A NeXT cube and a Raspberry Pi merge, the admin's applications appear on the cube's faces, and the film ends on the name Previously.">
+            <source src="site/film/previously.mp4?v=3eff5a6d" type="video/mp4">
+          </video>
+          <div class="player__bar" hidden>
+            <button class="player__button" id="player-play" type="button" aria-label="Play">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#play"></use></svg>
+            </button>
+            <input class="player__timeline" id="player-timeline" type="range" min="0" max="0"
+                   step="any" value="0" aria-label="Position in the film">
+            <span class="player__time" id="player-time">0:00</span>
+            <button class="player__button" id="player-sound" type="button" aria-label="Sound off">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#speaker-high"></use></svg>
+            </button>
+            <button class="player__button" id="player-screen" type="button" aria-label="Full screen">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#corners-out"></use></svg>
+            </button>
+          </div>
+        </div>
+      </figure>
+
+      <div class="cards cards--pairs">
+        <article class="card">
+          <h3 class="card__title">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#monitor"></use></svg>
+            Nothing but NeXTSTEP
+          </h3>
+          <p class="card__text">Switch the Pi on and it boots straight into NeXTSTEP. There
+            is no Linux login and no desktop in between. On bare metal there is no Linux at
+            all, and the NeXT starts within seconds.</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
+            Six systems to choose from
+          </h3>
+          <p class="card__text">NeXTSTEP 2.2, 3.0, 3.2 and 3.3, and OPENSTEP 4.0 and 4.2. On
+            Raspberry Pi OS, 3.3 comes with the installation and the admin fetches the others
+            from archive.org. On bare metal you choose one in Raspberry Pi Imager, and the
+            first start fetches it.</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#sliders-horizontal"></use></svg>
+            An admin like NeXTSTEP
+          </h3>
+          <p class="card__text">On Raspberry Pi OS, pick one of eleven NeXT machines in the
+            web admin and set memory, drives and ports with switches and sliders. Drop a
+            saved configuration onto its window to start it.</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#monitor"></use></svg>
+            The F12 menu
+          </h3>
+          <p class="card__text">On bare metal, F12 opens a menu in NeXTSTEP's look on the
+            Pi's own screen. It sets the machine, the disks, the display, the sound and the
+            network, with the keyboard or the mouse.</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#clock-counter-clockwise"></use></svg>
+            Copies of your disks
+          </h3>
+          <p class="card__text">On Raspberry Pi OS, the admin copies a system's disk before
+            you try something new. If it goes wrong, put the copy back.</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">
+            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#archive"></use></svg>
+            Your own ROMs and disks
+          </h3>
+          <p class="card__text">On bare metal, the card shows up on a computer as a drive
+            named PREVIOUSLY. Put your own ROMs into its <code><span class="syntax__path">roms</span></code> folder and
+            your own disk images into <code><span class="syntax__path">disks</span></code>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
     <div class="measure">
       <div class="section__head">
         <p class="section__kicker">
@@ -373,107 +474,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="what">
-    <div class="measure">
-      <div class="section__head">
-        <p class="section__kicker">
-          <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#info"></use></svg>
-          What it is
-        </p>
-        <h2>The fastest way to get NeXTSTEP on your Raspberry Pi up and running</h2>
-        <p class="section__lead">Previous is a NeXT emulator developed by Andreas Grabher.
-          Previously makes a Raspberry Pi boot into it, either on Raspberry Pi OS or with
-          no operating system underneath.</p>
-      </div>
-
-      <figure class="shot film">
-        <div class="player" id="player">
-          <video class="film__video" controls playsinline preload="metadata"
-                 poster="site/film/poster.jpg?v=35a22867" width="1440" height="1080"
-                 aria-label="A NeXT cube and a Raspberry Pi merge, the admin's applications appear on the cube's faces, and the film ends on the name Previously.">
-            <source src="site/film/previously.mp4?v=3eff5a6d" type="video/mp4">
-          </video>
-          <div class="player__bar" hidden>
-            <button class="player__button" id="player-play" type="button" aria-label="Play">
-              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#play"></use></svg>
-            </button>
-            <input class="player__timeline" id="player-timeline" type="range" min="0" max="0"
-                   step="any" value="0" aria-label="Position in the film">
-            <span class="player__time" id="player-time">0:00</span>
-            <button class="player__button" id="player-sound" type="button" aria-label="Sound off">
-              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#speaker-high"></use></svg>
-            </button>
-            <button class="player__button" id="player-screen" type="button" aria-label="Full screen">
-              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#corners-out"></use></svg>
-            </button>
-          </div>
-        </div>
-      </figure>
-
-      <div class="cards cards--pairs">
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#monitor"></use></svg>
-            Nothing but NeXTSTEP
-          </h3>
-          <p class="card__text">Switch the Pi on and it boots straight into NeXTSTEP. There
-            is no Linux login and no desktop in between. On bare metal there is no Linux at
-            all, and the NeXT starts within seconds.</p>
-        </article>
-
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#download-simple"></use></svg>
-            Six systems to choose from
-          </h3>
-          <p class="card__text">NeXTSTEP 2.2, 3.0, 3.2 and 3.3, and OPENSTEP 4.0 and 4.2. On
-            Raspberry Pi OS, 3.3 comes with the installation and the admin fetches the others
-            from archive.org. On bare metal you choose one in Raspberry Pi Imager, and the
-            first start fetches it.</p>
-        </article>
-
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#sliders-horizontal"></use></svg>
-            An admin like NeXTSTEP
-          </h3>
-          <p class="card__text">On Raspberry Pi OS, pick one of eleven NeXT machines in the
-            web admin and set memory, drives and ports with switches and sliders. Drop a
-            saved configuration onto its window to start it.</p>
-        </article>
-
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#monitor"></use></svg>
-            The F12 menu
-          </h3>
-          <p class="card__text">On bare metal, F12 opens a menu in NeXTSTEP's look on the
-            Pi's own screen. It sets the machine, the disks, the display, the sound and the
-            network, with the keyboard or the mouse.</p>
-        </article>
-
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#clock-counter-clockwise"></use></svg>
-            Copies of your disks
-          </h3>
-          <p class="card__text">On Raspberry Pi OS, the admin copies a system's disk before
-            you try something new. If it goes wrong, put the copy back.</p>
-        </article>
-
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=005e5ac0#archive"></use></svg>
-            Your own ROMs and disks
-          </h3>
-          <p class="card__text">On bare metal, the card shows up on a computer as a drive
-            named PREVIOUSLY. Put your own ROMs into its <code><span class="syntax__path">roms</span></code> folder and
-            your own disk images into <code><span class="syntax__path">disks</span></code>.</p>
-        </article>
       </div>
     </div>
   </section>
