@@ -898,7 +898,9 @@ kbd {
   height: calc(var(--step) * 4);
   background: var(--next-black);
   color: var(--next-white);
-  font-size: var(--text-sm);
+  /* The body's size, a step above the other labels in a window, so the name
+     reads as the window's title. The glyph follows it through its em. */
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
