@@ -4,7 +4,7 @@
    The page somebody lands on before they know anything about this project. It
    does not reproduce NeXTSTEP: the admin tool does that, and doing it twice in
    two registers would make neither convincing. What this page carries are
-   allusions, and there are three of them.
+   allusions, and there are two of them.
 
      The colour        #555577, the workspace the original drew behind its
                        windows, read off a screenshot of the running system in
@@ -14,11 +14,11 @@
                        install blocks wear one, because they are the
                        things you operate, and it is the one shape of the
                        original that everybody recognises.
-     The face          Inter Tight, Inter with closer spacing, a
-                       neo-grotesque in the line Helvetica belongs to, which
-                       is what NeXTSTEP set its whole interface in.
 
    Everything else is ordinary modern layout with a great deal of air in it.
+   Its text is set in Barlow, a grotesque with low contrast and slightly
+   rounded forms, its navigation in Barlow Condensed, and its code in Fira
+   Code Nerd Font.
 
    Five things about the page carry no comment of their own, because the markup
    is served as it is written and nothing in it should be addressed to a reader
@@ -50,13 +50,55 @@
 /* Served from here rather than from a font host, because this page hands out
    an install script and has no business telling a third party who fetched it.
    The latin subset alone, because the page is English. The range is the one
-   Fontsource states for the file. */
+   Fontsource states for the file.
+
+   The text face. Barlow comes in static weights, so each weight the page sets
+   has a file of its own, Fontsource's latin file of it: 400 for the text, 600
+   for labels and the names of facts, 700 for window titles and the numbers of
+   steps. */
 @font-face {
-  font-family: "Inter Tight Variable";
+  font-family: "Barlow";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
   font-display: swap;
-  src: url("fonts/inter-tight-variable-latin.woff2?v=77fefe8c") format("woff2");
+  src: url("fonts/barlow-400-latin.woff2?v=b0a8ad37") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/barlow-600-latin.woff2?v=4b52ddd4") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/barlow-700-latin.woff2?v=2d797dd8") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* The code face, FiraCodeNerdFont-Regular from FiraCode.zip of the Nerd Fonts
+   release 3.5.1. It is cut to the range above with pyftsubset and every layout
+   feature, so Fira Code's ligatures stay in it and the Nerd Font's icons,
+   which the page does not use, stay out. Code is set at one weight. */
+@font-face {
+  font-family: "FiraCode Nerd Font";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/fira-code-nerd-font-400-latin.woff2?v=c565b95f") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
@@ -76,16 +118,40 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* The face of the folder's tabs on a phone, where the wordmark's face is too
-   wide for both tabs. Fontsource's latin file at the one weight the tabs use,
-   whose strokes ink about as much of a line as the wordmark's dots. Only the
-   phone's rule names it, so no other screen fetches it. */
+/* The face of the navigation, in the bar and in the foot, and of the folder's
+   tabs on a phone, where the wordmark's face is too wide for both tabs.
+   Fontsource's latin file of each weight in use: 400 for the entries, 600 for
+   the labels of the foot's rows, and 300 for the tabs, whose strokes ink about
+   as much of a line as the wordmark's dots. Only the phone's rule names 300,
+   so no other screen fetches it. */
 @font-face {
   font-family: "Barlow Condensed";
   font-style: normal;
   font-weight: 300;
   font-display: swap;
   src: url("fonts/barlow-condensed-300-latin.woff2?v=8e0eaa0d") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/barlow-condensed-400-latin.woff2?v=7fff1bb2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/barlow-condensed-600-latin.woff2?v=215a93c6") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
@@ -246,10 +312,10 @@
      its wider letters do not read larger than the words around it. */
   --code-size: calc(var(--text-prose) - 1px);
 
-  /* Inter Tight's x-height in em, read from its file with fontTools. Code is
-     sized so its own x-height meets this one at its size, whichever
-     monospaced face the browser picks. */
-  --text-x-height: 0.5459;
+  /* Barlow's x-height in em, read from its file with fontTools. Code is sized
+     so its own x-height meets this one at its size, in Fira Code and in any
+     monospaced face the browser falls back to. */
+  --text-x-height: 0.506;
 
   /* What code is colored by, in the page's NeXTSTEP colors: the program in the
      workspace's violet at its strongest, a path or an address in a pale tint
@@ -261,18 +327,36 @@
   --syntax-path: oklch(0.88 0.04 284.1);
   --syntax-placeholder: var(--next-white);
 
-  --font: "Inter Tight Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* The navigation in the bar and in the foot, and the folder's tabs on a
+     phone. */
+  --nav-font: "Barlow Condensed", var(--font);
 
   /* The headings, in the wordmark's face at the weight of its E. */
   --heading-font: "Bitcount Grid Single", var(--font);
   --heading-weight: 360;
-  --mono: ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", monospace;
+  /* Code, with its ligatures on, which is the face's default. */
+  --mono: "FiraCode Nerd Font", ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono",
+    monospace;
 
   /* A mixed-case label inside a control sits a little above the cap midline,
      because most of its ink is lowercase and lowercase mass lies between the
      baseline and the x-height. A quarter of the distance between the two,
-     measured on this face at 0.728em and 0.546em, in em so it scales. */
-  --label-lift: 0.046em;
+     measured on Barlow and Barlow Condensed alike at 0.700em and 0.506em, in
+     em so it scales. */
+  --label-lift: 0.0485em;
+
+  /* How far the middle of the capitals lies below the middle of a line of
+     Barlow or Barlow Condensed. Their line runs from 1.0em above the baseline
+     to 0.2em below it, so its middle is 0.4em above the baseline, and the
+     capitals' middle is half their 0.7em height above it. A glyph that a row
+     centers on the line moves down by this to center on the capitals. */
+  --cap-center-drop: 0.05em;
+
+  /* The navigation, in the bar and in the foot, is set this much larger than
+     the text it stands among, and its glyphs grow with it. */
+  --nav-text-step: 2px;
 
   /* How much larger a glyph is than the label it stands beside. One value,
      because the correction above has to divide by exactly this. */
@@ -472,7 +556,8 @@ kbd {
   align-items: center;
   gap: 2px;
   margin-inline-start: auto;
-  font-size: var(--text-base);
+  font-family: var(--nav-font);
+  font-size: calc(var(--text-base) + var(--nav-text-step));
 }
 
 /* An entry is a shape rather than an underlined word: the line under it reads
@@ -498,10 +583,10 @@ kbd {
   color: var(--nav-hover-ink);
 }
 
-/* The wordmark and the four entries take 858 pixels with the bar's padding,
+/* The wordmark and the four entries take 839 pixels with the bar's padding,
    measured in Chrome. Below that the entries go, and the page's own sections
    are a scroll away in any case. */
-@media (max-width: 870px) {
+@media (max-width: 851px) {
   .bar__links {
     display: none;
   }
@@ -880,7 +965,7 @@ kbd {
    than 350 pixels no longer holds, so there the labels step down once more. */
 @media (max-width: 640px) {
   .folder__tab {
-    font-family: "Barlow Condensed", var(--font);
+    font-family: var(--nav-font);
     font-weight: 300;
     font-size: var(--text-base);
     /* The condensed face's capitals center on its line, so the glyph barely
@@ -942,19 +1027,21 @@ kbd {
   font-weight: 700;
 }
 
-/* The glyph's ink centers on the band of the title's capitals. Those capitals
-   sit in the middle of the line, so the glyph takes no lift; what moves it is
-   where its own ink lies in its box, stated per glyph in units of that box. */
+/* The glyph's ink centers on the band of the title's capitals. It takes no
+   lift; what moves it is the drop from the line's middle to the capitals', in
+   the title's em, and where its own ink lies in its box, stated per glyph in
+   units of that box. */
 .window__title .icon {
   --glyph-ink-shift: 0em;
   font-size: calc(1em * var(--icon-scale));
   opacity: 0.85;
-  translate: 0 var(--glyph-ink-shift);
+  translate: 0 calc(var(--cap-center-drop) / var(--icon-scale) + var(--glyph-ink-shift));
 }
 
 /* The download glyph is drawn from 24 to 216 of its 256 units, so its ink lies
-   8 units above the middle of its box. */
-.window__title .icon:has(use[href$="#download-simple"]) {
+   8 units above the middle of its box. Every glyph that centers by its ink
+   reads this, in the window's title and in the navigation. */
+.icon:has(use[href$="#download-simple"]) {
   --glyph-ink-shift: calc(1em * 8 / 256);
 }
 
@@ -974,16 +1061,27 @@ kbd {
    The glyph beside the label is handed the lift back, since a mark belongs on
    the cap midline whatever the letters next to it are doing. Its own em is
    larger than the label's, so the correction is divided by exactly the factor
-   that made it larger. A window's title centers its glyph by the ink instead,
-   as its own rule says. */
+   that made it larger. A window's title and the navigation center their
+   glyphs by the ink instead, as their own rules say. */
 .window__title,
 .button {
   padding-bottom: calc(var(--label-lift) * 2);
 }
 
-.bar__links a .icon,
 .button .icon {
   transform: translateY(calc(var(--label-lift) / var(--icon-scale)));
+}
+
+/* The navigation's glyphs center their ink on the band of the capitals beside
+   them: down by the drop from the line's middle to the capitals', in the
+   label's em, and by where the glyph's own ink lies in its box. A glyph in the
+   bar is larger than its label, so the drop is divided by that factor. */
+.bar__links a .icon {
+  translate: 0 calc(var(--cap-center-drop) / var(--icon-scale) + var(--glyph-ink-shift, 0em));
+}
+
+.foot__links a .icon {
+  translate: 0 calc(var(--cap-center-drop) + var(--glyph-ink-shift, 0em));
 }
 
 .bar__links a .icon,
@@ -1257,7 +1355,7 @@ kbd {
   background: var(--accent-wash);
   color: var(--accent);
   font-size: var(--text-sm);
-  font-weight: 650;
+  font-weight: 700;
 }
 
 /* A step that hands over something to run or to fetch carries it under its
@@ -1747,11 +1845,15 @@ kbd {
   text-wrap: balance;
 }
 
+/* Each row of the foot's navigation, its label included, in the face of the
+   navigation in the bar. */
 .foot__links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
+  font-family: var(--nav-font);
+  font-size: calc(var(--text-sm) + var(--nav-text-step));
 }
 
 /* Bare until the pointer arrives, like the entries in the bar. A row of short
