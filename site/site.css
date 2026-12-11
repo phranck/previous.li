@@ -234,7 +234,7 @@
      holds and a card's title, a step above the one and below the other. The
      narrowest screens set it at the lead's size, as the block for them
      says. */
-  --text-window-title: 24px;
+  --text-window-title: 22px;
 
   /* A card's title, a step above the prose under it at every width. */
   --text-card-title: var(--text-xl);
@@ -942,9 +942,20 @@ kbd {
   font-weight: 700;
 }
 
+/* The glyph's ink centers on the band of the title's capitals. Those capitals
+   sit in the middle of the line, so the glyph takes no lift; what moves it is
+   where its own ink lies in its box, stated per glyph in units of that box. */
 .window__title .icon {
+  --glyph-ink-shift: 0em;
   font-size: calc(1em * var(--icon-scale));
   opacity: 0.85;
+  translate: 0 var(--glyph-ink-shift);
+}
+
+/* The download glyph is drawn from 24 to 216 of its 256 units, so its ink lies
+   8 units above the middle of its box. */
+.window__title .icon:has(use[href$="#download-simple"]) {
+  --glyph-ink-shift: calc(1em * 8 / 256);
 }
 
 /* The page's own shade on a sunk section, like a card there, so the code box
@@ -963,13 +974,13 @@ kbd {
    The glyph beside the label is handed the lift back, since a mark belongs on
    the cap midline whatever the letters next to it are doing. Its own em is
    larger than the label's, so the correction is divided by exactly the factor
-   that made it larger. */
+   that made it larger. A window's title centers its glyph by the ink instead,
+   as its own rule says. */
 .window__title,
 .button {
   padding-bottom: calc(var(--label-lift) * 2);
 }
 
-.window__title .icon,
 .bar__links a .icon,
 .button .icon {
   transform: translateY(calc(var(--label-lift) / var(--icon-scale)));
