@@ -184,9 +184,9 @@
      workspace colour, so the first screen has a horizon rather than an edge. */
   --paper-raised: #262935;
   /* Every second row of steps in a window. It lies a fifth of the way from the
-     sunk section around the window to the raised shade. That makes it just
-     lighter than the section, so the window keeps its edge beside the row and
-     the rows stay quiet. */
+     sunk shade to the raised one. That makes it just lighter than the window's
+     own shade and darker than the folder around the window, so the window
+     keeps its edge beside the row and the rows stay quiet. */
   --paper-stripe: color-mix(in oklab, var(--paper-sunk) 80%, var(--paper-raised));
   /* A card in parts lies on a sunk section, so its body is lifted about a
      third of the way from that section's shade to the raised one, and its head
@@ -194,6 +194,11 @@
      page. */
   --paper-card-body: color-mix(in oklab, var(--paper-sunk) 65%, var(--paper-raised));
   --paper-card-bar: color-mix(in oklab, var(--paper-sunk) 30%, var(--paper-raised));
+  /* The one surface that stands above every section: the cards, and the
+     install folder's panel with the tab picked. It is the raised shade with a
+     tenth of the workspace color in it. The windows in the folder sink into
+     it, and the soft ink of the prose measures 5.68 against it. */
+  --paper-lifted: color-mix(in oklab, var(--paper-raised) 90%, var(--next-desktop));
   --ink: #f2f2f6;
   --ink-soft: #a6a6b4;
   --rule: #2c2c38;
@@ -269,12 +274,6 @@
   --folder-text-inset: calc(var(--folder-radius) / 2);
   /* The tabs' top corners, half the folder's curve. */
   --folder-tab-radius: calc(var(--folder-radius) / 2);
-  /* The surface of the folder's panel and of the tab picked, which share it so
-     the two read as one sheet. It is the raised shade with a tenth of the
-     workspace color in it, lighter than any card, so the sheet stands above
-     the tab behind it and the windows it holds sink into it. The prose's soft
-     ink measures 5.68 against it. */
-  --folder-surface: color-mix(in oklab, var(--paper-raised) 90%, var(--next-desktop));
 
   /* The corner of a frame around something that runs, the browser window and
      the film alike, so the two pictures of the running thing read as one
@@ -824,8 +823,8 @@ kbd {
    block of the version picked. Without site.js the tabs link to the blocks,
    and the panel holds both. With it they are tabs: the one picked takes the
    panel's surface and covers the panel's top line, so tab and panel read as
-   one sheet. The other lies behind, on the section's own shade, with the
-   panel's line under it. Each tab is as wide as its glyph and label, from the
+   one sheet. The other lies behind, in the sunk shade, with the panel's line
+   under it. Each tab is as wide as its glyph and label, from the
    panel's left edge, and the panel's line runs on beside them. */
 .folder__tabs {
   display: flex;
@@ -882,7 +881,7 @@ kbd {
   content: "";
   position: absolute;
   z-index: -1;
-  background: var(--folder-surface);
+  background: var(--paper-lifted);
   opacity: 0;
   pointer-events: none;
 }
@@ -940,7 +939,7 @@ kbd {
   padding: var(--folder-padding);
   border: var(--card-border-width) solid var(--rule);
   border-radius: 0 var(--folder-radius) var(--folder-radius);
-  background: var(--folder-surface);
+  background: var(--paper-lifted);
 }
 
 /* Once the panel shows one version at a time, every version lies in the same
@@ -1046,8 +1045,8 @@ kbd {
   --glyph-ink-shift: calc(1em * 8 / 256);
 }
 
-/* The page's own shade on a sunk section, like a card there, so the code box
-   in it sinks as it does everywhere else. */
+/* The page's own shade, so the window sinks into the folder's surface around
+   it and the code box in it sinks as it does everywhere else. */
 .window__body {
   background: var(--paper);
 }
@@ -1175,15 +1174,15 @@ kbd {
   font-size: var(--text-base);
 }
 
-/* Cards lie on the page's own shade, so they take the sunk one, which is the
-   lighter of the two. */
+/* A card takes the lifted surface, so it stands above any section it lies on.
+   A card in parts sets its own fill. */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--card-padding);
   border-radius: var(--card-radius);
-  background: var(--paper-sunk);
+  background: var(--paper-lifted);
   border: var(--card-border-width) solid var(--rule);
   box-shadow: var(--shadow-card);
 }
