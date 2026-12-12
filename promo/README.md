@@ -4,22 +4,29 @@ A 32 second promo film for Previously, with sound. It is a [HyperFrames](https:/
 
 ## Making it
 
-HyperFrames needs Node 22 or later and FFmpeg. The two Python scripts need the environment `site/hero.py` uses, with SciPy added for the sound and for fitting the cube:
+Use Node 22.12 or later with npm, Python 3.14 and Chrome. Put `ffmpeg` (with libx264, AAC, MP3 and FLAC support), `ffprobe` and `rsvg-convert` on PATH. On macOS, Homebrew provides the native tools through `brew install ffmpeg librsvg`. The artwork and sound were reproduced with librsvg 2.62.3 and FFmpeg 8.1.2. Rendering needs access to jsDelivr for GSAP 3.14.2.
+
+From a clean checkout, run these commands at the repository root. Keep npm development dependencies enabled for the local HyperFrames CLI.
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install numpy pillow scipy
-```
-
-From the repository root, draw the parts, compose the sound, check the film and the television, and render:
-
-```bash
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r promo/requirements.txt
+npm --prefix promo ci --include=dev
 .venv/bin/python promo/parts.py
 .venv/bin/python promo/soundtrack.py
-npm --prefix promo run check
-npm --prefix promo run render
+npm --prefix promo run build
 ```
 
-The render runs in two stages. The first, `npm --prefix promo run film`, renders the film itself into `promo/tv/film.mp4`. The second plays that on a CRT television and writes the result to `promo/renders/previously.mp4`, which is the film as it goes out. The check runs the first stage too, between checking the film and checking the television, because the television can only be checked with the film it plays.
+`build` checks the film, renders it once into `promo/tv/film.mp4`, checks the television with that file and plays the same file on the CRT to produce `promo/renders/previously.mp4`. A failed check stops the build.
+
+For individual steps, use `npm --prefix promo run` with one of these commands.
+
+- `film` renders only the film.
+- `check` checks both compositions and renders a fresh film between checks.
+- `render` renders both stages from scratch without checks.
+- `render:tv` uses the existing film without refreshing it. Use this after a successful `check` if the film inputs have not changed.
+
+Run `.venv/bin/python promo/test_build.py` to verify the command order and encoding arguments without rendering.
 
 The first stage encodes at CRF 4, close to lossless, and the second reads its frames as PNG, because whatever either of them loses is lost again in the final encode. The final encode is CRF 12. It keeps the grain and the scanlines, and gives a platform that encodes the video again a better original to start from.
 
@@ -32,7 +39,7 @@ The page plays its own copy of the film. After a render, `python3 site/film.py` 
 The admin's faces of the cube are made of windows taken out of a running admin, one at a time, and of its desk with no window on it. `site/shot.py` opens its own Chrome on the admin and takes them. It needs websocket-client:
 
 ```bash
-.venv/bin/pip install websocket-client
+.venv/bin/pip install websocket-client==1.9.2
 .venv/bin/python site/shot.py open http://next.local:8810/
 ```
 
