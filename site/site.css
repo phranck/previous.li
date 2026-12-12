@@ -270,10 +270,11 @@
   /* The tabs' top corners, half the folder's curve. */
   --folder-tab-radius: calc(var(--folder-radius) / 2);
   /* The surface of the folder's panel and of the tab picked, which share it so
-     the two read as one sheet. It is the lighter of the card surfaces, so the
-     sheet stands above the tab behind it and the windows it holds sink into
-     it. */
-  --folder-surface: var(--paper-card-bar);
+     the two read as one sheet. It is the raised shade with a tenth of the
+     workspace color in it, lighter than any card, so the sheet stands above
+     the tab behind it and the windows it holds sink into it. The prose's soft
+     ink measures 5.68 against it. */
+  --folder-surface: color-mix(in oklab, var(--paper-raised) 90%, var(--next-desktop));
 
   /* The corner of a frame around something that runs, the browser window and
      the film alike, so the two pictures of the running thing read as one
@@ -915,11 +916,11 @@ kbd {
 /* The tab not picked shows its label and glyph dimmed, and at full strength
    again under the pointer or with the keyboard's focus. The dimming is an
    opacity rather than a color, so it changes on the compositor alone. Over
-   the tab's own shade, --paper-sunk, it leaves the label as near --ink-soft
-   as an opacity of --ink can come, and the glyph's accent drops by the same
-   share. */
+   the tab's own shade, --paper-sunk, it leaves the label a little below
+   --ink-soft, at 6.26 against that shade, and the glyph's accent drops by the
+   same share. */
 .folder__tab[aria-selected="false"] {
-  --folder-tab-dim: 0.66;
+  --folder-tab-dim: 0.6;
 }
 
 .folder__tab[aria-selected="false"] > .folder__label,
