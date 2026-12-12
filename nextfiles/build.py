@@ -26,6 +26,7 @@ import html
 import json
 import pathlib
 import re
+from html.parser import HTMLParser
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -97,70 +98,138 @@ READ_CHUNK_BYTES = 1 << 20
 #: markup does not name.
 SCRIPT_SYMBOLS = ("check",)
 
-#: What the page takes over from the head of index.html: the color scheme and
-#: theme color, the icons, and the fonts and stylesheets.
-HEAD_TAG = re.compile(
-    r'<meta name="(?:color-scheme|theme-color)"[^>]*>'
-    r'|<link rel="(?:icon|apple-touch-icon|preload|stylesheet)"[^>]*>'
-)
-
-#: What the page takes over from the link previews of index.html: the site's
-#: name, its image with its size and description, the locale, and the kind of
-#: card. Title, description and address are the page's own.
-PREVIEW_TAG = re.compile(
-    r'<meta property="og:(?:site_name|image(?::[a-z]+)?|locale)"[^>]*>'
-    r'|<meta name="twitter:(?:card|image)"[^>]*>'
-)
-
 #: The Umami website that counts this page, apart from previous.li's own.
 UMAMI_WEBSITE_ID = "5219fdbc-8799-4348-acb6-a13b05c8f6d2"
 
-#: Where index.html loads Umami's script from, which this page loads as well.
-UMAMI_SCRIPT_ADDRESS = re.compile(r'<script defer src="(https://umami\.[^"]*)"')
 
-#: The wordmark in the bar of index.html.
-WORDMARK = re.compile(r'<a class="wordmark".*?</a>', re.DOTALL)
+class SourceParser(HTMLParser):
+    """Locate fragments in the original text to preserve their exact markup."""
 
-#: The foot of index.html.
-FOOT = re.compile(r'<footer class="foot">.*?</footer>', re.DOTALL)
+    def parse(self, source):
+        self.source = source
+        self.offsets = [0]
+        for line in source.split("\n"):
+            self.offsets.append(self.offsets[-1] + len(line) + 1)
+        self.feed(source)
+        self.close()
 
-#: The script tag that loads site/copy.js in index.html.
-COPY_SCRIPT = re.compile(r'<script src="site/copy\.js[^"]*"></script>')
+    def position(self):
+        line, column = self.getpos()
+        return self.offsets[line - 1] + column
 
-#: An icon as index.html names it, in the sprite site/icons.svg.
-SPRITE_USE = re.compile(r'href="site/icons\.svg(?:\?v=[0-9a-f]*)?#')
-
-#: An address of a file of previous.li, as index.html writes it.
-SITE_FILE = re.compile(r'((?:href|src)=")(site/)')
-
-#: Every symbol a use element on the page names.
-USED_SYMBOL = re.compile(r'<use href="#([\w-]+)"')
+    def after_endtag(self):
+        return self.source.index(">", self.position()) + 1
 
 
-def symbol_in(sprite, name):
-    """@returns str - The symbol element named name, as site/icons.svg writes it.
-    @raises ValueError where the sprite has no symbol of that name."""
-    match = re.search(rf'<symbol id="{re.escape(name)}".*?</symbol>', sprite, re.DOTALL)
-    if not match:
-        raise ValueError(f"site/icons.svg has no symbol {name!r}")
-    return match.group(0)
+def site_tag(raw, tag, attrs):
+    """Rewrite only tags that point to the home page or its assets."""
+    updated = attrs.copy()
+    for key in ("href", "src"):
+        value = attrs.get(key) or ""
+        if key == "href" and value == "#top" and "wordmark" in (attrs.get("class") or "").split():
+            updated[key] = SITE_ROOT
+        elif tag == "use" and value.partition("#")[0].partition("?")[0] == "site/icons.svg" and "#" in value:
+            updated[key] = "#" + value.partition("#")[2]
+        elif value.startswith("site/"):
+            updated[key] = SITE_ROOT + value
+    if updated == attrs:
+        return raw
+    fields = "".join(
+        f" {key}" if value is None else f' {key}="{html.escape(value)}"'
+        for key, value in updated.items()
+    )
+    ending = " />" if raw.endswith("/>") else ">"
+    return f"<{tag}{fields}{ending}"
 
 
-def from_the_site(fragment):
-    """@returns str - A piece of index.html as it reads one folder down: every
-    icon names the page's own sprite, and every other file of previous.li is
-    named from the root."""
-    fragment = SPRITE_USE.sub('href="#', fragment)
-    return SITE_FILE.sub(lambda match: match.group(1) + SITE_ROOT + match.group(2), fragment)
+class SiteFragments(SourceParser):
+    """Select shared elements by their attributes, retaining text between tags."""
+
+    def __init__(self, source):
+        super().__init__()
+        self.head = []
+        self.preview = []
+        self.parts = {}
+        self.capture = None
+        self.parse(source)
+
+    def required(self, name):
+        if name not in self.parts:
+            raise ValueError(f"index.html has no {name}")
+        return self.parts[name]
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        classes = (attrs.get("class") or "").split()
+        src = attrs.get("src") or ""
+        raw = self.get_starttag_text()
+        if not self.capture:
+            if tag == "a" and "wordmark" in classes:
+                self.capture = (tag, "wordmark")
+            elif tag == "footer" and "foot" in classes:
+                self.capture = (tag, "foot")
+            elif tag == "script" and src.partition("?")[0] == "site/copy.js":
+                self.capture = (tag, "script tag for site/copy.js")
+            if self.capture:
+                self.buffer = []
+                self.cursor = self.position()
+
+        if self.capture:
+            if "href" in attrs or "src" in attrs:
+                self.buffer.append(self.source[self.cursor:self.position()])
+                self.buffer.append(site_tag(raw, tag, attrs))
+                self.cursor = self.position() + len(raw)
+            return
+
+        if tag == "meta":
+            name = attrs.get("name")
+            prop = attrs.get("property") or ""
+            if name in ("color-scheme", "theme-color"):
+                self.head.append(raw)
+            elif (name in ("twitter:card", "twitter:image")
+                  or prop in ("og:site_name", "og:locale", "og:image") or prop.startswith("og:image:")):
+                self.preview.append(raw)
+        elif tag == "link" and attrs.get("rel") in ("icon", "apple-touch-icon", "preload", "stylesheet"):
+            self.head.append(site_tag(raw, tag, attrs))
+        elif tag == "script" and src.startswith("https://umami."):
+            self.parts["Umami script tag"] = html.escape(src)
+
+    def handle_endtag(self, tag):
+        if self.capture and tag == self.capture[0]:
+            self.buffer.append(self.source[self.cursor:self.after_endtag()])
+            self.parts[self.capture[1]] = "".join(self.buffer)
+            self.capture = None
 
 
-def one(pattern, text, what):
-    """@returns str - The only place pattern finds in text.
-    @raises ValueError where it finds none, naming what was looked for."""
-    match = pattern.search(text)
-    if not match:
-        raise ValueError(f"index.html has no {what}")
-    return match.group(0)
+class Icons(SourceParser):
+    """Collect local references or original SVG symbols without reserializing paths."""
+
+    def __init__(self, source):
+        super().__init__()
+        self.used = set()
+        self.symbols = {}
+        self.current = None
+        self.parse(source)
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "use":
+            href = attrs.get("href") or ""
+            if href.startswith("#"):
+                self.used.add(href[1:])
+        elif tag == "symbol":
+            self.current = attrs.get("id")
+            self.start = self.position()
+
+    def handle_endtag(self, tag):
+        if tag == "symbol" and self.current:
+            self.symbols[self.current] = self.source[self.start:self.after_endtag()]
+            self.current = None
+
+    def symbol(self, name):
+        if name not in self.symbols:
+            raise ValueError(f"site/icons.svg has no symbol {name!r}")
+        return self.symbols[name]
 
 
 def digest_of(path):
@@ -307,19 +376,18 @@ def page(site, sprite, archives):
     @param archives - What archives_in returns.
     @returns str, nextfiles/index.html.
     """
-    head_tags = "\n".join(from_the_site(tag) for tag in HEAD_TAG.findall(site))
-    preview_tags = "\n".join(PREVIEW_TAG.findall(site))
-    umami = UMAMI_SCRIPT_ADDRESS.search(site)
-    if not umami:
-        raise ValueError("index.html has no Umami script tag")
+    shared = SiteFragments(site)
+    head_tags = "\n".join(shared.head)
+    preview_tags = "\n".join(shared.preview)
+    umami = shared.required("Umami script tag")
     host = SITE_ADDRESS.removeprefix("https://").rstrip("/")
     umami_script = (
-        f'<script defer src="{umami.group(1)}" data-website-id="{UMAMI_WEBSITE_ID}" '
+        f'<script defer src="{umami}" data-website-id="{UMAMI_WEBSITE_ID}" '
         f'data-domains="{host}"></script>'
     )
-    wordmark = from_the_site(one(WORDMARK, site, "wordmark")).replace('href="#top"', f'href="{SITE_ROOT}"', 1)
-    foot = from_the_site(one(FOOT, site, "foot"))
-    copy_script = from_the_site(one(COPY_SCRIPT, site, "script tag for site/copy.js"))
+    wordmark = shared.required("wordmark")
+    foot = shared.required("foot")
+    copy_script = shared.required("script tag for site/copy.js")
     groups = "\n\n".join(
         group(word, [archive for archive in archives if system_of(archive[0]) == word])
         for word in SYSTEMS
@@ -367,8 +435,9 @@ def page(site, sprite, archives):
 
 {foot}"""
 
-    names = sorted(set(USED_SYMBOL.findall(body)) | set(SCRIPT_SYMBOLS))
-    symbols = "\n".join(symbol_in(sprite, name) for name in names)
+    names = sorted(Icons(body).used | set(SCRIPT_SYMBOLS))
+    icons = Icons(sprite)
+    symbols = "\n".join(icons.symbol(name) for name in names)
 
     return f"""<!DOCTYPE html>
 <!-- Written by nextfiles/build.py. Do not edit: change build.py or index.html and run it. -->
