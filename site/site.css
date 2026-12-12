@@ -226,6 +226,16 @@
      at one size wherever it stands. The narrow block states a phone's. */
   --text-prose: 19px;
 
+  /* The lead under a section's heading, and everything an install block says,
+     which reads at the same size whether it stands in a window or not. */
+  --text-lead: var(--text-lg);
+
+  /* The name in a window's title bar. It stands between the lead the window
+     holds and a card's title, a step above the one and below the other. The
+     narrowest screens set it at the lead's size, as the block for them
+     says. */
+  --text-window-title: 22px;
+
   /* A card's title, a step above the prose under it at every width. */
   --text-card-title: var(--text-xl);
 
@@ -563,7 +573,7 @@ kbd {
    block gives a phone the whole of it. */
 .section__lead {
   max-width: calc(100% * 2 / 3);
-  font-size: var(--text-lg);
+  font-size: var(--text-lead);
   color: var(--ink-soft);
 }
 
@@ -703,6 +713,23 @@ kbd {
 /* Whom the version suits opens it, in the ink of the steps that follow. */
 .version__suits {
   color: var(--ink);
+}
+
+/* Everything an install block says reads at the size of the section's lead
+   above the folder: what the version is, its facts, each way, its steps and
+   the release a download fetches. */
+.version__text,
+.facts,
+.way__text,
+.step__text,
+.download__release {
+  font-size: var(--text-lead);
+}
+
+/* Code in the panel keeps its pixel below the text around it, which here is
+   the lead. */
+.folder__panel {
+  --code-size: calc(var(--text-lead) - 1px);
 }
 
 /* --- the folder of the versions ------------------------------------------ */
@@ -862,7 +889,14 @@ kbd {
   }
 }
 
+/* A window's bar there is too narrow for "Raspberry Pi Imager" at the title's
+   own size as well, so the title takes the size of the text under it, and the
+   bold white on black still sets it apart. */
 @media (max-width: 349px) {
+  :root {
+    --text-window-title: var(--text-lead);
+  }
+
   .folder__tab {
     font-size: var(--text-xs);
   }
@@ -895,16 +929,33 @@ kbd {
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  height: calc(var(--step) * 4);
+  /* A step taller than the controls inside the window, so the title's line
+     fits with air above and below it. */
+  height: calc(var(--step) * 5);
   background: var(--next-black);
   color: var(--next-white);
-  font-size: var(--text-sm);
+  /* Above the text in the window, so the name reads as its heading. The
+     glyph follows through its em, and the tight line keeps the bar at its
+     height. */
+  font-size: var(--text-window-title);
+  line-height: var(--line-tight);
   font-weight: 700;
 }
 
+/* The glyph's ink centers on the band of the title's capitals. Those capitals
+   sit in the middle of the line, so the glyph takes no lift; what moves it is
+   where its own ink lies in its box, stated per glyph in units of that box. */
 .window__title .icon {
+  --glyph-ink-shift: 0em;
   font-size: calc(1em * var(--icon-scale));
   opacity: 0.85;
+  translate: 0 var(--glyph-ink-shift);
+}
+
+/* The download glyph is drawn from 24 to 216 of its 256 units, so its ink lies
+   8 units above the middle of its box. */
+.window__title .icon:has(use[href$="#download-simple"]) {
+  --glyph-ink-shift: calc(1em * 8 / 256);
 }
 
 /* The page's own shade on a sunk section, like a card there, so the code box
@@ -923,13 +974,13 @@ kbd {
    The glyph beside the label is handed the lift back, since a mark belongs on
    the cap midline whatever the letters next to it are doing. Its own em is
    larger than the label's, so the correction is divided by exactly the factor
-   that made it larger. */
+   that made it larger. A window's title centers its glyph by the ink instead,
+   as its own rule says. */
 .window__title,
 .button {
   padding-bottom: calc(var(--label-lift) * 2);
 }
 
-.window__title .icon,
 .bar__links a .icon,
 .button .icon {
   transform: translateY(calc(var(--label-lift) / var(--icon-scale)));
@@ -945,14 +996,12 @@ kbd {
 /* What hands the reader something to do next: fetching the file Raspberry
    Pi Imager opens Previously from.
    Filled with the accent, so it is seen as a thing to press before its words
-   are read, and as wide as its label, which is set at the size of the release
-   line beside it. */
+   are read, and as wide as its label, which is set at a control's size. */
 .button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  /* The height of a window's title bar, which is the other bar of this size
-     in the same window. */
+  /* The height of a step's number and of the code box's line beside it. */
   height: calc(var(--step) * 4);
   padding-inline: var(--space-2);
   border-radius: var(--button-radius);
@@ -1145,7 +1194,6 @@ kbd {
   gap: var(--space-1) var(--space-2);
   margin: var(--space-1) 0 0;
   padding-inline-start: var(--control-text-inset);
-  font-size: var(--text-sm);
 }
 
 .facts dt {
@@ -1156,6 +1204,19 @@ kbd {
 .facts dd {
   margin: 0;
   color: var(--ink-soft);
+}
+
+/* On a phone the label column would leave a fact a third of the line, so
+   each name stands above its fact, and the pairs keep a step between them. */
+@media (max-width: 640px) {
+  .facts {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .facts dd + dt {
+    margin-top: var(--space-1);
+  }
 }
 
 /* --- the steps ----------------------------------------------------------- */
@@ -1209,7 +1270,6 @@ kbd {
 }
 
 .step__text {
-  font-size: var(--text-prose);
   color: var(--ink-soft);
   max-width: var(--measure-text);
 }
@@ -1235,7 +1295,6 @@ kbd {
 
 .download__release {
   margin-inline-end: auto;
-  font-size: var(--text-sm);
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
