@@ -45,7 +45,8 @@ function showPower(on) {
  */
 function pressPower() {
   if (film.paused) {
-    film.play();
+    // A previous start can reject after a stop and a new start.
+    film.play().catch(() => showPower(!film.paused));
   } else {
     film.load();
   }
@@ -349,7 +350,14 @@ function keepTabsInView() {
  * @returns {{place: Element | null, version: object | undefined}} The place, and its version or none.
  */
 function placeAt(address) {
-  const place = address.length > 1 ? document.getElementById(decodeURIComponent(address.slice(1))) : null;
+  let id;
+  try {
+    id = decodeURIComponent(address.slice(1));
+  } catch {
+    // A malformed escape names no place, just like an unknown fragment.
+    return { place: null, version: undefined };
+  }
+  const place = id ? document.getElementById(id) : null;
   return { place, version: versionAt(address) ?? versionHolding(place) };
 }
 

@@ -51,15 +51,20 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   const glyph = button.querySelector("use");
   let timer = 0;
 
+  function reset() {
+    showGlyph(glyph, "copy");
+    button.classList.remove("codebox__copy--copied");
+  }
+
   button.addEventListener("click", async () => {
-    await take(code);
+    const result = await take(code);
+    clearTimeout(timer);
+    if (result === "selected") {
+      reset();
+      return;
+    }
     showGlyph(glyph, "check");
     button.classList.add("codebox__copy--copied");
-
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      showGlyph(glyph, "copy");
-      button.classList.remove("codebox__copy--copied");
-    }, CONFIRMATION_MILLISECONDS);
+    timer = setTimeout(reset, CONFIRMATION_MILLISECONDS);
   });
 }
