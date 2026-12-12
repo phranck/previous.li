@@ -14,6 +14,7 @@ given as the only argument.
 
 import hashlib
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -84,23 +85,21 @@ def checked(content, size, digest, name):
     return content
 
 
-def signed_by_archive(keyring, *files):
-    """Whether gpgv finds a valid signature by the archive's key.
-
-    @param keyring - A keyring holding only the archive's key.
-    @param files - The signed file alone, or a detached signature and its file.
-    @returns bool.
-
-    gpgv's exit status says only that some key in the keyring signed. The
-    status line names the key, which is what pins the signature to
-    SIGNING_FINGERPRINT.
-    """
-    # A bad signature is an answer here, not an error, so the exit status is read below.
-    result = subprocess.run(
-        ["gpgv", "--status-fd", "1", "--keyring", str(keyring), *(str(path) for path in files)],
-        capture_output=True, text=True, check=False)
-    valid = f"[GNUPG:] VALIDSIG {SIGNING_FINGERPRINT} "
-    return result.returncode == 0 and any(line.startswith(valid) for line in result.stdout.splitlines())
+def verified_payload(keyring, *files):
+    """Verify the pinned signer and return the plaintext for an inline signature."""
+    # Keep machine-readable status separate from both plaintext and diagnostics.
+    with tempfile.TemporaryFile() as status:
+        fd = status.fileno()
+        command = ["gpgv", "--status-fd", str(fd), "--keyring", str(keyring)]
+        if len(files) == 1:
+            command.extend(["--output", "-"])
+        result = subprocess.run(
+            [*command, *map(str, files)], pass_fds=(fd,), capture_output=True, check=False)
+        status.seek(0)
+        valid = f"[GNUPG:] VALIDSIG {SIGNING_FINGERPRINT} ".encode()
+        if result.returncode or not any(line.startswith(valid) for line in status):
+            raise SystemExit(f"The archive's index is not signed by {SIGNING_FINGERPRINT}")
+    return result.stdout
 
 
 def listed_files(release_text):
@@ -144,9 +143,10 @@ def package_stanzas(packages_text, name):
 def written(path, content):
     """Writes content to path through a temporary file, so a reader never sees half a file."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".part")
-    temporary.write_bytes(content)
-    temporary.replace(path)
+    with tempfile.TemporaryDirectory(dir=path.parent) as scratch:
+        temporary = pathlib.Path(scratch) / path.name
+        temporary.write_bytes(content)
+        temporary.replace(path)
 
 
 def pruned(directory, kept):
@@ -160,24 +160,41 @@ def pruned(directory, kept):
     return removed
 
 
-def fetched_suite(keyring):
+def archive_path(root, name, prefix):
+    """Keep archive URLs and local paths under the same directory without following links."""
+    if not name.startswith(prefix) or not re.fullmatch(r"[a-zA-Z0-9_+./~:-]+", name):
+        raise SystemExit(f"Invalid archive path: {name}")
+    path = root
+    for part in name.split("/"):
+        path = path / part
+        if part in ("", ".", "..") or path.is_symlink():
+            raise SystemExit(f"Unsafe archive path: {name}")
+    return path
+
+
+def fetched_suite(keyring, target):
     """Downloads and verifies the suite's signed files and the index files under INDEX_DIRECTORY.
 
     @param keyring - A keyring holding only the archive's key.
+    @param target - The mirror root.
     @returns dict from path relative to the suite to its bytes.
     """
+    suite_directory = archive_path(target, f"dists/{SUITE}", "dists/")
+    for name in SIGNED_FILES:
+        archive_path(suite_directory, name, "")
     suite_url = f"{ARCHIVE_URL}/dists/{SUITE}"
     files = {name: fetched(f"{suite_url}/{name}") for name in SIGNED_FILES}
     with tempfile.TemporaryDirectory() as scratch:
         directory = pathlib.Path(scratch)
         for name, content in files.items():
             (directory / name).write_bytes(content)
-        inline = signed_by_archive(keyring, directory / "InRelease")
-        detached = signed_by_archive(keyring, directory / "Release.gpg", directory / "Release")
-    if not (inline and detached):
-        raise SystemExit(f"The archive's index is not signed by {SIGNING_FINGERPRINT}")
+        payload = verified_payload(keyring, directory / "InRelease")
+        verified_payload(keyring, directory / "Release.gpg", directory / "Release")
+    if payload != files["Release"]:
+        raise SystemExit("InRelease and Release describe different snapshots")
     for path, size, digest in listed_files(files["Release"].decode("utf-8")):
         if path.startswith(INDEX_DIRECTORY):
+            archive_path(suite_directory, path, INDEX_DIRECTORY)
             files[path] = checked(fetched(f"{suite_url}/{path}"), size, digest, path)
     return files
 
@@ -198,7 +215,7 @@ def fetched_packages(packages_text, target):
     for stanza in stanzas:
         filename, digest, size = stanza["Filename"], stanza["SHA256"], int(stanza["Size"])
         named.add(filename)
-        existing = target / filename
+        existing = archive_path(target, filename, "pool/")
         if existing.exists() and digest_of(existing.read_bytes()) == digest:
             continue
         new[filename] = checked(fetched(f"{ARCHIVE_URL}/{filename}"), size, digest, filename)
@@ -219,7 +236,7 @@ def main(argv):
     with tempfile.TemporaryDirectory() as scratch:
         keyring = pathlib.Path(scratch) / "archive.gpg"
         subprocess.run(["gpg", "--batch", "--dearmor", "--output", str(keyring), str(KEY_FILE)], check=True)
-        suite = fetched_suite(keyring)
+        suite = fetched_suite(keyring, target)
 
     packages_path = f"main/binary-{ARCHITECTURE}/Packages"
     if packages_path not in suite:
