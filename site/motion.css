@@ -12,6 +12,10 @@
 :root {
   --duration: 180ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  /* How long the power button takes to travel in or out, and its bulb to
+     glow up or die down. */
+  --power-travel-time: 90ms;
+  --power-glow-time: 260ms;
 }
 
 html {
@@ -37,12 +41,19 @@ a {
   transition: opacity var(--duration) var(--ease);
 }
 
-.player__bar {
-  transition: opacity var(--duration) var(--ease);
+/* The power button travels in quickly, as a switch does, and its bulb glows
+   up and dies down more slowly, as a filament does. */
+.power__cap,
+.power__shadow,
+.power__edge,
+.power__bevel {
+  transition: transform var(--power-travel-time) var(--ease),
+    opacity var(--power-travel-time) var(--ease), fill var(--power-travel-time) var(--ease);
 }
 
-.player__button {
-  transition: background-color var(--duration) var(--ease);
+.power__bulb,
+.player__power::after {
+  transition: opacity var(--power-glow-time) var(--ease);
 }
 
 .foot__social-link {
@@ -81,5 +92,11 @@ a {
   *::after {
     transition-duration: var(--duration) !important;
     animation-duration: var(--duration) !important;
+  }
+
+  /* The power button is the exception: it switches at once. */
+  .player__power::after,
+  .power * {
+    transition-duration: 0s !important;
   }
 }

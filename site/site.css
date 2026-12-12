@@ -1700,8 +1700,8 @@ kbd {
   margin-bottom: var(--space-8);
 }
 
-/* The frame the film plays in, with the page's controls along its foot. The
-   black fills it until the poster has arrived. */
+/* The frame the film plays in. The black fills it until the poster has
+   arrived. */
 .player {
   position: relative;
   max-width: 100%;
@@ -1720,95 +1720,190 @@ kbd {
   height: auto;
 }
 
-/* White on a shade that rises from the foot of the picture, which is what
-   keeps the controls readable on whatever frame lies under them. */
-.player__bar {
+/* The monitor's power button, the film's one control: a square red push
+   switch that latches. It sits in the bezel's lower right: its cut-out is 44
+   by 44 of the 1440 by 1080 picture with 14 of bezel below it and 24 to its
+   right, so it spans x 1372 to 1416 and y 1022 to 1066, with its middle at
+   y 1044, clear of the glass, whose foot lies at y 1009 and whose rounded
+   corner ends left of x 1326. Each share is a fraction of the picture, so it
+   grows and shrinks with the monitor, except that neither
+   gap shrinks below --power-min-gap: the frame rounds its corner by a fixed
+   radius, which on a phone would cut into the cap. Shipped hidden and shown
+   by the script, because without it the button would start nothing. */
+.player__power {
+  /* The picture the film is drawn in, and the button's share of it, in its
+     pixels. */
+  --picture-width: 1440;
+  --picture-height: 1080;
+  --power-cutout: 44;
+  --power-gap-right: 24;
+  --power-gap-bottom: 14;
+  /* The drawing and its cut-out, in the units of the SVG's viewBox. The
+     drawing keeps room round the cut-out for the shadow the cap throws. */
+  --power-drawing: 32;
+  --power-drawing-cutout: 26;
+  --power-box: calc(var(--power-cutout) * var(--power-drawing) / var(--power-drawing-cutout));
+  --power-margin: calc((var(--power-box) - var(--power-cutout)) / 2);
+  --power-min-gap: 3.5px;
+  /* The smallest box a finger hits it in, however small the monitor is drawn. */
+  --power-hit: 44px;
+  /* Red plastic, and the bulb behind it. */
+  --power-plastic-light: #a8261c;
+  --power-plastic: #861710;
+  --power-plastic-dark: #560c08;
+  --power-bevel-light: #c8402f;
+  --power-bevel-dark: #2e0504;
+  --power-bevel-lit: #8a2614;
+  --power-scuff: #ffd8cc;
+  --power-scuff-lit: #fff2e0;
+  --power-filament: #ffe2a8;
+  --power-glow: #ff9a52;
+  --power-lit: #e3361f;
+  --power-lit-edge: #a11c10;
+  --power-seam: #040405;
   position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-4) var(--space-2) var(--space-2);
-  background: linear-gradient(to top, rgb(0 0 0 / 72%), transparent);
-  color: var(--next-white);
+  right: calc(max(var(--power-gap-right) / var(--picture-width) * 100%, var(--power-min-gap))
+      - var(--power-margin) / var(--picture-width) * 100%);
+  bottom: calc(max(var(--power-gap-bottom) / var(--picture-height) * 100%, var(--power-min-gap))
+      - var(--power-margin) / var(--picture-height) * 100%);
+  width: calc(var(--power-box) / var(--picture-width) * 100%);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
-/* Shipped hidden and shown by the script. The bar's own display would
-   otherwise outweigh the attribute. */
-.player__bar[hidden] {
+.player__power[hidden] {
   display: none;
 }
 
-.player__button {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: calc(var(--step) * 5);
-  height: calc(var(--step) * 5);
-  padding: 0;
-  border: 0;
-  border-radius: var(--control-radius);
-  background: transparent;
-  color: inherit;
-  font-size: 22px;
-  cursor: pointer;
+/* Close around the cap, so the ring follows the cut-out and stays inside the
+   frame, whose foot lies a few pixels below the button on a phone. */
+.player__power:focus-visible {
+  outline-offset: 1px;
 }
 
-.player__button:hover {
-  background: rgb(255 255 255 / 14%);
+/* The box a finger hits, centered on the button and never smaller than
+   --power-hit. A pseudo element hits as part of its button. */
+.player__power::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, var(--power-hit));
+  height: max(100%, var(--power-hit));
+  translate: -50% -50%;
 }
 
-.player__timeline {
-  flex: 1;
-  min-width: 0;
-  accent-color: var(--accent);
-  cursor: pointer;
+/* The warm light the bulb throws through the plastic onto the bezel. */
+.player__power::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+      color-mix(in oklab, var(--power-glow) 38%, transparent) 0%,
+      color-mix(in oklab, var(--power-lit) 14%, transparent) 55%,
+      transparent 100%);
+  opacity: 0;
+  pointer-events: none;
 }
 
-.player__time {
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: rgb(255 255 255 / 85%);
-}
-
-/* Under a pointer that hovers, the controls stand on the film only whilst the
-   pointer is over it or the keyboard is in it, and leave a playing film once
-   the pointer rests. A touch screen keeps them, since nothing would bring them
-   back there. Keyboard focus alone counts, because a button keeps the focus a
-   click gave it after the pointer has gone. */
-@media (hover: hover) {
-  .player__bar {
-    opacity: 0;
-  }
-
-  .player:hover .player__bar,
-  .player:has(:focus-visible) .player__bar {
-    opacity: 1;
-  }
-
-  .player.player--idle:not(:has(:focus-visible)) .player__bar {
-    opacity: 0;
-  }
-
-  .player--idle {
-    cursor: none;
-  }
-}
-
-/* The whole screen, with the picture whole on it and the controls at its foot. */
-.player:fullscreen {
-  display: flex;
-  align-items: center;
-  border-radius: 0;
-}
-
-.player:fullscreen .film__video {
+.power {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  overflow: visible;
+}
+
+.power__stop--plastic-light { stop-color: var(--power-plastic-light); }
+.power__stop--plastic { stop-color: var(--power-plastic); }
+.power__stop--plastic-dark { stop-color: var(--power-plastic-dark); }
+.power__stop--bevel-light { stop-color: var(--power-bevel-light); }
+.power__stop--bevel-dark { stop-color: var(--power-bevel-dark); }
+.power__stop--filament { stop-color: var(--power-filament); }
+.power__stop--glow { stop-color: var(--power-glow); }
+.power__stop--lit { stop-color: var(--power-lit); }
+.power__stop--lit-edge { stop-color: var(--power-lit-edge); }
+.power__stop--sheen { stop-color: var(--next-white); }
+.power__stop--shade { stop-color: var(--next-black); }
+
+/* Out, the cap stands proud of the bezel: its chamfer shows all round, lit
+   from the upper left, and it throws a soft shadow on every side. The bezel
+   reaches the cap but for a thin seam, as a cut-out in a case does. */
+.power__shadow {
+  fill: var(--next-black);
+  opacity: 0.7;
+  filter: url(#power-blur);
+}
+
+.power__seam {
+  fill: var(--power-seam);
+}
+
+.power__cap {
+  transform-origin: 16px 16px;
+}
+
+.power__bevel {
+  fill: url(#power-bevel);
+}
+
+.power__body {
+  fill: url(#power-plastic);
+}
+
+.power__bulb {
+  fill: url(#power-bulb);
+  opacity: 0;
+}
+
+.power__grain {
+  fill: var(--next-white);
+  filter: url(#power-grain);
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}
+
+.power__scuffs {
+  fill: none;
+  stroke: var(--power-scuff);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+
+.power__edge {
+  fill: none;
+  stroke: url(#power-sheen);
+  stroke-width: 0.6;
+}
+
+/* In, it is pressed along the line of sight, so it does not move: the chamfer
+   sinks into the cut-out, the shadow goes, and the cap reads a hair smaller.
+   The bulb behind the translucent plastic lights it. */
+.player__power[aria-pressed="true"] .power__cap {
+  transform: scale(0.975);
+}
+
+.player__power[aria-pressed="true"] .power__shadow,
+.player__power[aria-pressed="true"] .power__edge {
+  opacity: 0;
+}
+
+.player__power[aria-pressed="true"] .power__bevel {
+  fill: var(--power-bevel-lit);
+}
+
+.player__power[aria-pressed="true"] .power__bulb,
+.player__power[aria-pressed="true"]::after {
+  opacity: 1;
+}
+
+.player__power[aria-pressed="true"] .power__scuffs {
+  stroke: var(--power-scuff-lit);
+  opacity: 0.25;
 }
 
 /* --- the foot ------------------------------------------------------------ */

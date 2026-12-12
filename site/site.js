@@ -1,170 +1,75 @@
-/* Four of the things on this page that do anything: the film's player,
-   saying which release each download fetches, showing the install steps and
-   the answers of the version picked, and folding the answers under their
-   questions. Copying a command is site/copy.js, which this page loads
-   first, and showGlyph comes from there. Everything else the page does is
-   layout and a link. */
+/* Four of the things on this page that do anything: the film's power
+   button, saying which release each download fetches, showing the install
+   steps and the answers of the version picked, and folding the answers under
+   their questions. Copying a command is site/copy.js, which this page loads
+   first. Everything else the page does is layout and a link. */
 
-/* --- the film's player ----------------------------------------------------
+/* --- the film's power button ----------------------------------------------
 
-   The film carries the page's own controls, because the browser's cannot be
-   kept off the poster everywhere: Safari shows its own whatever a stylesheet
-   says. They are swapped in here, so without the script the browser's stay. */
+   The film plays on a monitor drawn in the film itself, and the monitor's
+   power button, which lies over the picture, is the film's one control. It
+   latches: a press starts the film and the button stays in and lit, and once
+   the film ends or a second press stops it, the button springs back out and
+   goes dark. Without the script the button stays hidden and the browser's
+   own controls stay on the film. */
 
 const player = document.getElementById("player");
 const film = player.querySelector(".film__video");
-const playerBar = player.querySelector(".player__bar");
-const playButton = document.getElementById("player-play");
-const timeline = document.getElementById("player-timeline");
-const timeText = document.getElementById("player-time");
-const soundButton = document.getElementById("player-sound");
-const screenButton = document.getElementById("player-screen");
+/** The power button in the bezel of the monitor the film plays on, which starts and stops the film. */
+const powerButton = document.getElementById("player-power");
 
-/** How long the pointer may rest on a playing film before the controls leave it. */
-const IDLE_MILLISECONDS = 2500;
+/**
+ * Whether each of the film's events leaves the monitor switched on, which the
+ * button shows by staying in and lit. The state is read from the film rather
+ * than from a press, so the button follows whatever starts or stops it, and
+ * loading the film again at its end or on a stop switches it off.
+ */
+const POWER_ON_AFTER = { play: true, playing: true, pause: false, ended: false, emptied: false };
 
 /** What Umami counts the film's first start in a page view as. */
 const PLAY_EVENT = "Play film";
 
-let idleTimer = 0;
-
 /**
- * A number of seconds as the player shows it.
+ * Shows the monitor switched on or off: the button in and lit, or out and dark.
  *
- * @param {number} seconds Any number; one that is not finite reads as none.
- * @returns {string} Minutes and two digits of seconds, such as "0:32".
+ * @param {boolean} on Whether the monitor is on.
  */
-function clockOf(seconds) {
-  const whole = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+function showPower(on) {
+  powerButton.setAttribute("aria-pressed", String(on));
 }
 
 /**
- * Shows another glyph on a button and says what the button now does.
- *
- * @param {HTMLButtonElement} button The button to change.
- * @param {string} glyph The symbol id in site/icons.svg.
- * @param {string} label What pressing it does, for whoever cannot see the glyph.
+ * Starts a film that stands still, and stops a playing one. Stopping loads
+ * the film again, which shows the poster at the start, as a monitor that is
+ * switched off and on again would.
  */
-function setButton(button, glyph, label) {
-  showGlyph(button.querySelector("use"), glyph);
-  button.setAttribute("aria-label", label);
-}
-
-/** The play button offers what the film is not doing. */
-function showPlaying() {
-  setButton(playButton, film.paused ? "play" : "pause", film.paused ? "Play" : "Pause");
-}
-
-/** The timeline and the clock follow the film, and learn its length from it. */
-function showPosition() {
-  const now = clockOf(film.currentTime);
-  const length = clockOf(film.duration);
-  timeline.max = Number.isFinite(film.duration) ? film.duration : 0;
-  timeline.value = film.currentTime;
-  timeline.setAttribute("aria-valuetext", `${now} of ${length}`);
-  timeText.textContent = `${now} / ${length}`;
-}
-
-/** The sound button offers the opposite of what is on. */
-function showSound() {
-  setButton(soundButton, film.muted ? "speaker-slash" : "speaker-high",
-            film.muted ? "Sound on" : "Sound off");
-}
-
-/** @returns {Element | null} What has the whole screen, in either engine's word for it. */
-function wholeScreenElement() {
-  return document.fullscreenElement ?? document.webkitFullscreenElement ?? null;
-}
-
-/** The screen button offers the way back once the player has the whole screen. */
-function showScreen() {
-  const whole = wholeScreenElement() === player;
-  setButton(screenButton, whole ? "corners-in" : "corners-out",
-            whole ? "Leave full screen" : "Full screen");
-}
-
-/** Starts a paused film and stops a playing one. */
-function togglePlaying() {
+function pressPower() {
   if (film.paused) {
     film.play();
   } else {
-    film.pause();
-  }
-}
-
-/**
- * Gives the player the whole screen, or takes it back.
- *
- * The player rather than the film, so the page's controls come along. An
- * iPhone gives the whole screen to a video alone, and with its own controls.
- */
-function toggleScreen() {
-  if (wholeScreenElement()) {
-    (document.exitFullscreen ?? document.webkitExitFullscreen).call(document);
-    return;
-  }
-  const request = player.requestFullscreen ?? player.webkitRequestFullscreen;
-  if (request) {
-    request.call(player);
-  } else {
-    film.webkitEnterFullscreen();
-  }
-}
-
-/** Keeps the controls on a playing film whilst the pointer moves, and takes them off once it rests. */
-function wake() {
-  player.classList.remove("player--idle");
-  clearTimeout(idleTimer);
-  if (!film.paused) {
-    idleTimer = setTimeout(() => player.classList.add("player--idle"), IDLE_MILLISECONDS);
+    film.load();
   }
 }
 
 film.controls = false;
-playerBar.hidden = false;
-
-playButton.addEventListener("click", togglePlaying);
-film.addEventListener("click", togglePlaying);
-soundButton.addEventListener("click", () => {
-  film.muted = !film.muted;
-});
-screenButton.addEventListener("click", toggleScreen);
-timeline.addEventListener("input", () => {
-  film.currentTime = Number(timeline.value);
-});
-
-for (const change of ["play", "pause"]) {
-  film.addEventListener(change, () => {
-    showPlaying();
-    wake();
-  });
+powerButton.hidden = false;
+powerButton.addEventListener("click", pressPower);
+for (const [change, on] of Object.entries(POWER_ON_AFTER)) {
+  film.addEventListener(change, () => showPower(on));
 }
-for (const change of ["loadedmetadata", "durationchange", "timeupdate", "emptied"]) {
-  film.addEventListener(change, showPosition);
-}
-film.addEventListener("volumechange", showSound);
 
 /* Umami counts how many visitors start the film, so only the first start of a
-   page view is sent: a pause and a second start are the same visitor. The
+   page view is sent: a stop and a second start are the same visitor. The
    Copy buttons and the downloads are counted by their data-umami-event
    attribute, which Umami's script reads on every click. Its script loads
    deferred and a blocker may keep it away, so a missing umami sends
    nothing. */
 film.addEventListener("play", () => window.umami?.track(PLAY_EVENT), { once: true });
-document.addEventListener("fullscreenchange", showScreen);
-document.addEventListener("webkitfullscreenchange", showScreen);
-player.addEventListener("pointermove", wake);
 
 /* At its end the film would stand on its last frame, the television switched
    off. Loading it again shows the poster, paused at the start, which is how a
    reload finds it. */
 film.addEventListener("ended", () => film.load());
-
-showPlaying();
-showPosition();
-showSound();
-showScreen();
 
 /* --- the newest releases --------------------------------------------------
 
