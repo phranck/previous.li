@@ -57,12 +57,21 @@ jobs:
 
       # lftp hands the password to ssh, which checks the host against the
       # trusted keys and refuses any other.
+      #
+      # The files a page names go up before the pages. A page names each file
+      # by a stamp of its content, and the webspace serves those addresses as
+      # immutable for a year, so a new page that went up first would have a
+      # cache in between keep the old file under the new address. The first
+      # pass therefore leaves the pages out and deletes nothing, since the
+      # pages still online name the files it would delete. The second pass
+      # writes the pages and deletes what main no longer has.
       - name: Upload the site
         env:
           SITE_FOLDER: website
           # The archives and their checksums, which the mirror neither uploads
           # nor deletes.
           ARCHIVES: '^nextfiles/systems/[^/]+\.7z(\.sha256)?$'
+          PAGES: '*.html'
           FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
           FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
           LFTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
@@ -72,6 +81,7 @@ jobs:
             set cmd:fail-exit yes;
             set sftp:auto-confirm no;
             set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes';
+            mirror --reverse --no-perms --parallel=4 --exclude '$ARCHIVES' --exclude-glob '$PAGES' '$RUNNER_TEMP/site/' '$SITE_FOLDER/';
             mirror --reverse --delete --no-perms --parallel=4 --exclude '$ARCHIVES' '$RUNNER_TEMP/site/' '$SITE_FOLDER/';
             quit
           "
