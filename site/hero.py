@@ -21,6 +21,7 @@ over with a falling weight, which is what a moving thing leaves on film, and
 that is done below with arithmetic on the pixels.
 
 It needs NumPy, Pillow and rsvg-convert to render the local artwork.
+Oxipng 10.1.1 compresses the embedded PNGs losslessly.
 
     python3 -m venv .venv && .venv/bin/pip install numpy pillow
     .venv/bin/python site/hero.py
@@ -29,6 +30,7 @@ It needs NumPy, Pillow and rsvg-convert to render the local artwork.
 import base64
 import io
 import pathlib
+import subprocess
 
 import numpy
 from board import PAGE_BOARD
@@ -180,7 +182,7 @@ def shape_of(mask, unit, left, top):
     """
     parts = []
     for y in sorted({point[1] for point in mask}):
-        row = sorted(x for x, other in mask if other == y)
+        row = sorted(x for x, row_y in mask if row_y == y)
         start = previous = row[0]
         for x in row[1:] + [None]:
             if x != previous + 1:
@@ -214,7 +216,10 @@ def inline(picture):
     """A picture as the address of itself, so the file needs nothing beside it."""
     carrier = io.BytesIO()
     picture.save(carrier, format="PNG", optimize=True)
-    packed = base64.b64encode(carrier.getvalue()).decode("ascii")
+    png = subprocess.check_output(
+        ["oxipng", "-q", "-o", "4", "--stdout", "-"], input=carrier.getvalue(),
+    )
+    packed = base64.b64encode(png).decode("ascii")
     return f"data:image/png;base64,{packed}"
 
 
@@ -255,8 +260,8 @@ def smear(picture, towards):
         share = step / (STREAK["copies"] - 1)
         weight = (1 - share) ** STREAK["falloff"]
         offset = round(share * reach)
-        at = reach - offset if towards == "left" else offset
-        canvas[:, at:at + width] += premultiplied * weight
+        start_column = reach - offset if towards == "left" else offset
+        canvas[:, start_column:start_column + width] += premultiplied * weight
 
     # Divided by what was laid down rather than by the peak, so the trail keeps
     # the logo's own strength where the copies pile up and fades from there.

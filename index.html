@@ -82,7 +82,7 @@
   <div class="measure bar__row">
     <a class="wordmark" href="#top">
       <img class="wordmark__mark" src="site/board.svg?v=3f72b82f" width="72" height="48" alt="">
-      <img class="wordmark__name" src="site/wordmark.svg?v=64c2d49a" width="59" height="6" alt="Previously">
+      <img class="wordmark__name" src="site/wordmark.svg?v=e27f50ff" width="59" height="6" alt="Previously">
     </a>
     <nav class="bar__links" aria-label="Sections of this page">
       <a href="#what">
@@ -115,7 +115,7 @@
            name, so a link to this page unfolds into what the page opens on.
            It carries everything it draws inside itself, which is what lets
            an img show it at all. -->
-      <img class="hero__mark" src="site/hero.svg?v=ffebbd41" width="1502" height="383" alt="A gray circuit board and the NeXT cube rushing at each other, each trailing a smear, with a pressed Merge button and the cursor that pressed it between them.">
+      <img class="hero__mark" src="site/hero.svg?v=b364be83" width="1502" height="383" alt="A gray circuit board and the NeXT cube rushing at each other, each trailing a smear, with a pressed Merge button and the cursor that pressed it between them.">
 
       <h1>A Raspberry Pi that <s class="hero__struck">boosts</s>…<br>boots directly
         into NeXTSTEP</h1>
@@ -143,8 +143,10 @@
       <figure class="shot film">
         <div class="player" id="player">
           <video class="film__video" controls playsinline preload="metadata"
-                 poster="site/film/poster.jpg?v=35a22867" width="1440" height="1080"
+                 poster="site/film/poster.jpg?v=042b57b1" width="1440" height="1080"
                  aria-label="A NeXT cube and a Raspberry Pi merge, the admin's applications appear on the cube's faces, and the film ends on the name Previously.">
+            <!-- Native controls show the duration. The power button only needs the poster. -->
+            <script>document.currentScript.parentElement.preload = "none"</script>
             <source src="site/film/previously.mp4?v=c42fcf05" type="video/mp4">
           </video>
           <button class="player__power" id="player-power" type="button" aria-pressed="false" aria-label="Power" hidden>

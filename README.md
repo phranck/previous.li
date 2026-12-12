@@ -29,7 +29,7 @@ Every file the page loads is named with a stamp of its content, such as `site/si
 
 `site/boards/` contains unchanged copies of the Pi 4, CM4, Pi 5 and CM5 drawings from [previously-admin at ce694136fae88ffbf422ac23ac1c306315bd582e](https://github.com/phranck/previously-admin/tree/ce694136fae88ffbf422ac23ac1c306315bd582e/web/parts) (copyright 2026 Layered, [MIT](LICENSE)). `site/board.py` checks each file against `BOARD_SHA256` before using it.
 
-With Python 3.14, NumPy, Pillow with WOFF2 support, SciPy (for the film parts) and `rsvg-convert` already installed, run these commands from a clean checkout. The generators overwrite the tracked artwork. The final comparison should show no changes with the same rendering tools.
+With Python 3.14, NumPy, Pillow with WOFF2 support, SciPy (for the film parts), `rsvg-convert` and Oxipng 10.1.1 already installed, run these commands from a clean checkout. The generators overwrite the tracked artwork. The final comparison should show no changes with the same rendering tools.
 
 ```bash
 python3 site/hero.py

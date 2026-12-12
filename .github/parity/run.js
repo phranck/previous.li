@@ -148,6 +148,9 @@ async function installation({ w, d, all, one }, native) {
   const video = one("video");
   const power = one("#player-power");
   check(video.controls === native && power.hidden === native, "film controls");
+  check(video.poster && video.preload === (native ? "metadata" : "none"), "film preload");
+  if (!native) check(video.readyState === 0, "film before play");
+  check(one('img[src*="shots/workspace.png"]').loading === "lazy", "lazy workspace");
   const shared = all("details.answer").filter(a => !a.closest("[data-answers-for]"));
   check(shared.length === 1, "shared FAQ");
   for (const [index, id] of ["install-os", "install-bm"].entries()) {
