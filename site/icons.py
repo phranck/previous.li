@@ -43,12 +43,6 @@ PHOSPHOR = {
     "caret-circle-double-down": "opens the answer under a question, and turns while it is open",
     "archive": "the page of system archives under nextfiles/",
     "arrow-square-out": "a link leaving this page",
-    "play": "starts the film",
-    "pause": "stops the film where it is",
-    "speaker-high": "the film's sound, which is on",
-    "speaker-slash": "the film's sound, which is off",
-    "corners-out": "shows the film on the whole screen",
-    "corners-in": "brings the film back from the whole screen",
 }
 
 BRAND = {
