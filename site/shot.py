@@ -50,9 +50,10 @@ PROFILE = "/tmp/chrome-shot-profile"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 #: The environment variable that holds the admin's password, where the admin
-#: keeps its readings behind it. Unset, the picture is taken without signing
+#: keeps its readings behind it, under the name the test tools of
+#: phranck/previously-bm read it from as well. Unset, the picture is taken without signing
 #: in, which the admin of Previously for Raspberry Pi OS allows.
-PASSWORD_VARIABLE = "PREVIOUSLY_ADMIN_PASSWORD"
+PASSWORD_VARIABLE = "PRVSLY_ADMIN_PASSWORD"
 
 #: Where the admin takes the password and answers with a session cookie, the
 #: admin's own route in admin/interface/app/panels.js of phranck/previously.
@@ -364,7 +365,8 @@ def signed_in(context, url):
     """Signs the browser in where PASSWORD_VARIABLE holds the password.
 
     The request shares its cookies with the page, so the session the admin
-    answers with is the page's as well.
+    answers with is the page's as well. It names the admin's own page as its
+    Origin, which the admin asks of every POST.
 
     Args:
         context: The Playwright browser context the page will load in.
@@ -373,9 +375,10 @@ def signed_in(context, url):
     password = os.environ.get(PASSWORD_VARIABLE)
     if not password:
         return
-    answer = context.request.post(url + SESSION_ROUTE, data={"password": password})
+    answer = context.request.post(url + SESSION_ROUTE, data={"password": password},
+                                  headers={"Origin": url.rstrip("/")})
     if not answer.ok:
-        raise SystemExit(f"the admin refused the password with {answer.status}")
+        raise SystemExit(f"the admin refused the sign-in with {answer.status}: {answer.text()}")
 
 
 def shoot_page(url, destination):

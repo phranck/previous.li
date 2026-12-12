@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Starts site/refresh_shots.py on the MacServer every 15 minutes, from the
+     job's own clone of previous.li in ~/previous-li-shots, which README.md
+     says how to set up. A run that finds every picture current asks GitHub
+     two questions and ends. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>work.layered.previous-li-shots</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/phranck/previous-li-shots/.venv/bin/python</string>
+    <string>/Users/phranck/previous-li-shots/site/refresh_shots.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/phranck/previous-li-shots</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartInterval</key>
+  <integer>900</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/phranck/previous-li-shots/refresh.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/phranck/previous-li-shots/refresh.log</string>
+</dict>
+</plist>
