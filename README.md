@@ -35,10 +35,15 @@ The copy holds the suite `wmlive-trixie` with its signed files and its arm64 ind
 
 ## The page of system archives
 
-`https://previous.li/nextfiles/systems/` holds the NeXTSTEP and OPENSTEP archives Previously installs, each `<name>.7z` with its `<name>.7z.sha256` beside it. They are uploaded by hand into `website/nextfiles/systems/` and are not in the repository. The page at `https://previous.li/nextfiles/` lists every archive with its size and SHA-256, and downloads each one on its own. `nextfiles/build.py` writes that page from the folder of archives, after checking every archive against its checksum:
+`https://previous.li/nextfiles/systems/` holds the NeXTSTEP and OPENSTEP archives Previously installs, each `<name>.7z` with its `<name>.7z.sha256` beside it. They are uploaded by hand into `website/nextfiles/systems/` and are not in the repository. The page at `https://previous.li/nextfiles/` lists every archive with its size and SHA-256, and downloads each one on its own.
+
+Run `python3 nextfiles/build.py` to regenerate the page from `nextfiles/archives.json`. Run `python3 nextfiles/build.py --check` to compare it without writing. Neither command needs the archives.
+
+When replacing archives, import the complete set first. The importer checks all six files against their SHA-256 sidecars before writing only names, byte counts and hashes. Commit the metadata and generated page together.
 
 ```bash
-python3 nextfiles/build.py <folder of archives>
+python3 nextfiles/build.py --import-archives /path/to/archives
+python3 nextfiles/build.py
 ```
 
 The page takes its stylesheets, fonts, wordmark and foot from `index.html` and its icons from `site/icons.svg`, so run it again after `site/stamp.py` has changed a stamp. `nextfiles/systems/index.php` sends whoever opens `systems/` back to the page. The workflow `Archive page` tests the builder, and `Publish` uploads the page with the rest of the site.

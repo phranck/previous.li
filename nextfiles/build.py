@@ -6,11 +6,12 @@ installs, each `<name>.7z` with `<name>.7z.sha256` beside it in the format
 `shasum -a 256 -c` reads. The page lists every archive with its size and
 SHA-256 and downloads each one on its own.
 
-    python3 nextfiles/build.py <folder>
+    python3 nextfiles/build.py --import-archives <folder>
+    python3 nextfiles/build.py
+    python3 nextfiles/build.py --check
 
-<folder> is the folder that is uploaded to systems/. Every archive in it is
-checked against its .sha256 file first, and nothing is written unless all of
-them match.
+Only the import reads private archives. It updates archives.json after all
+six files match their sidecars. Generation and checking use that metadata.
 
 The page looks like previous.li because it is made of previous.li: its links
 to the stylesheets, fonts and scripts, its wordmark and its foot are taken from
@@ -19,18 +20,27 @@ lies one folder down. The icons it uses are copied out of site/icons.svg into
 the page, so its own markup names them without the sprite's stamp.
 """
 
+import argparse
 import hashlib
 import html
 import json
 import pathlib
 import re
-import sys
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
 SITE_PAGE = ROOT / "index.html"
 SPRITE = ROOT / "site" / "icons.svg"
 PAGE = HERE / "index.html"
+METADATA = HERE / "archives.json"
+ARCHIVE_NAMES = (
+    "nextstep-2.2.7z",
+    "nextstep-3.0.7z",
+    "nextstep-3.2.7z",
+    "nextstep-3.3.7z",
+    "openstep-4.0.7z",
+    "openstep-4.2.7z",
+)
 
 #: Where previous.li is served, for what search engines read about the page.
 SITE_ADDRESS = "https://previous.li/"
@@ -401,12 +411,53 @@ def page(site, sprite, archives):
 """
 
 
-def main():
-    """Writes the page from the folder named on the command line."""
-    if len(sys.argv) != 2:
-        sys.exit("usage: python3 nextfiles/build.py <folder of archives>")
-    archives = archives_in(pathlib.Path(sys.argv[1]))
-    PAGE.write_text(page(SITE_PAGE.read_text(), SPRITE.read_text(), archives))
+def validated_archives(records):
+    """Return the complete download list in the page's established order."""
+    if not isinstance(records, list) or len(records) != len(ARCHIVE_NAMES):
+        raise ValueError(f"Expected {len(ARCHIVE_NAMES)} archives")
+    archives = []
+    for name, record in zip(ARCHIVE_NAMES, records):
+        if not isinstance(record, dict) or record.keys() != {"name", "size", "sha256"}:
+            raise ValueError(f"Invalid fields for {name}")
+        if record["name"] != name:
+            raise ValueError(f"Expected archive {name}")
+        size, digest = record["size"], record["sha256"]
+        if type(size) is not int or size <= 0:
+            raise ValueError(f"Invalid byte count for {name}")
+        if not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError(f"Invalid SHA-256 for {name}")
+        archives.append((name, size, digest))
+    return archives
+
+
+def import_archives(folder):
+    """Replace only the metadata after verifying the entire set."""
+    records = [
+        {"name": name, "size": size, "sha256": digest}
+        for name, size, digest in archives_in(folder)
+    ]
+    validated_archives(records)
+    METADATA.write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build the system archive page.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--import-archives", type=pathlib.Path, metavar="FOLDER",
+                       help="verify the archives and update archives.json only")
+    modes.add_argument("--check", action="store_true", help="fail if the page is stale")
+    args = parser.parse_args(argv)
+    if args.import_archives:
+        import_archives(args.import_archives)
+        return
+
+    archives = validated_archives(json.loads(METADATA.read_text(encoding="utf-8")))
+    output = page(SITE_PAGE.read_text(encoding="utf-8"), SPRITE.read_text(encoding="utf-8"), archives)
+    if args.check:
+        if not PAGE.is_file() or PAGE.read_bytes() != output.encode("utf-8"):
+            raise SystemExit("Stale nextfiles/index.html. Run python3 nextfiles/build.py.")
+        return
+    PAGE.write_bytes(output.encode("utf-8"))
     print(f"{PAGE.relative_to(ROOT)}: {len(archives)} archives")
 
 
