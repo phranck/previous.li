@@ -72,22 +72,37 @@ class Version:
 
     Attributes:
         repository: Its repository on GitHub, whose releases are its releases.
-        host: The test Pi that runs its newest release.
+        product: What its admin names itself in /api/pi, which tells a Pi
+            that runs this version from one that runs the other.
+        host_variable: The environment variable that names the test Pi that
+            runs its newest release, because a Pi's host name is whatever its
+            owner gave it.
+        default_host: The test Pi where that variable is not set, or empty
+            where no Pi runs the version unless the variable names one.
         picture: The picture's file name in SHOTS, which index.html names.
         name: What the page calls the version, for the commit message.
     """
 
     repository: str = ""
-    host: str = ""
+    product: str = ""
+    host_variable: str = ""
+    default_host: str = ""
     picture: str = ""
     name: str = ""
+
+    @property
+    def host(self):
+        """The test Pi the picture is taken from."""
+        return os.environ.get(self.host_variable) or self.default_host
 
 
 #: Every version of Previously.
 VERSIONS = (
-    Version(repository="phranck/previously", host="next5.fritz.box",
+    Version(repository="phranck/previously", product="Previously",
+            host_variable="PRVSLY_SHOT_HOST_LINUX", default_host="",
             picture="workspace-linux.png", name="Previously for Raspberry Pi OS"),
-    Version(repository="phranck/previously-bm", host="next4.fritz.box",
+    Version(repository="phranck/previously-bm", product="Previously BM",
+            host_variable="PRVSLY_SHOT_HOST_BM", default_host="next4.fritz.box",
             picture="workspace-bm.png", name="Previously on bare metal"),
 )
 
@@ -222,12 +237,16 @@ def pi_ready(version, newest, password):
 
     Returns:
         True where the Pi runs the newest release. False where it does not
-        answer, runs another release, or was just asked to update, which the
-        next run looks at again.
+        answer, runs the other version or another release, or was just asked
+        to update, which the next run looks at again.
     """
     reading = asked(admin(version) + "api/pi")
     if reading is None:
         print(f"{version.host} does not answer, so {version.name} waits for the next run")
+        return False
+    if reading.get("product") != version.product:
+        print(f"{version.host} runs {reading.get('product')}, not {version.product}, "
+              f"so {version.name} is left as it is")
         return False
     running = release_of(reading.get("version"))
     if running == newest:
@@ -277,6 +296,9 @@ def main():
             print(f"GitHub did not name the newest release of {version.repository}")
             continue
         if shown_release(PAGE.read_text(), version) == newest:
+            continue
+        if not version.host:
+            print(f"{version.host_variable} names no Pi, so {version.name} is left as it is")
             continue
         password = admin_password()
         if not pi_ready(version, newest, password):

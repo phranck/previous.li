@@ -32,6 +32,7 @@ websocket-client:
     .venv/bin/python site/shot.py open
 """
 
+import asyncio
 import base64
 import contextlib
 import json
@@ -39,7 +40,9 @@ import os
 import pathlib
 import subprocess
 import sys
+import threading
 import time
+import urllib.parse
 import urllib.request
 
 HERE = pathlib.Path(__file__).parent
@@ -54,6 +57,9 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 #: phranck/previously-bm read it from as well. Unset, the picture is taken without signing
 #: in, which the admin of Previously for Raspberry Pi OS allows.
 PASSWORD_VARIABLE = "PRVSLY_ADMIN_PASSWORD"
+
+#: The loopback address the relay to the admin listens on.
+LOOPBACK = "127.0.0.1"
 
 #: Where the admin takes the password and answers with a session cookie, the
 #: admin's own route in admin/interface/app/panels.js of phranck/previously.
@@ -361,6 +367,74 @@ def thing_named(name):
             f".filter((thing) => thing.textContent.trim() === {json.dumps(name)}).at(-1) ?? null")
 
 
+#: How many bytes the relay moves at a time between the browser and the admin.
+RELAY_CHUNK_BYTES = 65536
+
+
+async def piped(reader, writer):
+    """Copies one direction of a connection until it ends, then closes it."""
+    try:
+        while data := await reader.read(RELAY_CHUNK_BYTES):
+            writer.write(data)
+            await writer.drain()
+    except OSError:
+        pass
+    finally:
+        writer.close()
+
+
+async def relay(host, port, ready):
+    """Serves a port on the loopback address that leads to host and port.
+
+    Args:
+        host: The admin's host.
+        port: The admin's port.
+        ready: A list the loopback port is appended to once it listens.
+    """
+    async def connected(browser_reader, browser_writer):
+        try:
+            admin_reader, admin_writer = await asyncio.open_connection(host, port)
+        except OSError:
+            browser_writer.close()
+            return
+        await asyncio.gather(piped(browser_reader, admin_writer),
+                             piped(admin_reader, browser_writer))
+
+    server = await asyncio.start_server(connected, LOOPBACK, 0)
+    ready.append(server.sockets[0].getsockname()[1])
+    await server.serve_forever()
+
+
+def relayed(url):
+    """The address on the loopback interface that leads to the admin at url.
+
+    WebKit loads its pages in a networking process of its own, which macOS
+    does not count as a child of whatever started the browser. Apple's
+    TN3179 allows local network access to daemons started by launchd, to
+    programs running as root, and to command-line tools run from Terminal or
+    over SSH with their children, so on the MacServer that process is kept
+    off the network where the Pis are, while this one is not. A relay in a
+    thread of this process carries the page's connections, HTTP and the
+    admin's streams alike, and the browser only ever reaches the loopback
+    address, which local network privacy leaves alone.
+
+    Args:
+        url: Where the admin answers, such as http://next4.fritz.box:8810/.
+
+    Returns:
+        The same admin on the loopback address, ending in a slash.
+    """
+    parts = urllib.parse.urlsplit(url)
+    ready = []
+    threading.Thread(target=asyncio.run, args=(relay(parts.hostname, parts.port, ready),),
+                     daemon=True).start()
+    for _ in range(WAIT_TRIES):
+        if ready:
+            return f"http://{LOOPBACK}:{ready[0]}/"
+        time.sleep(0.05)
+    raise SystemExit("the relay to the admin did not start")
+
+
 def signed_in(context, url):
     """Signs the browser in where PASSWORD_VARIABLE holds the password.
 
@@ -393,6 +467,8 @@ def shoot_page(url, destination):
     ACTIVITY_SECONDS, and its rows of lamps are shown at their reading before
     the picture, so the picture does not depend on how far an animation got.
 
+    The browser reaches the admin through `relayed`, which says why.
+
     Args:
         url: Where the admin answers, ending in a slash.
         destination: Where the PNG goes.
@@ -403,6 +479,7 @@ def shoot_page(url, destination):
 
     desk = {name: {"open": True, **place} for name, place in ARRANGEMENT.items()}
     desk["desk"] = {"front": list(ARRANGEMENT)[-1]}
+    url = relayed(url)
     with sync_playwright() as playwright:
         browser = playwright.webkit.launch()
         try:
