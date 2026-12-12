@@ -20,9 +20,7 @@ is ever averaged. What is wanted is a picture shifted along one axis over and
 over with a falling weight, which is what a moving thing leaves on film, and
 that is done below with arithmetic on the pixels.
 
-It needs numpy and Pillow, which are not in the standard library, and
-rsvg-convert and the network, which board.py fetches and renders the board
-with:
+It needs NumPy, Pillow and rsvg-convert to render the local artwork.
 
     python3 -m venv .venv && .venv/bin/pip install numpy pillow
     .venv/bin/python site/hero.py

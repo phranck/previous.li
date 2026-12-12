@@ -27,23 +27,20 @@ down.
 The wordmark is the committed wordmark.svg. It stands under the board as the
 bare metal kernel's boot screen shows it.
 
-It needs what hero.py needs: numpy, Pillow, rsvg-convert and the network.
+It needs what hero.py needs: NumPy, Pillow and rsvg-convert.
 """
 
 import pathlib
 import re
 
 import hero
-from board import render
+from board import BOARD_SHA256, render
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = pathlib.Path(__file__).parent
 
-#: The boards Previously's admin has a drawing of, by the names its
-#: hardware.BOARDS gives them in phranck/previously, and where each board's two
-#: pictures go. Previously's tests hold its package to a pair for every board
-#: it knows, because this list cannot be read from there.
-BOARDS = ("pi4", "cm4", "pi5", "cm5")
+#: Draw both pictures for each pinned board.
+BOARDS = tuple(BOARD_SHA256)
 DESTINATION = "splash-{}.png"
 SHUTDOWN_DESTINATION = "splash-shutdown-{}.png"
 
