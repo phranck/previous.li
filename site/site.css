@@ -1722,11 +1722,11 @@ kbd {
 
 /* The monitor's power button, the film's one control: a square red push
    switch that latches. It sits in the bezel's lower right: its cut-out is 44
-   by 44 of the 1440 by 1080 picture with 14 of bezel below it and 24 to its
-   right, so it spans x 1372 to 1416 and y 1022 to 1066, with its middle at
-   y 1044, clear of the glass, whose foot lies at y 1009 and whose rounded
-   corner ends left of x 1326. Each share is a fraction of the picture, so it
-   grows and shrinks with the monitor, except that neither
+   by 44 of the 1440 by 1080 picture with 24 of bezel below it and 24 to its
+   right, so it spans x 1372 to 1416 and y 1012 to 1056. No glass lies above
+   it: the glass's rounded corner ends left of x 1326, its nearest point 94
+   away. Each share is a fraction of the picture, so it grows and shrinks with
+   the monitor, except that neither
    gap shrinks below --power-min-gap: the frame rounds its corner by a fixed
    radius, which on a phone would cut into the cap. Shipped hidden and shown
    by the script, because without it the button would start nothing. */
@@ -1736,8 +1736,7 @@ kbd {
   --picture-width: 1440;
   --picture-height: 1080;
   --power-cutout: 44;
-  --power-gap-right: 24;
-  --power-gap-bottom: 14;
+  --power-gap: 24;
   /* The drawing and its cut-out, in the units of the SVG's viewBox. The
      drawing keeps room round the cut-out for the shadow the cap throws. */
   --power-drawing: 32;
@@ -1762,9 +1761,9 @@ kbd {
   --power-lit-edge: #a11c10;
   --power-seam: #040405;
   position: absolute;
-  right: calc(max(var(--power-gap-right) / var(--picture-width) * 100%, var(--power-min-gap))
+  right: calc(max(var(--power-gap) / var(--picture-width) * 100%, var(--power-min-gap))
       - var(--power-margin) / var(--picture-width) * 100%);
-  bottom: calc(max(var(--power-gap-bottom) / var(--picture-height) * 100%, var(--power-min-gap))
+  bottom: calc(max(var(--power-gap) / var(--picture-height) * 100%, var(--power-min-gap))
       - var(--power-margin) / var(--picture-height) * 100%);
   width: calc(var(--power-box) / var(--picture-width) * 100%);
   aspect-ratio: 1;
