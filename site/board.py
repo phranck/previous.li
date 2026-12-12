@@ -2,13 +2,9 @@
 
 Raspberry Pi Ltd allows its logo only beside the sale of its own products, so
 none of these shows it. The board names the Pi instead. It is the Raspberry Pi
-5 the admin's Info window wears, drawn in phranck/previously as
-admin/web/parts/board-pi5.svg, and it is fetched from there on every run, the
-way the page's install.sh fetches its one source. The page, the film and the
-admin therefore show one drawing, and a change to it reaches the page once
-these scripts run again. The pictures a Pi shows while it starts and shuts
-down are drawn for every board the admin has a drawing of, so they fetch the
-others by their names.
+5 from the admin's Info window. The page and film use the same local drawing.
+The startup and shutdown pictures use the drawing for each supported board.
+See the repository README for the source revision and regeneration steps.
 
 The board is drawn on a grid of 72 by 48 pixels and every edge but the NeXT
 logo's falls between two of them, so at a height that is a whole multiple of
@@ -20,20 +16,25 @@ its own size rather than enlarged from a small one.
 The film also takes the NeXT logo out of the drawing, so the letters it sticks
 on a black cube are the same vector the board carries.
 
-It needs rsvg-convert to render the drawing, and the network to fetch it.
+It needs rsvg-convert to render the drawing.
 """
 
 import functools
+import hashlib
 import io
 import re
 import subprocess
-import urllib.request
+from pathlib import Path
 
 from PIL import Image
 
-#: Where the admin keeps a board's drawing, by the name it gives the board, and
-#: the board the page, the bar, the mark and the film show.
-SOURCE = "https://raw.githubusercontent.com/phranck/previously/main/admin/web/parts/board-{}.svg"
+DRAWINGS = Path(__file__).with_name("boards")
+BOARD_SHA256 = {
+    "pi4": "c48e3ecd0dcf558014bc43aac16829cb41e94154fc7be03bd2104be8150db976",
+    "cm4": "4234fefab5cc92566772b48af310815e7cbcfdaae2f259a6e68c2fcea40d2a26",
+    "pi5": "3f72b82f7ac7b82ebfcf47f8797c9e49c50765898dc91e82f8ab3ea61a548297",
+    "cm5": "e1ccb82d1b8ebc94a4f5ac587874dce5348f1fd8b151bf0fffa125c897c8a4e9",
+}
 PAGE_BOARD = "pi5"
 
 #: The NeXT logo inside the drawing, by the id board-pi5.svg keeps for it, and the
@@ -44,13 +45,18 @@ NEXT_BODY = "#000000"
 
 @functools.cache
 def drawing(name=PAGE_BOARD):
-    """A board's SVG document, as the admin serves it.
+    """A board's local SVG document, verified before use.
 
     Args:
         name: The name the admin gives the board, such as "pi4".
     """
-    with urllib.request.urlopen(SOURCE.format(name)) as answer:
-        return answer.read().decode("utf-8")
+    expected = BOARD_SHA256[name]
+    path = DRAWINGS / f"board-{name}.svg"
+    data = path.read_bytes()
+    actual = hashlib.sha256(data).hexdigest()
+    if actual != expected:
+        raise ValueError(f"{path}: SHA-256 mismatch (expected {expected}, got {actual})")
+    return data.decode("utf-8")
 
 
 def size():

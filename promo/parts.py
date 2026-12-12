@@ -18,8 +18,8 @@ the pose that cube takes to look like the mark, and lays the mark's top face,
 with its letters, flat for the cube to carry. Both come from the picture, so a
 changed mark reaches the cube once this has run.
 
-It writes into promo/assets/ and needs what hero.py needs, numpy, Pillow,
-rsvg-convert and the network, and SciPy for fitting the cube.
+It writes into promo/assets/ and needs NumPy, Pillow and rsvg-convert,
+plus SciPy for fitting the cube.
 """
 
 import json
