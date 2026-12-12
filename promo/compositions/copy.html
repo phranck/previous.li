@@ -67,7 +67,7 @@
         #copy-title {
           margin: 0;
           font-size: 56px;
-          font-weight: 650;
+          font-weight: 700;
           letter-spacing: -0.02em;
           line-height: 1.08;
           opacity: 0;
@@ -102,21 +102,25 @@
           background: rgb(255 255 255 / 14%);
         }
 
-        /* The page's fact chip, at two and a half times the page's size. */
-        #copy .hero__facts {
+        /* The fact chip under the spinning cube: the boards Previously runs
+           on, in a rounded outline, centered across the picture. */
+        #copy-facts {
           position: absolute;
           left: 0;
           right: 0;
           top: 862px;
-          gap: 12px;
-          font-size: 38px;
+          display: flex;
+          justify-content: center;
         }
 
-        #copy .hero__fact {
-          padding-inline: 40px;
+        /* The label sits a little above the middle of its line, as a label
+           in one of the page's controls does. */
+        #copy-fact {
+          margin: 0;
+          padding: 0 40px calc(var(--label-lift) * 2);
+          font-size: 38px;
           line-height: 80px;
-          border-width: 2px;
-          border-color: rgb(255 255 255 / 30%);
+          border: 2px solid rgb(255 255 255 / 30%);
           border-radius: 40px;
           color: var(--next-white);
           opacity: 0;
@@ -174,9 +178,9 @@
           </ul>
         </div>
 
-        <ul class="hero__facts">
-          <li id="copy-fact" class="hero__fact">Raspberry Pi 4 or 5</li>
-        </ul>
+        <div id="copy-facts">
+          <p id="copy-fact">Raspberry Pi 4, 5, 400, 500, 500+ and CM4</p>
+        </div>
 
         <div id="copy-end-name"></div>
         <p id="copy-claim">The browser admin for the Previous emulator</p>
