@@ -17,9 +17,11 @@ The website for Previously, a Raspberry Pi that boots directly into NeXTSTEP. It
 
 There is no build step. Open `index.html` and it is the page.
 
-The workflow `Publish` validates the [public file manifest](.github/publish/README.md) and rehearses publication offline. On main it uploads assets before pages over SFTP to `website/` and removes only listed legacy files. It accepts only the host keys in `.github/known_hosts`, and it reads the secrets `NEXTFILES_FTP_URL` (`sftp://<host>`), `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`. `.htaccess` makes the webspace hand out [`install.sh`](install.sh) and [`install-bm.sh`](install-bm.sh) fetch reviewed installers by commit and verify SHA-256 before running them. The installers still use the latest release package or Imager manifest. [Updating the installer pins](.github/installers/README.md) explains the trust boundary and required PR review.
+The workflow `Publish` validates the [public file manifest](.github/publish/README.md) and rehearses publication offline. On main it uploads assets before pages over SFTP to `website/` and removes only listed legacy files. It accepts only the host keys in `.github/known_hosts`, and it reads the secrets `NEXTFILES_FTP_URL` (`sftp://<host>`), `NEXTFILES_FTP_USER` and `NEXTFILES_FTP_PASSWORD`.
 
-`install.sh` and `install-bm.sh` are the install lines of the two versions. Each is a pointer that fetches the real installer, checks that it starts with `#!/usr/bin/env bash`, and runs it. `install.sh` fetches `install.sh` from main of phranck/previously, and `install-bm.sh` fetches the `install.sh` attached to the latest release of phranck/previously-bm.
+`.htaccess` serves [install.sh](install.sh) and [install-bm.sh](install-bm.sh) as plain text. Both pointers fetch reviewed installers by commit and verify SHA-256 before running them. The installers still use the latest release package or Imager manifest. [Updating the installer pins](.github/installers/README.md) explains the trust boundary and required PR review.
+
+See the [integrated verification report](.github/parity/integration.md) for regeneration checks, browser comparisons, public downloads and measured transfer.
 
 Every file the page loads is named with a stamp of its content, such as `site/site.css?v=1a2b3c4d`. After changing one of them, run `python3 site/stamp.py` and commit what it changes. The `Stamps` check fails a pull request whose stamps no longer match their files.
 
