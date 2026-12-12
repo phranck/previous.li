@@ -9,6 +9,7 @@ import pathlib
 import re
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import build
 
@@ -24,11 +25,59 @@ def write_archive(folder, name, content, digest=None):
     (folder / (name + build.CHECKSUM_SUFFIX)).write_text(f"{digest}  {name}\n")
 
 
+class BuildTest(unittest.TestCase):
+    def setUp(self):
+        root = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.folder = root / "systems"
+        self.folder.mkdir()
+        self.enterContext(patch.multiple(build, ROOT=root, METADATA=root / "archives.json",
+                                         PAGE=root / "index.html"))
+        for name in build.ARCHIVE_NAMES:
+            write_archive(self.folder, name, name.encode())
+
+    def test_builds_and_checks_without_private_archives(self):
+        build.main(["--import-archives", str(self.folder)])
+        self.assertFalse(build.PAGE.exists())
+        self.folder.rename(self.folder.with_name("offline"))
+        build.main([])
+        build.main(["--check"])
+        page = build.PAGE.read_text()
+        for name in build.ARCHIVE_NAMES:
+            code_id = "sha256-" + name.removesuffix(".7z")
+            self.assertIn(f'data-copy="{code_id}"', page)
+            self.assertIn(f'id="{code_id}" title="{hashlib.sha256(name.encode()).hexdigest()}"', page)
+        build.PAGE.write_text("stale")
+        with self.assertRaisesRegex(SystemExit, "Stale"):
+            build.main(["--check"])
+        self.assertEqual(build.PAGE.read_text(), "stale")
+
+    def test_failed_import_preserves_metadata(self):
+        build.METADATA.write_text("original")
+        last = self.folder / build.ARCHIVE_NAMES[-1]
+        last.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            build.import_archives(self.folder)
+        last.unlink()
+        with self.assertRaisesRegex(ValueError, "Expected"):
+            build.import_archives(self.folder)
+        self.assertEqual(build.METADATA.read_text(), "original")
+
+    def test_rejects_invalid_metadata(self):
+        build.import_archives(self.folder)
+        records = json.loads(build.METADATA.read_text())
+        for field, value in [("name", records[1]["name"]), ("size", True), ("size", 0),
+                             ("sha256", "bad"), ("path", "private")]:
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                build.validated_archives([{**records[0], field: value}, *records[1:]])
+
+
 class PageTest(unittest.TestCase):
     """The page written from a folder of archives and the real index.html."""
 
     def setUp(self):
-        self.folder = pathlib.Path(tempfile.mkdtemp())
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.folder = pathlib.Path(directory.name)
         for name, content in ARCHIVES.items():
             write_archive(self.folder, name, content)
         self.page = build.page(
@@ -102,7 +151,9 @@ class ArchivesTest(unittest.TestCase):
     """What archives_in refuses."""
 
     def setUp(self):
-        self.folder = pathlib.Path(tempfile.mkdtemp())
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.folder = pathlib.Path(directory.name)
 
     def test_refuses_an_archive_that_does_not_match_its_checksum(self):
         write_archive(self.folder, "nextstep-3.3.7z", b"content", digest="0" * 64)

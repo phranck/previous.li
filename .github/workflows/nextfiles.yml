@@ -30,3 +30,6 @@ jobs:
 
       - name: Test the builder
         run: python3 -m unittest discover -s nextfiles
+
+      - name: Check the generated page against the stamped site
+        run: python3 nextfiles/build.py --check
