@@ -68,13 +68,6 @@ a {
   transition: transform var(--duration) var(--ease);
 }
 
-/* Confirmation arrives at once and drains away afterwards, so the transition
-   sits on the resting state and not on the confirmed one. */
-.button--copied,
-.button--copied:hover {
-  transition: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   /* Shortened rather than removed, because an instant change of state reads
      as a glitch rather than as a response. The token carries it as well,

@@ -20,6 +20,9 @@ function mocks(mode, hash) {
       window.copied = text;
     } },
   });
+  if (mode === "refused") {
+    HTMLMediaElement.prototype.play = async () => { throw new Error("Playback refused"); };
+  }
   if (hash) history.replaceState(null, "", hash);
   window.fetch = async url => {
     requests.push(url);
@@ -94,7 +97,7 @@ async function copies({ w, d, all }, count) {
     await settle(d);
     const event = labels[id] ?? "Copy SHA-256 of " + archiveLabel(id.slice(7));
     check(button.getClientRects().length && button.dataset.umamiEvent === event, id);
-    for (const denied of [false, true]) {
+    for (const denied of [false, true, false]) {
       w.deny = denied;
       w.copied = null;
       w.getSelection().removeAllRanges();
@@ -102,7 +105,9 @@ async function copies({ w, d, all }, count) {
       await new Promise(resolve => setTimeout(resolve, 0));
       const actual = denied ? w.getSelection().toString() : w.copied;
       check(actual && actual.trim() === target.textContent.trim(), "copy " + id);
-      check(button.querySelector("use").getAttribute("href").endsWith("#check"), "glyph " + id);
+      const glyph = button.querySelector("use").getAttribute("href");
+      check(glyph.endsWith(denied ? "#copy" : "#check"), "glyph " + id);
+      check(button.classList.contains("codebox__copy--copied") === !denied, "confirmation " + id);
     }
   }
   await new Promise(resolve => setTimeout(resolve, 1700));
@@ -183,7 +188,7 @@ async function installation({ w, d, all, one }, native) {
   // Exercise the real power handler without requiring autoplay permission.
   let paused = true;
   Object.defineProperty(video, "paused", { get: () => paused });
-  video.play = () => { paused = false; video.dispatchEvent(new w.Event("play")); };
+  video.play = async () => { paused = false; video.dispatchEvent(new w.Event("play")); };
   video.load = () => { paused = true; video.dispatchEvent(new w.Event("emptied")); };
   for (const action of ["start", "stop", "start", "ended"]) {
     if (action === "ended") video.dispatchEvent(new w.Event("ended"));
@@ -191,6 +196,31 @@ async function installation({ w, d, all, one }, native) {
     check(power.ariaPressed === String(action === "start"), action);
   }
   check(w.eventsSeen.join() === "Play film", "film tracking");
+}
+
+async function errorPaths() {
+  const { w, d, one } = await openPage("home", "refused", "#%E0%A4%A");
+  check(one("#install-os-tab").ariaSelected === "true" && one("#install-bm").hidden,
+    "malformed opening hash");
+
+  const power = one("#player-power");
+  power.click();
+  await settle(d);
+  check(power.ariaPressed === "false" && !w.eventsSeen.length, "refused playback");
+  const film = one("video");
+  film.play = async () => film.dispatchEvent(new w.Event("play"));
+  power.click();
+  check(power.ariaPressed === "true" && w.eventsSeen.join() === "Play film", "retry playback");
+
+  for (const hash of ["#install-bm", "#%", "#install-os"]) {
+    const changed = new Promise(resolve => w.addEventListener("hashchange", resolve, { once: true }));
+    w.location.hash = hash;
+    await changed;
+    await settle(d);
+    const expected = hash === "#%" ? "#install-bm" : hash;
+    check(one(expected + "-tab").ariaSelected === "true", "navigation " + hash);
+  }
+  check(!w.errors.length, w.errors.join());
 }
 
 async function run() {
@@ -221,6 +251,7 @@ async function run() {
     if (mode === "offline") one("video").dispatchEvent(new w.Event("play"));
     check(!w.errors.length, w.errors.join());
   }
+  await errorPaths();
   output.textContent += "\nPASS";
 }
 
