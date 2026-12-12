@@ -1,28 +1,35 @@
 # Browser parity baseline
 
-Run from the checkout root with Python 3, Node 26, local Google Chrome and
-`puppeteer-core` 25.14.0 available to Node. Set `NODE_PATH` to an external
-node_modules directory if needed. No site build, package installation in the
-checkout, server, credentials or private archive files are required.
+Run from the checkout root with Python 3, Node 26 and an external installation
+of `playwright-core` 1.65.0 (Apache-2.0). Point `NODE_PATH` at the directory
+containing that package. Chrome needs only a local Google Chrome executable.
+The WebKit run also needs Playwright's matching WebKit build 2388 installed.
+The site has no dependency on either tool. No site build, package installation
+in the checkout, server, credentials or private archive files are required.
 
 ```sh
-node .github/parity/chrome.cjs
+export NODE_PATH=/path/to/external/node_modules
+node -p "require.resolve('playwright-core')"
+node .github/parity/browser.cjs chrome
+node .github/parity/browser.cjs webkit
 ```
 
 Set `CHROME` to the browser executable outside the standard macOS location.
-The runner uses headless Chrome over a DevTools pipe, an offline page and a
-fresh profile. It removes its unique fixture directory on exit. Publish
-excludes the entire .github directory. Keep traces and screenshots outside
-the checkout.
+Both runs use headless browsers with fresh contexts and offline pages.
+Chrome uses a DevTools pipe. The runner removes its unique fixture directory
+on exit. Publish excludes the entire .github directory. Keep traces and
+screenshots outside the checkout.
 
 ## Reference run
 
-Base 7f6c190, macOS, HeadlessChrome 158, 900 CSS px frame height. Both pages
-passed with scripts enabled and sandboxed off. The table records document
+Base 7f6c190, macOS, 900 CSS px frame height. Both engines and both pages
+passed with scripts enabled and sandboxed off. Each table records document
 heights after fonts and layout settled. Compare within the same browser,
 OS, font environment, zoom and device scale. The runner checks actual viewport
 width and horizontal overflow. Heights are observations for review, not a
 pixel comparison.
+
+### Headless Chrome 158.0.8127.108
 
 | Width | Home without JS | Home with JS | Archives both modes |
 | ---: | ---: | ---: | ---: |
@@ -39,6 +46,30 @@ pixel comparison.
 | 851 | 12602 | 9737 | 1997 |
 | 852 | 12604 | 9738 | 1997 |
 | 1440 | 11948 | 9259 | 1963 |
+
+### Headless Playwright WebKit 27.2
+
+| Width | Home without JS | Home with JS | Archives both modes |
+| ---: | ---: | ---: | ---: |
+| 348 | 19627 | 13429 | 2900 |
+| 349 | 19595 | 13397 | 2900 |
+| 350 | 19574 | 13376 | 2900 |
+| 639 | 12282 | 8977 | 1862 |
+| 640 | 12284 | 8979 | 1862 |
+| 641 | 12022 | 8851 | 1862 |
+| 719 | 11472 | 8455 | 1830 |
+| 720 | 11474 | 8457 | 1830 |
+| 721 | 13791 | 10554 | 2071 |
+| 850 | 12600 | 9735 | 1996 |
+| 851 | 12602 | 9736 | 1996 |
+| 852 | 12604 | 9738 | 1996 |
+| 1440 | 11948 | 9258 | 1963 |
+
+The narrow home page differs most at 348 px with scripts blocked, where
+WebKit reports 286 px more height than Chrome. Neither engine overflowed
+horizontally. These measurements do not identify the cause of the difference.
+
+### Shared results
 
 The desktop interaction checks passed for the two installation anchors,
 initial deep links, tab focus and synthetic key events, 11 OS, 9 bare metal

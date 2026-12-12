@@ -2,24 +2,27 @@ const { execFileSync } = require("node:child_process");
 const { mkdtempSync, rmSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { pathToFileURL } = require("node:url");
-const puppeteer = require("puppeteer-core");
+const { chromium, webkit } = require("playwright-core");
 
 async function test() {
+  const engine = process.argv[2] ?? "chrome";
+  if (!["chrome", "webkit"].includes(engine)) throw new Error("Expected chrome or webkit");
   const dir = mkdtempSync(join(__dirname, "fixture-"));
   try {
     const file = join(dir, "report.html");
     writeFileSync(file, execFileSync("python3", [join(__dirname, "prepare.py")], {
       maxBuffer: 8 * 1024 * 1024,
     }));
-    const browser = await puppeteer.launch({
-      executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-      headless: true,
-      pipe: true,
-      userDataDir: join(dir, "profile"),
-    });
+    const browser = engine === "webkit"
+      ? await webkit.launch({ headless: true })
+      : await chromium.launch({
+          executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          headless: true,
+        });
     try {
-      const page = await browser.newPage();
-      await page.setOfflineMode(true);
+      console.log(engine, browser.version());
+      const page = await browser.newPage({ offline: true });
+      page.on("pageerror", error => console.error(error.message));
       await page.goto(pathToFileURL(file).href);
       await page.waitForFunction(() => /\n(PASS|FAIL)/.test(output.textContent));
       const report = await page.evaluate(() => output.textContent);
