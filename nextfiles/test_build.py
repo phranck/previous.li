@@ -84,6 +84,40 @@ class PageTest(unittest.TestCase):
             build.SITE_PAGE.read_text(), build.SPRITE.read_text(), build.archives_in(self.folder)
         )
 
+    def test_shared_markup_survives_attribute_reordering(self):
+        site = """
+        <head>
+          <meta content="dark" name="color-scheme">
+          <meta content="en_US" property="og:locale">
+          <link href="site/site.css?v=abc" rel="stylesheet">
+        </head>
+        <a href="#top" class="wordmark">Previously</a>
+        <footer id="bottom" class="foot">
+          <!-- Keep &amp; spelling -->
+          <img src='site/icon.png' alt="A &amp; B" />
+          <svg><use x="0" href="site/icons.svg?v=abc#github"></use></svg>
+        </footer>
+        <script defer src="site/copy.js?v=abc"></script>
+        <script data-website-id="home" src="https://umami.example/script.js" defer></script>
+        """
+        sprite = build.SPRITE.read_text().replace('<symbol id="github"', '<symbol x="0" id="github"')
+        result = build.page(site, sprite, build.archives_in(self.folder))
+        for fragment in [
+            '<meta content="dark" name="color-scheme">',
+            '<meta content="en_US" property="og:locale">',
+            '<link href="/site/site.css?v=abc" rel="stylesheet">',
+            '<a href="/" class="wordmark">Previously</a>',
+            '<footer id="bottom" class="foot">',
+            '<!-- Keep &amp; spelling -->',
+            '<img src="/site/icon.png" alt="A &amp; B" />',
+            '<use x="0" href="#github">',
+            '<symbol x="0" id="github"',
+            '<script defer src="/site/copy.js?v=abc"></script>',
+            'src="https://umami.example/script.js"',
+        ]:
+            self.assertIn(fragment, result)
+        self.assertNotIn('data-website-id="home"', result)
+
     def test_lists_every_archive_with_its_digest_and_download(self):
         for name, content in ARCHIVES.items():
             self.assertIn(hashlib.sha256(content).hexdigest(), self.page)
@@ -93,7 +127,7 @@ class PageTest(unittest.TestCase):
 
     def test_every_icon_is_in_the_page(self):
         defined = set(re.findall(r'<symbol id="([\w-]+)"', self.page))
-        used = set(build.USED_SYMBOL.findall(self.page)) | set(build.SCRIPT_SYMBOLS)
+        used = set(re.findall(r'<use href="#([\w-]+)"', self.page)) | set(build.SCRIPT_SYMBOLS)
         self.assertTrue(used)
         self.assertEqual(used - defined, set())
 
