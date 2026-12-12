@@ -106,10 +106,18 @@ const BYTES_PER_MEGABYTE = 1000 * 1000;
  * the release lacks the image the line names, because the download works
  * either way.
  *
- * @param {HTMLElement} line The release line, with its data-release attributes.
+ * @param {object} version The selected install tab and its release state.
  * @returns {Promise<void>}
  */
-async function showRelease(line) {
+async function showRelease(version) {
+  // Share an in-flight lookup across rapid tab changes. Keep the rendered
+  // result for one minute, matching GitHub's max-age for releases/latest.
+  if (version.loadingRelease || Date.now() < version.refreshAt) {
+    return;
+  }
+  version.loadingRelease = true;
+  const line = version.block.querySelector(".download__release");
+  line.hidden = true;
   const { releaseRepository, releaseName, releaseImage } = line.dataset;
   try {
     const answer = await fetch(releaseApi(releaseRepository), {
@@ -119,26 +127,30 @@ async function showRelease(line) {
       return;
     }
     const release = await answer.json();
+    const published = new Date(release.published_at);
+    if (typeof release.published_at !== "string" || !Number.isFinite(published.getTime())
+        || typeof release.tag_name !== "string" || !release.tag_name.trim()) {
+      return;
+    }
     const parts = [`${releaseName} ${release.tag_name.replace(/^v/, "")}`];
     if (releaseImage) {
       const image = release.assets.find((asset) => asset.name === releaseImage);
-      if (!image) {
+      if (!Number.isSafeInteger(image?.size) || image.size <= 0) {
         return;
       }
       parts.push(`${Math.round(image.size / BYTES_PER_MEGABYTE)} MB`);
     }
-    parts.push(new Date(release.published_at).toLocaleDateString("en-GB", {
+    parts.push(published.toLocaleDateString("en-GB", {
       day: "numeric", month: "short", year: "numeric",
     }));
     line.textContent = parts.join(" · ");
     line.hidden = false;
+    version.refreshAt = Date.now() + 60_000;
   } catch {
     // No network or no GitHub: the line stays away and the link stays.
+  } finally {
+    version.loadingRelease = false;
   }
-}
-
-for (const line of document.querySelectorAll(".download__release")) {
-  showRelease(line);
 }
 
 /**
@@ -180,6 +192,8 @@ const versions = [...versionList.querySelectorAll(".folder__tab")].map((tab) => 
   tab,
   block: document.getElementById(tab.hash.slice(1)),
   address: tab.hash,
+  loadingRelease: false,
+  refreshAt: 0,
 }));
 
 /** Keys that move along a row of tabs, and where each one moves from the current tab. */
@@ -246,6 +260,7 @@ function endSwitch(...kept) {
 function showVersion(picked, crossFade) {
   const leaving = shownVersion;
   shownVersion = picked;
+  showRelease(picked);
   for (const version of versions) {
     const isPicked = version === picked;
     version.tab.setAttribute("aria-selected", String(isPicked));

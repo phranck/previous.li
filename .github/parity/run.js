@@ -27,11 +27,11 @@ function mocks(mode, hash) {
   window.fetch = async url => {
     requests.push(url);
     if (mode === "offline") throw new Error("Offline");
-    if (mode === "http") return new Response("", { status: 503 });
+    if (mode === "http" || window.unavailable) return new Response("", { status: 503 });
     if (mode === "json") return new Response("{");
     return Response.json({
-      tag_name: "v1.2.3",
-      published_at: "2026-03-10T12:00:00Z",
+      tag_name: window.tag ?? "v1.2.3",
+      published_at: mode === "date" ? null : "2026-03-10T12:00:00Z",
       assets: mode === "missing" ? [] : [{ name: "previously-raspberry-pi.img.xz", size: 12500000 }],
     });
   };
@@ -226,6 +226,59 @@ async function errorPaths() {
   check(!w.errors.length, w.errors.join());
 }
 
+async function releases() {
+  const urls = ["previously", "previously-bm"].map(repo =>
+    "https://api.github.com/repos/phranck/" + repo + "/releases/latest");
+  const date = new Date("2026-03-10T12:00:00Z").toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", year: "numeric",
+  });
+  const expected = ["Previously 1.2.3 · 13 MB · " + date, "Previously on bare metal 1.2.3 · " + date];
+  for (const mode of ["ok", "offline", "http", "json", "missing", "date"]) {
+    const first = mode === "ok" ? 0 : 1;
+    const hash = first ? "#install-bm" : "#install-os";
+    const context = await openPage("home", mode, hash);
+    const { w, d, one, all } = context;
+    const tabs = all(".folder__tab");
+    const lines = all(".download__release");
+    check(one(hash + "-tab").ariaSelected === "true" && !one(hash).hidden, hash);
+    check(w.requests.join() === urls[first], hash + " requested " + w.requests.join());
+    check(lines[1 - first].hidden, "unselected release");
+    tabs[1 - first].click();
+    tabs[1 - first].click(); // Same lookup still in flight.
+    await settle(d);
+    check(w.requests.join() === [urls[first], urls[1 - first]].join(), "second channel");
+    lines.forEach((line, index) => {
+      const shown = mode === "ok" || (mode === "missing" && index === 1);
+      check(shown ? !line.hidden && line.textContent === expected[index] : line.hidden, mode + index);
+    });
+    if (mode === "ok") {
+      tabs[0].click();
+      check(w.requests.length === 2, "cached release");
+      const later = w.Date.now() + 61000;
+      w.Date.now = () => later;
+      w.tag = "v2.0.0";
+      for (const index of [1, 0]) {
+        tabs[index].click();
+        await settle(d);
+        check(lines[index].textContent === expected[index].replace("1.2.3", "2.0.0"), "refresh " + index);
+      }
+      check(w.requests.join() === [...urls, urls[1], urls[0]].join(), "refresh both channels");
+      w.Date.now = () => later + 61000;
+      w.unavailable = true;
+      tabs[1].click();
+      await settle(d);
+      check(lines[1].hidden, "expired release during outage");
+      w.unavailable = false;
+      tabs[1].click();
+      await settle(d);
+      check(!lines[1].hidden, "release after recovery");
+    }
+    downloads(context, "home");
+    if (mode === "offline") one("video").dispatchEvent(new w.Event("play"));
+    check(!w.errors.length, w.errors.join());
+  }
+}
+
 async function run() {
   output.textContent = navigator.userAgent + "\nWidths " + widths.join(" ");
   for (const page of ["home", "archives"]) {
@@ -240,20 +293,7 @@ async function run() {
       }
     }
   }
-  for (const mode of ["ok", "offline", "http", "json", "missing"]) {
-    const hash = mode === "ok" ? "#install-os" : "#install-bm";
-    const context = await openPage("home", mode, hash);
-    const { w, one, all } = context;
-    check(one(hash + "-tab").ariaSelected === "true" && !one(hash).hidden, hash);
-    downloads(context, "home");
-    check(w.requests.join() === ["previously", "previously-bm"].map(repo =>
-      "https://api.github.com/repos/phranck/" + repo + "/releases/latest").join(), "API");
-    const visible = all(".download__release").filter(line => !line.hidden);
-    check(visible.length === (mode === "ok" ? 2 : mode === "missing" ? 1 : 0), mode);
-    if (mode === "ok") check(visible[0].textContent.includes("1.2.3 · 13 MB"), "release");
-    if (mode === "offline") one("video").dispatchEvent(new w.Event("play"));
-    check(!w.errors.length, w.errors.join());
-  }
+  await releases();
   await errorPaths();
   output.textContent += "\nPASS";
 }
