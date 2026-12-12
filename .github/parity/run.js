@@ -142,6 +142,17 @@ function downloads({ all, d }, page) {
   });
 }
 
+function homeMetadata({ all }) {
+  const apps = all('script[type="application/ld+json"]').map(script => JSON.parse(script.textContent));
+  for (const app of apps) {
+    // Reproduce Safari's top-level lookup (WebKit bug 255764).
+    check(app["@context"].toLowerCase() === "https://schema.org", "JSON-LD context");
+    check(app["@type"] === "SoftwareApplication", "JSON-LD type");
+  }
+  check(apps.length === 2 && apps[0].url === "https://previous.li/#install-os" &&
+    apps[1].url === "https://previous.li/#install-bm", "JSON-LD applications");
+}
+
 async function installation({ w, d, all, one }, native) {
   const tabs = all(".folder__tab");
   check(tabs.length === 2 && all("details.answer").length === 21, "tabs and answers");
@@ -286,7 +297,10 @@ async function run() {
       const context = await openPage(page, mode);
       await layout(context, page, mode);
       downloads(context, page);
-      if (page === "home") await installation(context, mode === "native");
+      if (page === "home") {
+        homeMetadata(context);
+        await installation(context, mode === "native");
+      }
       if (mode === "ok") {
         await copies(context, page === "home" ? 3 : 6);
         check(!context.w.errors.length, context.w.errors.join());
