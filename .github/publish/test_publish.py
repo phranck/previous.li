@@ -1,0 +1,111 @@
+"""Exercise the actual release plan against a private local lftp destination."""
+
+import filecmp
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from publish import ROOT, assemble, commands, retirement
+
+
+class PublishTests(unittest.TestCase):
+    def test_reject_unsafe_removals(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+            manifest = Path(temp) / "retired.txt"
+            for name in (
+                "nextfiles/systems/test.7z",
+                "nextfiles/systems/test.7z.sha256",
+                "site/splash-pi4.png",
+                "promo/site/logo.svg",
+                "promo/../index.html",
+                "promo/*",
+                "promo/unsafe;quit",
+                "README.md",
+            ):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    manifest.write_text(name)
+                    retirement({"README.md"}, manifest)
+
+    def test_release(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+            base = Path(temp).resolve()
+            stage = base / "site"
+            remote = base / "website"
+            remote.mkdir()
+            planned = assemble(stage)
+            files = {str(p.relative_to(stage)) for p in stage.rglob("*") if p.is_file()}
+            self.assertEqual(files, planned)
+            required = {
+                ".htaccess",
+                "index.html",
+                "install.sh",
+                "install-bm.sh",
+                "robots.txt",
+                "sitemap.xml",
+                "nextfiles/archives.json",
+                "nextfiles/index.html",
+                "nextfiles/systems/index.php",
+                "site/shots/readme-hero.png",
+                "site/shots/og.png",
+                "site/hero.svg",
+                "site/logo.svg",
+                "site/film/previously.mp4",
+                "site/icon-192.png",
+                "site/icon-512.png",
+            }
+            for board in ("cm4", "cm5", "pi4", "pi5"):
+                required.update(
+                    {f"site/splash-{board}.png", f"site/splash-shutdown-{board}.png"}
+                )
+            self.assertFalse(required - files)
+            self.assertTrue(any(name.endswith(".deb") for name in files))
+            self.assertFalse(
+                any(
+                    name.startswith(("promo/", "mirror/", ".github/"))
+                    or name.endswith((".py", ".7z", ".sha256"))
+                    for name in files
+                )
+            )
+            keep = {
+                "nextfiles/systems/test.7z",
+                "nextfiles/systems/test.7z.sha256",
+                "promo/unknown.txt",
+                "unmanaged",
+            }
+            retired = retirement(files)
+            for name in keep | retired:
+                path = remote / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"fixture")
+            plan = list(commands(retired))
+            self.assertEqual(len(plan), 3)
+            for step, command in enumerate(plan):
+                subprocess.run(
+                    [
+                        "lftp",
+                        "-c",
+                        f"set cmd:fail-exit yes; open {base.as_uri()}; {command}",
+                    ],
+                    cwd=base,
+                    check=True,
+                )
+                actual = {
+                    str(p.relative_to(remote)) for p in remote.rglob("*") if p.is_file()
+                }
+                expected = (
+                    files if step else {n for n in files if not n.endswith(".html")}
+                )
+                self.assertEqual(
+                    actual, expected | keep | (retired if step < 2 else set())
+                )
+            for name in keep:
+                self.assertEqual((remote / name).read_bytes(), b"fixture")
+            for name in files:
+                self.assertTrue(
+                    filecmp.cmp(ROOT / name, remote / name, shallow=False), name
+                )
+
+
+if __name__ == "__main__":
+    unittest.main()

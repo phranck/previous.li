@@ -9,13 +9,14 @@
 #   NEXTFILES_FTP_USER      the SFTP user, whose home holds the folder website
 #   NEXTFILES_FTP_PASSWORD  its password
 # It accepts only the host keys in .github/known_hosts, so the password goes to
-# no other server. It mirrors the site, so a file main no longer has is deleted
-# from the folder as well, except the system archives in nextfiles/systems/,
-# which are uploaded by hand and are not in the repository.
+# no other server.
+# Only reviewed legacy paths are removed. Unknown files and the manually
+# uploaded system archives stay on the server.
 
 name: Publish
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -23,65 +24,52 @@ on:
 permissions:
   contents: read
 
-# Two publishes at once would race on the same folder, and cancelling one half
-# way would leave it half written, so they queue.
+# Serialize deployments while keeping PR checks independent.
 concurrency:
-  group: publish
+  group: publish-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   publish:
-    name: Publish to the webspace
+    name: Validate and publish the site
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # The repository without the files that only GitHub or the repository
-      # itself read.
-      - name: Assemble the site
-        run: |
-          set -euo pipefail
-          site="$RUNNER_TEMP/site"
-          rm -rf "$site" && mkdir -p "$site"
-          tar \
-            --exclude=./.git --exclude=./.github \
-            --exclude=./.gitignore --exclude=./.python-version \
-            -cf - . | tar -xf - -C "$site"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
 
-      - name: Trust the host's keys
-        run: install -D -m 600 .github/known_hosts ~/.ssh/known_hosts
+      - name: Validate the site and installer pointers
+        run: |
+          python3 site/stamp.py --check
+          python3 nextfiles/build.py --check
+          python3 -m unittest discover -s .github/installers
 
       - name: Install lftp
         run: sudo apt-get install --yes --no-install-recommends lftp
 
-      # lftp hands the password to ssh, which checks the host against the
-      # trusted keys and refuses any other.
-      #
-      # The files a page names go up before the pages. A page names each file
-      # by a stamp of its content, and the webspace serves those addresses as
-      # immutable for a year, so a new page that went up first would have a
-      # cache in between keep the old file under the new address. The first
-      # pass therefore leaves the pages out and deletes nothing, since the
-      # pages still online name the files it would delete. The second pass
-      # writes the pages and deletes what main no longer has.
-      - name: Upload the site
+      - name: Rehearse publication offline and stage the release
+        run: |
+          python3 .github/publish/test_publish.py
+          python3 .github/publish/publish.py "$RUNNER_TEMP/site" > "$RUNNER_TEMP/plan.lftp"
+          cat "$RUNNER_TEMP/plan.lftp"
+
+      - name: Upload the validated site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
-          SITE_FOLDER: website
-          # The archives and their checksums, which the mirror neither uploads
-          # nor deletes.
-          ARCHIVES: '^nextfiles/systems/[^/]+\.7z(\.sha256)?$'
-          PAGES: '*.html'
           FTP_URL: ${{ secrets.NEXTFILES_FTP_URL }}
           FTP_USER: ${{ secrets.NEXTFILES_FTP_USER }}
           LFTP_PASSWORD: ${{ secrets.NEXTFILES_FTP_PASSWORD }}
         run: |
           set -euo pipefail
+          install -D -m 600 .github/known_hosts ~/.ssh/known_hosts
+          cd "$RUNNER_TEMP"
           lftp --env-password -u "$FTP_USER" "$FTP_URL" -e "
             set cmd:fail-exit yes;
             set sftp:auto-confirm no;
             set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes';
-            mirror --reverse --no-perms --parallel=4 --exclude '$ARCHIVES' --exclude-glob '$PAGES' '$RUNNER_TEMP/site/' '$SITE_FOLDER/';
-            mirror --reverse --delete --no-perms --parallel=4 --exclude '$ARCHIVES' '$RUNNER_TEMP/site/' '$SITE_FOLDER/';
+            $(cat plan.lftp)
             quit
           "
