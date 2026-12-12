@@ -7,7 +7,7 @@ lettering, with the index at the front of the file so a browser starts playing
 before the rest has arrived. Beside it goes the picture the page shows until
 somebody presses play.
 
-Run it after every render. It needs ffmpeg.
+Run it after every render. It needs ffmpeg and jpegtran (libjpeg-turbo).
 """
 
 import pathlib
@@ -42,6 +42,9 @@ def main():
            "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", AUDIO_BITRATE,
            "-movflags", "+faststart", str(FILM))
     ffmpeg("-ss", str(POSTER_SECONDS), "-i", str(RENDER), "-frames:v", "1", "-q:v", "3", str(POSTER))
+    # Progressive scans keep the original JPEG coefficients and metadata.
+    poster = subprocess.check_output(["jpegtran", "-progressive", "-copy", "all", str(POSTER)])
+    POSTER.write_bytes(poster)
     for path in (FILM, POSTER):
         print(f"wrote {path.relative_to(HERE.parent)} ({path.stat().st_size // 1024} KB)")
 
