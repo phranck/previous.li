@@ -13,9 +13,6 @@ from unittest.mock import patch
 
 import build
 
-#: Two archives with made-up content, by file name.
-ARCHIVES = {"nextstep-3.3.7z": b"three point three", "openstep-4.2.7z": b"four point two"}
-
 #: The systems each made-up release offers, out of the page's order, because
 #: the page sorts them.
 CARD_SYSTEMS = ("openstep-4.2", "nextstep-3.3", "nextstep-2.2")
@@ -90,17 +87,17 @@ class BuildTest(unittest.TestCase):
             write_archive(self.folder, name, name.encode())
         build.CARDS.write_text(json.dumps(card_records()))
 
-    def test_builds_and_checks_without_private_archives(self):
+    def test_import_records_the_archives_without_writing_the_page(self):
         build.main(["--import-archives", str(self.folder)])
         self.assertFalse(build.PAGE.exists())
+        self.assertEqual([record["name"] for record in json.loads(build.METADATA.read_text())],
+                         list(build.ARCHIVE_NAMES))
+
+    def test_builds_and_checks_from_the_cards_alone(self):
         self.folder.rename(self.folder.with_name("offline"))
         build.main([])
         build.main(["--check"])
-        page = build.PAGE.read_text()
-        for name in build.ARCHIVE_NAMES:
-            code_id = "sha256-" + name.removesuffix(".7z")
-            self.assertIn(f'data-copy="{code_id}"', page)
-            self.assertIn(f'id="{code_id}" title="{hashlib.sha256(name.encode()).hexdigest()}"', page)
+        self.assertFalse(build.METADATA.exists())
         build.PAGE.write_text("stale")
         with self.assertRaisesRegex(SystemExit, "Stale"):
             build.main(["--check"])
@@ -196,19 +193,11 @@ class CardsTest(unittest.TestCase):
 
 
 class PageTest(unittest.TestCase):
-    """The page written from a folder of archives and the real index.html."""
+    """The page written from the card images and the real index.html."""
 
     def setUp(self):
-        directory = tempfile.TemporaryDirectory()
-        self.addCleanup(directory.cleanup)
-        self.folder = pathlib.Path(directory.name)
-        for name, content in ARCHIVES.items():
-            write_archive(self.folder, name, content)
         self.cards = build.validated_cards(card_records())
-        self.page = build.page(
-            build.SITE_PAGE.read_text(), build.SPRITE.read_text(), build.archives_in(self.folder),
-            self.cards,
-        )
+        self.page = build.page(build.SITE_PAGE.read_text(), build.SPRITE.read_text(), self.cards)
 
     def test_shared_markup_survives_attribute_reordering(self):
         site = """
@@ -227,7 +216,7 @@ class PageTest(unittest.TestCase):
         <script data-website-id="home" src="https://umami.example/script.js" defer></script>
         """
         sprite = build.SPRITE.read_text().replace('<symbol id="github"', '<symbol x="0" id="github"')
-        result = build.page(site, sprite, build.archives_in(self.folder), self.cards)
+        result = build.page(site, sprite, self.cards)
         for fragment in [
             '<meta content="dark" name="color-scheme">',
             '<meta content="en_US" property="og:locale">',
@@ -244,12 +233,9 @@ class PageTest(unittest.TestCase):
             self.assertIn(fragment, result)
         self.assertNotIn('data-website-id="home"', result)
 
-    def test_lists_every_archive_with_its_digest_and_download(self):
-        for name, content in ARCHIVES.items():
-            self.assertIn(hashlib.sha256(content).hexdigest(), self.page)
-            self.assertIn(f'href="{build.ARCHIVE_FOLDER}{name}" download', self.page)
-        self.assertIn("NEXTSTEP 3.3", self.page)
-        self.assertIn("OPENSTEP 4.2", self.page)
+    def test_lists_no_system_archive(self):
+        self.assertNotIn(".7z", self.page)
+        self.assertNotIn("systems/", self.page)
 
     def test_lists_the_card_images_of_each_version_under_its_release(self):
         headings = [self.page.index(f"{version['name']} {RELEASES[version['repository']].removeprefix('v')}\n        </h3>")
@@ -274,15 +260,6 @@ class PageTest(unittest.TestCase):
         self.assertTrue(used)
         self.assertEqual(used - defined, set())
 
-    def test_groups_the_systems_under_their_headings(self):
-        nextstep = self.page.index("NeXTSTEP Versions\n        </h3>")
-        openstep = self.page.index("OPENSTEP Versions\n        </h3>")
-        self.assertLess(nextstep, self.page.index("NEXTSTEP 3.3\n            </h4>"))
-        self.assertLess(self.page.index("NEXTSTEP 3.3\n            </h4>"), openstep)
-        self.assertLess(openstep, self.page.index("OPENSTEP 4.2\n            </h4>"))
-        self.assertIn("NeXTSTEP Versions\n        </h3>", self.page)
-        self.assertIn("OPENSTEP Versions\n        </h3>", self.page)
-
     def test_describes_itself_to_search_engines_and_link_previews(self):
         self.assertIn(f'<meta property="og:url" content="{build.PAGE_ADDRESS}">', self.page)
         self.assertIn(f'<meta property="og:title" content="{build.PAGE_TITLE}">', self.page)
@@ -292,8 +269,7 @@ class PageTest(unittest.TestCase):
         self.assertEqual(data["@type"], "Dataset")
         self.assertEqual(
             [download["contentUrl"] for download in data["distribution"]],
-            [f"{build.PAGE_ADDRESS}{build.ARCHIVE_FOLDER}{name}" for name in sorted(ARCHIVES)]
-            + [f"{build.PAGE_ADDRESS}{build.card_path(version, release, name)}"
+            [f"{build.PAGE_ADDRESS}{build.card_path(version, release, name)}"
                for version, release, images in self.cards for name, _, _ in images],
         )
 
@@ -301,7 +277,6 @@ class PageTest(unittest.TestCase):
         self.assertIn('src="https://umami.layered.work/script.js"', self.page)
         self.assertIn('data-website-id="5219fdbc-8799-4348-acb6-a13b05c8f6d2"', self.page)
         self.assertIn('data-domains="previous.li"', self.page)
-        self.assertIn('data-umami-event="Download NEXTSTEP 3.3"', self.page)
 
     def test_names_every_file_of_previous_li_from_the_root(self):
         self.assertNotIn('="site/', self.page)
@@ -325,8 +300,7 @@ class SystemNameTest(unittest.TestCase):
         for system, name in names.items():
             self.assertEqual(build.system_name(system), name)
 
-    def test_reads_the_system_from_archives_and_card_images(self):
-        self.assertEqual(build.archive_system("nextstep-3.3.7z"), "nextstep-3.3")
+    def test_reads_the_system_from_card_images(self):
         self.assertEqual(build.card_system("previously-bm-openstep-4.2.img.xz"), "openstep-4.2")
         self.assertEqual(build.card_system("previously-nextstep-2.2.img.xz"), "nextstep-2.2")
 
