@@ -81,8 +81,6 @@ async function settle(d) {
 
 async function copies({ w, d, all }, count) {
   const labels = {
-    command: "Copy install line",
-    "command-bm": "Copy bare metal install line",
     "reset-command": "Copy reset command",
   };
   const buttons = all("[data-copy]");
@@ -302,7 +300,7 @@ async function run() {
         await installation(context, mode === "native");
       }
       if (mode === "ok") {
-        await copies(context, page === "home" ? 3 : 6);
+        await copies(context, page === "home" ? 1 : 6);
         check(!context.w.errors.length, context.w.errors.join());
       }
     }
