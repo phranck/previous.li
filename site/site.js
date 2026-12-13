@@ -82,9 +82,9 @@ film.addEventListener("ended", () => film.load());
 
    Each line names its repository in data-release-repository and the version
    in data-release-name. data-release-image names the image the size is read
-   from. Previously on bare metal has none, because its Imager writes a small
-   card image and the first start fetches the system, so a size would say
-   less than it seems to. */
+   from. Previously on bare metal has none, because it offers six card images,
+   one for each system, and they lie on previous.li's mirror rather than in
+   the release. */
 
 /**
  * The newest release of a repository, as GitHub's API describes it.
