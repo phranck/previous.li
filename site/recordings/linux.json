@@ -1,0 +1,4689 @@
+{
+ "answers": {
+  "GET /api/activity": {
+   "json": {
+    "board": "pi4",
+    "cores": null,
+    "emulator": {
+     "cpu_percent": null,
+     "memory_mb": 64,
+     "uptime_seconds": 1256
+    },
+    "load": {
+     "cores": 4,
+     "fifteen": 0.99,
+     "five": 1.56,
+     "one": 1.63
+    },
+    "memory": {
+     "available_mb": 622,
+     "total_mb": 960
+    },
+    "model": "Raspberry Pi 4 Model B"
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/activity/stream": {
+   "status": 200,
+   "stream": [
+    [
+     0.0,
+     "retry: 2000\n\n"
+    ],
+    [
+     0.22,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.71,\"five\":1.42,\"fifteen\":0.82,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":null,\"memory_mb\":64,\"uptime_seconds\":1071}}\n\n"
+    ],
+    [
+     0.039,
+     "event: cores\ndata: {\"cores\":null}\n\n"
+    ],
+    [
+     0.101,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.71,\"five\":1.42,\"fifteen\":0.82,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":50.0,\"memory_mb\":64,\"uptime_seconds\":1071}}\n\n"
+    ],
+    [
+     0.09,
+     "event: cores\ndata: {\"cores\":[29.3,100.0,0.4,83.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.02,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.71,\"five\":1.42,\"fifteen\":0.82,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1072}}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,94.9]}\n\n"
+    ],
+    [
+     0.172,
+     "event: cores\ndata: {\"cores\":[63.5,100.0,2.0,42.8]}\n\n"
+    ],
+    [
+     0.11,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.71,\"five\":1.42,\"fifteen\":0.82,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1072}}\n\n"
+    ],
+    [
+     0.09,
+     "event: cores\ndata: {\"cores\":[100.0,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[100.0,100.0,2.0,86.9]}\n\n"
+    ],
+    [
+     0.228,
+     "event: cores\ndata: {\"cores\":[15.0,100.0,0.3,100.0]}\n\n"
+    ],
+    [
+     0.021,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.71,\"five\":1.42,\"fifteen\":0.82,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.9,\"memory_mb\":64,\"uptime_seconds\":1073}}\n\n"
+    ],
+    [
+     0.739,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.71,\"five\":1.42,\"fifteen\":0.82,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":98.6,\"memory_mb\":64,\"uptime_seconds\":1073}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[6.5,100.0,0.3,99.1]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.02,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1074}}\n\n"
+    ],
+    [
+     0.49,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,98.7]}\n\n"
+    ],
+    [
+     0.02,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1074}}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.9,0.9]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.6]}\n\n"
+    ],
+    [
+     0.11,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1075}}\n\n"
+    ],
+    [
+     0.98,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1076}}\n\n"
+    ],
+    [
+     0.74,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":3748.8,\"memory_mb\":64,\"uptime_seconds\":1076}}\n\nevent: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":1.4,\"memory_mb\":64,\"uptime_seconds\":1076}}\n\n"
+    ],
+    [
+     0.006,
+     "event: cores\ndata: {\"cores\":[3.2,100.0,0.6,93.4]}\n\n"
+    ],
+    [
+     0.223,
+     "event: cores\ndata: {\"cores\":[29.7,100.0,0.9,1.0]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1077}}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,0.0,58.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1077}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.6,99.7]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1078}}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,97.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,38.8]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.43,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1078}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.25,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1079}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.1,89.5]}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[38.6,100.0,1.6,5.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1079}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,30.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.65,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1080}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,98.4]}\n\n"
+    ],
+    [
+     0.08,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1080}}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.59,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":105.8,\"memory_mb\":64,\"uptime_seconds\":1081}}\n\nevent: cores\ndata: {\"cores\":[0.3,100.0,0.7,81.1]}\n\n"
+    ],
+    [
+     0.23,
+     "event: cores\ndata: {\"cores\":[26.4,100.0,2.5,11.1]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":87.1,\"memory_mb\":64,\"uptime_seconds\":1081}}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,15.4]}\n\n"
+    ],
+    [
+     0.42,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1082}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.7,82.2]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1082}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.4,77.5]}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,20.8]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1083}}\n\n"
+    ],
+    [
+     0.07,
+     "event: cores\ndata: {\"cores\":[5.4,100.0,0.1,68.4]}\n\n"
+    ],
+    [
+     0.23,
+     "event: cores\ndata: {\"cores\":[19.1,100.0,0.4,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.74,\"five\":1.44,\"fifteen\":0.83,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1083}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.68,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.44,\"fifteen\":0.84,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1084}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,96.5]}\n\n"
+    ],
+    [
+     0.101,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.44,\"fifteen\":0.84,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1084}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,95.2]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.1,37.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.44,\"fifteen\":0.84,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1085}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.4,12.1]}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[28.0,100.0,0.6,28.3]}\n\n"
+    ],
+    [
+     0.213,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,73.0]}\n\n"
+    ],
+    [
+     0.087,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.44,\"fifteen\":0.84,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1085}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,90.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,32.3]}\n\n"
+    ],
+    [
+     0.222,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.44,\"fifteen\":0.84,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":106.0,\"memory_mb\":64,\"uptime_seconds\":1086}}\n\nevent: cores\ndata: {\"cores\":[0.5,100.0,0.9,80.3]}\n\n"
+    ],
+    [
+     0.188,
+     "event: cores\ndata: {\"cores\":[45.4,100.0,0.0,16.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.44,\"fifteen\":0.84,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":94.0,\"memory_mb\":64,\"uptime_seconds\":1086}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,75.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.79,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.44,\"fifteen\":0.84,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.9,\"memory_mb\":64,\"uptime_seconds\":1087}}\n\nevent: cores\ndata: {\"cores\":[0.1,100.0,0.1,97.4]}\n\n"
+    ],
+    [
+     1.629,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.44,\"fifteen\":0.84,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":99.4,\"memory_mb\":64,\"uptime_seconds\":1089}}\n\n"
+    ],
+    [
+     1.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.45,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.9,\"memory_mb\":64,\"uptime_seconds\":1090}}\n\n"
+    ],
+    [
+     2.12,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.45,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":150.4,\"memory_mb\":64,\"uptime_seconds\":1092}}\n\n"
+    ],
+    [
+     0.304,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.45,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":31.0,\"memory_mb\":64,\"uptime_seconds\":1092}}\n\n"
+    ],
+    [
+     0.001,
+     "event: cores\ndata: {\"cores\":null}\n\n"
+    ],
+    [
+     0.225,
+     "event: cores\ndata: {\"cores\":[24.3,100.0,0.0,24.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.45,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":99.8,\"memory_mb\":64,\"uptime_seconds\":1093}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.45,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1093}}\n\n"
+    ],
+    [
+     0.83,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.45,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1094}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,98.6]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.45,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1094}}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[15.7,100.0,0.3,95.7]}\n\n"
+    ],
+    [
+     0.08,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,70.0]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.45,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1095}}\n\n"
+    ],
+    [
+     0.16,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.14,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.46,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1095}}\n\n"
+    ],
+    [
+     2.49,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.46,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":116.9,\"memory_mb\":64,\"uptime_seconds\":1098}}\n\n"
+    ],
+    [
+     0.677,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.46,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":66.0,\"memory_mb\":64,\"uptime_seconds\":1099}}\n\n"
+    ],
+    [
+     0.312,
+     "event: cores\ndata: {\"cores\":[1.5,100.0,0.3,97.1]}\n\n"
+    ],
+    [
+     0.211,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.46,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":99.9,\"memory_mb\":64,\"uptime_seconds\":1099}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[23.8,100.0,0.2,19.0]}\n\n"
+    ],
+    [
+     0.171,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.218,
+     "event: cores\ndata: {\"cores\":[25.1,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.46,\"fifteen\":0.85,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1100}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.6,79.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,1.9]}\n\n"
+    ],
+    [
+     0.19,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1100}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,1.9]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,68.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.4,12.8]}\n\n"
+    ],
+    [
+     0.67,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":216.0,\"memory_mb\":64,\"uptime_seconds\":1101}}\n\n"
+    ],
+    [
+     0.75,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":57.0,\"memory_mb\":64,\"uptime_seconds\":1102}}\n\n"
+    ],
+    [
+     0.001,
+     "event: cores\ndata: {\"cores\":[0.3,100.0,0.5,93.3]}\n\n"
+    ],
+    [
+     0.22,
+     "event: cores\ndata: {\"cores\":[25.0,100.0,1.0,0.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":99.9,\"memory_mb\":64,\"uptime_seconds\":1103}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,60.0]}\n\n"
+    ],
+    [
+     0.199,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1103}}\n\n"
+    ],
+    [
+     2.231,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.4,\"memory_mb\":64,\"uptime_seconds\":1105}}\n\n"
+    ],
+    [
+     0.001,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,99.5]}\n\n"
+    ],
+    [
+     0.228,
+     "event: cores\ndata: {\"cores\":[24.1,100.0,0.5,0.0]}\n\n"
+    ],
+    [
+     2.282,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":99.6,\"memory_mb\":64,\"uptime_seconds\":1108}}\n\n"
+    ],
+    [
+     1.11,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1109}}\n\n"
+    ],
+    [
+     0.001,
+     "event: cores\ndata: {\"cores\":[1.6,100.0,0.3,94.2]}\n\n"
+    ],
+    [
+     0.228,
+     "event: cores\ndata: {\"cores\":[24.1,100.0,0.1,38.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1109}}\n\n"
+    ],
+    [
+     0.075,
+     "event: cores\ndata: {\"cores\":[18.1,100.0,0.3,100.0]}\n\n"
+    ],
+    [
+     0.225,
+     "event: cores\ndata: {\"cores\":[7.4,100.0,0.1,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.47,\"fifteen\":0.86,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1110}}\n\n"
+    ],
+    [
+     0.781,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.48,\"fifteen\":0.87,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":102.6,\"memory_mb\":64,\"uptime_seconds\":1111}}\n\nevent: cores\ndata: {\"cores\":[0.2,100.0,0.4,99.0]}\n\n"
+    ],
+    [
+     0.219,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.48,\"fifteen\":0.87,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":91.3,\"memory_mb\":64,\"uptime_seconds\":1111}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[45.5,100.0,1.3,96.3]}\n\n"
+    ],
+    [
+     1.96,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.48,\"fifteen\":0.87,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.5,\"memory_mb\":64,\"uptime_seconds\":1113}}\n\n"
+    ],
+    [
+     0.289,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,99.4]}\n\n"
+    ],
+    [
+     0.201,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.48,\"fifteen\":0.87,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":98.0,\"memory_mb\":64,\"uptime_seconds\":1113}}\n\n"
+    ],
+    [
+     0.019,
+     "event: cores\ndata: {\"cores\":[24.9,100.0,0.0,14.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.08,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.48,\"fifteen\":0.87,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1114}}\n\n"
+    ],
+    [
+     0.12,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,63.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.18,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.48,\"fifteen\":0.87,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1114}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,80.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,0.5,93.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.08,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.48,\"fifteen\":0.87,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1115}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.9,93.4]}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.18,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.48,\"fifteen\":0.87,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1115}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,55.0]}\n\n"
+    ],
+    [
+     1.59,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1117}}\n\n"
+    ],
+    [
+     0.001,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.2,99.5]}\n\n"
+    ],
+    [
+     0.229,
+     "event: cores\ndata: {\"cores\":[26.6,100.0,2.5,4.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.0,4.1]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1118}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.8,7.1]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.6,3.6]}\n\n"
+    ],
+    [
+     0.191,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1118}}\n\n"
+    ],
+    [
+     0.029,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.9,3.8]}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.1,36.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,26.7]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1119}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,73.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1119}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[22.9,100.0,0.6,100.0]}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.2,77.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,1.5]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1120}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,25.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1120}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.67,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.5,\"memory_mb\":64,\"uptime_seconds\":1121}}\n\nevent: cores\ndata: {\"cores\":[0.2,100.0,0.3,97.6]}\n\n"
+    ],
+    [
+     0.751,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":98.7,\"memory_mb\":64,\"uptime_seconds\":1122}}\n\n"
+    ],
+    [
+     0.464,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1122}}\n\n"
+    ],
+    [
+     0.005,
+     "event: cores\ndata: {\"cores\":[8.7,100.0,0.3,98.4]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1122}}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[22.5,100.0,0.2,87.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.22,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1123}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.8,86.3]}\n\n"
+    ],
+    [
+     0.16,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,2.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.2,3.0]}\n\n"
+    ],
+    [
+     0.07,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1123}}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.4,45.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.9,5.0]}\n\n"
+    ],
+    [
+     0.17,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1124}}\n\n"
+    ],
+    [
+     0.03,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,3.0,11.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,26.1]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.0,3.1]}\n\n"
+    ],
+    [
+     0.07,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1124}}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.0,2.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,24.7]}\n\n"
+    ],
+    [
+     0.17,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1125}}\n\n"
+    ],
+    [
+     0.03,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,13.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.0,20.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,11.0]}\n\n"
+    ],
+    [
+     0.07,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1125}}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,1.4]}\n\n"
+    ],
+    [
+     0.162,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1126}}\n\n"
+    ],
+    [
+     0.019,
+     "event: cores\ndata: {\"cores\":[35.7,100.0,2.2,41.0]}\n\n"
+    ],
+    [
+     0.221,
+     "event: cores\ndata: {\"cores\":[22.6,100.0,1.7,2.6]}\n\n"
+    ],
+    [
+     0.199,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.0,3.0]}\n\n"
+    ],
+    [
+     0.07,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1126}}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.0,37.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.9,2.4]}\n\n"
+    ],
+    [
+     0.23,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1127}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.9,32.3]}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.3,2.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,16.0]}\n\n"
+    ],
+    [
+     0.07,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1127}}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,47.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,37.5]}\n\n"
+    ],
+    [
+     0.5,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1128}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[9.7,100.0,0.6,81.2]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1128}}\n\n"
+    ],
+    [
+     0.06,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.201,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,45.5]}\n\n"
+    ],
+    [
+     0.199,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     1.091,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.6,\"memory_mb\":64,\"uptime_seconds\":1130}}\n\n"
+    ],
+    [
+     0.0,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.1,97.5]}\n\n"
+    ],
+    [
+     0.229,
+     "event: cores\ndata: {\"cores\":[24.0,100.0,1.4,2.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.08,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":98.0,\"memory_mb\":64,\"uptime_seconds\":1130}}\n\n"
+    ],
+    [
+     0.12,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.1,70.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.3,13.8]}\n\n"
+    ],
+    [
+     0.152,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.49,\"fifteen\":0.88,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1131}}\n\n"
+    ],
+    [
+     0.059,
+     "event: cores\ndata: {\"cores\":[22.4,100.0,2.2,51.9]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[29.5,100.0,0.6,42.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.08,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.49,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1131}}\n\n"
+    ],
+    [
+     0.12,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,59.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,50.0]}\n\n"
+    ],
+    [
+     0.176,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.49,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1132}}\n\n"
+    ],
+    [
+     0.034,
+     "event: cores\ndata: {\"cores\":[24.0,100.0,0.9,73.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.0,2.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,18.5]}\n\n"
+    ],
+    [
+     0.08,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.49,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1132}}\n\n"
+    ],
+    [
+     0.12,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,62.1]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.7,17.0]}\n\n"
+    ],
+    [
+     0.18,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.49,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1133}}\n\n"
+    ],
+    [
+     0.35,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,62.0]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.49,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1133}}\n\n"
+    ],
+    [
+     0.06,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.4,0.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,0.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,0.4,60.0]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.49,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1134}}\n\n"
+    ],
+    [
+     0.86,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.49,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1135}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,96.4]}\n\n"
+    ],
+    [
+     0.12,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.49,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1135}}\n\n"
+    ],
+    [
+     2.12,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.50,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":117.8,\"memory_mb\":64,\"uptime_seconds\":1137}}\n\n"
+    ],
+    [
+     0.605,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.50,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":66.1,\"memory_mb\":64,\"uptime_seconds\":1138}}\n\nevent: cores\ndata: {\"cores\":[0.1,100.0,0.3,95.2]}\n\n"
+    ],
+    [
+     0.085,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.50,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":99.6,\"memory_mb\":64,\"uptime_seconds\":1138}}\n\n"
+    ],
+    [
+     0.33,
+     "event: cores\ndata: {\"cores\":[12.7,100.0,0.8,79.2]}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.50,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1138}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,68.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.1,100.0,0.4,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.50,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1139}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.1,56.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.0,1.5]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.50,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1139}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.201,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.059,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.50,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1140}}\n\n"
+    ],
+    [
+     0.65,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.50,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.5,\"memory_mb\":64,\"uptime_seconds\":1140}}\n\nevent: cores\ndata: {\"cores\":[0.1,100.0,0.1,96.1]}\n\n"
+    ],
+    [
+     0.229,
+     "event: cores\ndata: {\"cores\":[23.9,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.12,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.75,\"five\":1.50,\"fifteen\":0.89,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":97.1,\"memory_mb\":64,\"uptime_seconds\":1141}}\n\n"
+    ],
+    [
+     1.51,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.50,\"fifteen\":0.90,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":104.1,\"memory_mb\":64,\"uptime_seconds\":1142}}\n\n"
+    ],
+    [
+     1.058,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.50,\"fifteen\":0.90,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":94.8,\"memory_mb\":64,\"uptime_seconds\":1143}}\n\n"
+    ],
+    [
+     0.001,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,94.2]}\n\n"
+    ],
+    [
+     0.22,
+     "event: cores\ndata: {\"cores\":[25.0,100.0,1.7,2.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,1.5]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.50,\"fifteen\":0.90,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":99.9,\"memory_mb\":64,\"uptime_seconds\":1144}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,67.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.9,38.1]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.50,\"fifteen\":0.90,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1144}}\n\n"
+    ],
+    [
+     0.3,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.6,68.1]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.50,\"fifteen\":0.90,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1145}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.4,28.7]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[26.5,100.0,0.4,100.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.50,\"fifteen\":0.90,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1145}}\n\n"
+    ],
+    [
+     2.631,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.50,\"fifteen\":0.90,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":325.9,\"memory_mb\":64,\"uptime_seconds\":1148}}\n\n"
+    ],
+    [
+     0.001,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":0.6,\"memory_mb\":64,\"uptime_seconds\":1148}}\n\nevent: cores\ndata: {\"cores\":[0.2,100.0,0.2,98.9]}\n\n"
+    ],
+    [
+     0.329,
+     "event: cores\ndata: {\"cores\":[15.3,100.0,0.0,92.2]}\n\n"
+    ],
+    [
+     0.099,
+     "event: cores\ndata: {\"cores\":[62.5,100.0,2.5,0.3]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1148}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,80.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1149}}\n\n"
+    ],
+    [
+     0.06,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.4,94.4]}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,10.5]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1149}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.17,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1150}}\n\n"
+    ],
+    [
+     0.005,
+     "event: cores\ndata: {\"cores\":[18.1,100.0,0.3,100.0]}\n\n"
+    ],
+    [
+     0.225,
+     "event: cores\ndata: {\"cores\":[7.4,100.0,0.6,69.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,15.0]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1150}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.48,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1151}}\n\n"
+    ],
+    [
+     0.006,
+     "event: cores\ndata: {\"cores\":[1.4,100.0,0.4,95.5]}\n\n"
+    ],
+    [
+     0.214,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1151}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[36.2,100.0,0.9,87.4]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,99.9]}\n\n"
+    ],
+    [
+     0.201,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,98.5]}\n\n"
+    ],
+    [
+     0.059,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1152}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,0.4,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.51,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1152}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,35.4]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,82.2]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1153}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,61.5]}\n\n"
+    ],
+    [
+     0.26,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1153}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.4,86.7]}\n\n"
+    ],
+    [
+     0.12,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,85.0]}\n\n"
+    ],
+    [
+     0.065,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1154}}\n\n"
+    ],
+    [
+     0.135,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,100.0]}\n\n"
+    ],
+    [
+     0.34,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1154}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.6,91.8]}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,2.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,3.0,9.2]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1155}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.4,1.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.1,41.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1155}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.9,39.4]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,0.0]}\n\n"
+    ],
+    [
+     0.411,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1156}}\n\nevent: cores\ndata: {\"cores\":[0.3,100.0,0.3,97.1]}\n\n"
+    ],
+    [
+     0.399,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1156}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[18.5,100.0,0.7,76.5]}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1157}}\n\n"
+    ],
+    [
+     0.149,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.63,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.91,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1158}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,95.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1158}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.0,95.7]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[27.9,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,88.5]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1158}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,0.5]}\n\n"
+    ],
+    [
+     0.19,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1159}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,81.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.31,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1159}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,92.6]}\n\n"
+    ],
+    [
+     0.07,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.3,4.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,2.2]}\n\n"
+    ],
+    [
+     0.19,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1160}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.0,9.1]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[27.8,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     1.681,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":131.0,\"memory_mb\":64,\"uptime_seconds\":1162}}\n\n"
+    ],
+    [
+     0.001,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,97.6]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":10.3,\"memory_mb\":64,\"uptime_seconds\":1162}}\n\n"
+    ],
+    [
+     0.188,
+     "event: cores\ndata: {\"cores\":[57.7,100.0,1.9,5.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,0.5]}\n\n"
+    ],
+    [
+     0.14,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.52,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1162}}\n\n"
+    ],
+    [
+     2.85,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.53,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.4,\"memory_mb\":64,\"uptime_seconds\":1165}}\n\n"
+    ],
+    [
+     0.001,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,96.7]}\n\n"
+    ],
+    [
+     0.229,
+     "event: cores\ndata: {\"cores\":[24.0,100.0,0.0,0.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,41.4]}\n\n"
+    ],
+    [
+     0.08,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.53,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":98.0,\"memory_mb\":64,\"uptime_seconds\":1166}}\n\n"
+    ],
+    [
+     0.58,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.53,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1166}}\n\n"
+    ],
+    [
+     0.007,
+     "event: cores\ndata: {\"cores\":[1.3,100.0,0.5,97.7]}\n\n"
+    ],
+    [
+     0.313,
+     "event: cores\ndata: {\"cores\":[13.7,100.0,0.3,94.1]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.53,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1167}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[50.1,100.0,2.3,0.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,68.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,0.4,100.0]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.53,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1167}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.61,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.53,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1168}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,96.1]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,23.8]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.53,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1168}}\n\n"
+    ],
+    [
+     0.33,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.8,97.3]}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.4,100.0,5.3,5.4]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.53,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1169}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.5]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,1.3]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[24.0,100.0,0.3,76.2]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.53,\"fifteen\":0.92,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1169}}\n\n"
+    ],
+    [
+     1.524,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1171}}\n\n"
+    ],
+    [
+     0.026,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,99.6]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[26.8,100.0,1.5,6.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,0.0,80.0]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1171}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,99.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1172}}\n\n"
+    ],
+    [
+     0.85,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1173}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.1,97.2]}\n\n"
+    ],
+    [
+     0.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1173}}\n\n"
+    ],
+    [
+     0.32,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,67.7]}\n\n"
+    ],
+    [
+     0.18,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1173}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[26.4,100.0,1.6,4.7]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,10.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.07,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1174}}\n\n"
+    ],
+    [
+     0.56,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1174}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,95.4]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.6,0.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,12.2]}\n\n"
+    ],
+    [
+     0.02,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1175}}\n\n"
+    ],
+    [
+     0.63,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.53,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.6,\"memory_mb\":64,\"uptime_seconds\":1175}}\n\nevent: cores\ndata: {\"cores\":[0.1,100.0,0.3,96.3]}\n\n"
+    ],
+    [
+     0.23,
+     "event: cores\ndata: {\"cores\":[23.9,100.0,0.9,2.6]}\n\n"
+    ],
+    [
+     0.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":97.2,\"memory_mb\":64,\"uptime_seconds\":1176}}\n\n"
+    ],
+    [
+     0.09,
+     "event: cores\ndata: {\"cores\":[0.5,100.0,2.2,66.7]}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[45.1,100.0,1.2,11.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.9,1.5]}\n\n"
+    ],
+    [
+     0.03,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1176}}\n\n"
+    ],
+    [
+     0.17,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,60.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,9.1]}\n\n"
+    ],
+    [
+     0.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1177}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.4,24.5]}\n\n"
+    ],
+    [
+     0.17,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,64.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,1.0,100.0]}\n\n"
+    ],
+    [
+     0.03,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1177}}\n\n"
+    ],
+    [
+     0.17,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1178}}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.6,95.9]}\n\n"
+    ],
+    [
+     0.07,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,17.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.6,27.8]}\n\n"
+    ],
+    [
+     0.03,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1178}}\n\n"
+    ],
+    [
+     0.17,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,50.0]}\n\n"
+    ],
+    [
+     0.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1179}}\n\n"
+    ],
+    [
+     0.54,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.9,\"memory_mb\":64,\"uptime_seconds\":1179}}\n\nevent: cores\ndata: {\"cores\":[0.1,100.0,0.6,100.0]}\n\n"
+    ],
+    [
+     0.23,
+     "event: cores\ndata: {\"cores\":[23.9,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,99.4]}\n\n"
+    ],
+    [
+     0.03,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":97.8,\"memory_mb\":64,\"uptime_seconds\":1180}}\n\n"
+    ],
+    [
+     0.44,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.4,90.6]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.93,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1180}}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,6.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,0.0]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1181}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.0,55.5]}\n\n"
+    ],
+    [
+     0.781,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":102.5,\"memory_mb\":64,\"uptime_seconds\":1182}}\n\nevent: cores\ndata: {\"cores\":[0.2,100.0,0.3,97.6]}\n\n"
+    ],
+    [
+     0.85,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":97.7,\"memory_mb\":64,\"uptime_seconds\":1182}}\n\n"
+    ],
+    [
+     0.119,
+     "event: cores\ndata: {\"cores\":[10.6,100.0,0.6,98.0]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,0.5]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,1.0]}\n\n"
+    ],
+    [
+     0.02,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1183}}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1183}}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.7,93.7]}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[55.7,100.0,1.1,3.4]}\n\n"
+    ],
+    [
+     0.21,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1184}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.3,1.5]}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,16.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1184}}\n\n"
+    ],
+    [
+     1.12,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1185}}\n\n"
+    ],
+    [
+     0.811,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.4,98.9]}\n\nevent: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1186}}\n\n"
+    ],
+    [
+     0.67,
+     "event: cores\ndata: {\"cores\":[7.5,100.0,0.0,97.7]}\n\nevent: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1187}}\n\n"
+    ],
+    [
+     0.011,
+     "event: cores\ndata: {\"cores\":[53.9,100.0,4.8,37.7]}\n\n"
+    ],
+    [
+     0.229,
+     "event: cores\ndata: {\"cores\":[18.5,100.0,0.9,4.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,0.0]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1188}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,65.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1188}}\n\n"
+    ],
+    [
+     0.45,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,98.4]}\n\n"
+    ],
+    [
+     0.02,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1188}}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[25.1,100.0,0.4,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.14,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1189}}\n\n"
+    ],
+    [
+     0.36,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.4,98.3]}\n\n"
+    ],
+    [
+     0.14,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1190}}\n\n"
+    ],
+    [
+     0.07,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,0.5]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,0.0]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,71.4]}\n\n"
+    ],
+    [
+     0.03,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1190}}\n\n"
+    ],
+    [
+     0.65,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.78,\"five\":1.54,\"fifteen\":0.94,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.5,\"memory_mb\":64,\"uptime_seconds\":1191}}\n\n"
+    ],
+    [
+     0.161,
+     "event: cores\ndata: {\"cores\":[6.0,100.0,0.4,98.7]}\n\n"
+    ],
+    [
+     0.74,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":98.9,\"memory_mb\":64,\"uptime_seconds\":1192}}\n\n"
+    ],
+    [
+     0.006,
+     "event: cores\ndata: {\"cores\":[7.6,100.0,0.4,97.3]}\n\n"
+    ],
+    [
+     0.224,
+     "event: cores\ndata: {\"cores\":[27.6,100.0,2.1,31.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,45.8]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1192}}\n\n"
+    ],
+    [
+     0.103,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,70.0]}\n\n"
+    ],
+    [
+     0.197,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1193}}\n\n"
+    ],
+    [
+     0.521,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.9,\"memory_mb\":64,\"uptime_seconds\":1193}}\n\nevent: cores\ndata: {\"cores\":[0.1,100.0,0.3,97.2]}\n\n"
+    ],
+    [
+     0.229,
+     "event: cores\ndata: {\"cores\":[23.9,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":97.9,\"memory_mb\":64,\"uptime_seconds\":1194}}\n\n"
+    ],
+    [
+     0.27,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.7,97.6]}\n\n"
+    ],
+    [
+     0.08,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.5,2.4]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1194}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,1.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,10.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1195}}\n\n"
+    ],
+    [
+     0.821,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.2,\"memory_mb\":64,\"uptime_seconds\":1195}}\n\nevent: cores\ndata: {\"cores\":[0.1,100.0,0.2,99.4]}\n\n"
+    ],
+    [
+     0.18,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":94.4,\"memory_mb\":64,\"uptime_seconds\":1196}}\n\n"
+    ],
+    [
+     0.56,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.8,\"memory_mb\":64,\"uptime_seconds\":1196}}\n\nevent: cores\ndata: {\"cores\":[6.9,100.0,0.4,90.0]}\n\n"
+    ],
+    [
+     0.23,
+     "event: cores\ndata: {\"cores\":[33.5,100.0,0.9,0.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,25.5]}\n\n"
+    ],
+    [
+     0.02,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":97.8,\"memory_mb\":64,\"uptime_seconds\":1197}}\n\n"
+    ],
+    [
+     1.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.0,\"memory_mb\":64,\"uptime_seconds\":1198}}\n\n"
+    ],
+    [
+     0.122,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.1,100.0]}\n\n"
+    ],
+    [
+     0.228,
+     "event: cores\ndata: {\"cores\":[24.1,100.0,0.9,0.0]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":98.0,\"memory_mb\":64,\"uptime_seconds\":1198}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,30.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,100.0]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1199}}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,81.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1199}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,70.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.0,20.7]}\n\n"
+    ],
+    [
+     0.048,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1200}}\n\n"
+    ],
+    [
+     0.152,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,2.2,42.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1200}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1201}}\n\n"
+    ],
+    [
+     1.081,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.55,\"fifteen\":0.95,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":118.5,\"memory_mb\":64,\"uptime_seconds\":1202}}\n\nevent: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.56,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":5.6,\"memory_mb\":64,\"uptime_seconds\":1202}}\n\n"
+    ],
+    [
+     0.137,
+     "event: cores\ndata: {\"cores\":[4.1,100.0,0.3,98.1]}\n\n"
+    ],
+    [
+     0.222,
+     "event: cores\ndata: {\"cores\":[24.8,100.0,0.1,15.3]}\n\n"
+    ],
+    [
+     0.07,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.56,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1202}}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.17,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.56,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1203}}\n\n"
+    ],
+    [
+     0.03,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     1.38,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.56,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.7,\"memory_mb\":64,\"uptime_seconds\":1204}}\n\n"
+    ],
+    [
+     0.011,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,98.8]}\n\n"
+    ],
+    [
+     0.229,
+     "event: cores\ndata: {\"cores\":[24.0,100.0,1.2,2.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.56,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":98.0,\"memory_mb\":64,\"uptime_seconds\":1205}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,95.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.56,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1205}}\n\n"
+    ],
+    [
+     0.57,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.79,\"five\":1.56,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1206}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,96.6]}\n\n"
+    ],
+    [
+     1.76,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1207}}\n\n"
+    ],
+    [
+     0.006,
+     "event: cores\ndata: {\"cores\":[3.3,100.0,0.2,93.2]}\n\n"
+    ],
+    [
+     0.224,
+     "event: cores\ndata: {\"cores\":[29.6,100.0,0.9,0.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,0.5,17.5]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1208}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,60.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1208}}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.6,98.1]}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,4.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.0,5.8]}\n\n"
+    ],
+    [
+     0.1,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1209}}\n\n"
+    ],
+    [
+     0.1,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,96.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1209}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.921,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":101.1,\"memory_mb\":64,\"uptime_seconds\":1210}}\n\nevent: cores\ndata: {\"cores\":[0.1,100.0,0.1,96.7]}\n\n"
+    ],
+    [
+     0.029,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":80.0,\"memory_mb\":64,\"uptime_seconds\":1210}}\n\n"
+    ],
+    [
+     0.881,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":161.1,\"memory_mb\":64,\"uptime_seconds\":1211}}\n\nevent: cores\ndata: {\"cores\":[5.7,100.0,0.6,98.5]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":32.7,\"memory_mb\":64,\"uptime_seconds\":1211}}\n\n"
+    ],
+    [
+     0.649,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.96,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1212}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[12.6,100.0,0.6,95.8]}\n\n"
+    ],
+    [
+     0.201,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.0,23.8]}\n\n"
+    ],
+    [
+     0.129,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1212}}\n\n"
+    ],
+    [
+     0.47,
+     "event: cores\ndata: {\"cores\":[8.6,100.0,0.5,98.6]}\n\n"
+    ],
+    [
+     0.03,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1213}}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.1,12.6]}\n\n"
+    ],
+    [
+     0.12,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1213}}\n\n"
+    ],
+    [
+     0.08,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.5,2.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,2.1]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,80.0]}\n\n"
+    ],
+    [
+     0.02,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1214}}\n\n"
+    ],
+    [
+     0.18,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.19,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1214}}\n\n"
+    ],
+    [
+     0.32,
+     "event: cores\ndata: {\"cores\":[11.2,100.0,0.6,98.6]}\n\n"
+    ],
+    [
+     0.18,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1215}}\n\n"
+    ],
+    [
+     0.03,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.3,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,85.0]}\n\n"
+    ],
+    [
+     0.07,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1215}}\n\n"
+    ],
+    [
+     0.421,
+     "event: cores\ndata: {\"cores\":[0.3,100.0,0.8,97.0]}\n\n"
+    ],
+    [
+     0.322,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1216}}\n\n"
+    ],
+    [
+     0.003,
+     "event: cores\ndata: {\"cores\":[16.5,100.0,0.0,90.4]}\n\n"
+    ],
+    [
+     0.084,
+     "event: cores\ndata: {\"cores\":[69.3,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.171,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1216}}\n\n"
+    ],
+    [
+     0.029,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,1.4,100.0]}\n\n"
+    ],
+    [
+     0.361,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,98.3]}\n\n"
+    ],
+    [
+     0.029,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     0.08,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1217}}\n\n"
+    ],
+    [
+     0.13,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,0.5,41.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.5,50.5]}\n\n"
+    ],
+    [
+     0.17,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1217}}\n\n"
+    ],
+    [
+     0.03,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     1.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.9,\"memory_mb\":64,\"uptime_seconds\":1218}}\n\n"
+    ],
+    [
+     1.197,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":99.2,\"memory_mb\":64,\"uptime_seconds\":1220}}\n\n"
+    ],
+    [
+     0.008,
+     "event: cores\ndata: {\"cores\":[0.4,100.0,0.3,98.8]}\n\n"
+    ],
+    [
+     0.226,
+     "event: cores\ndata: {\"cores\":[21.2,100.0,0.5,0.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,35.0]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1220}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,88.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,0.5,1.6]}\n\n"
+    ],
+    [
+     0.171,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1221}}\n\n"
+    ],
+    [
+     0.006,
+     "event: cores\ndata: {\"cores\":[3.4,100.0,0.6,15.8]}\n\n"
+    ],
+    [
+     0.604,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1221}}\n\n"
+    ],
+    [
+     0.004,
+     "event: cores\ndata: {\"cores\":[8.2,100.0,0.5,92.0]}\n\n"
+    ],
+    [
+     0.225,
+     "event: cores\ndata: {\"cores\":[31.9,100.0,3.0,2.0]}\n\n"
+    ],
+    [
+     0.18,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.57,\"fifteen\":0.97,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1222}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,0.0]}\n\n"
+    ],
+    [
+     1.33,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.7,\"memory_mb\":64,\"uptime_seconds\":1223}}\n\n"
+    ],
+    [
+     1.035,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":99.1,\"memory_mb\":64,\"uptime_seconds\":1224}}\n\n"
+    ],
+    [
+     0.006,
+     "event: cores\ndata: {\"cores\":[0.3,100.0,0.2,99.0]}\n\n"
+    ],
+    [
+     0.229,
+     "event: cores\ndata: {\"cores\":[20.9,100.0,0.2,87.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.0,100.0]}\n\n"
+    ],
+    [
+     0.09,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1225}}\n\n"
+    ],
+    [
+     0.11,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,81.2]}\n\n"
+    ],
+    [
+     0.175,
+     "event: cores\ndata: {\"cores\":[7.9,100.0,0.0,8.7]}\n\n"
+    ],
+    [
+     0.215,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1225}}\n\n"
+    ],
+    [
+     1.83,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":102.8,\"memory_mb\":64,\"uptime_seconds\":1227}}\n\n"
+    ],
+    [
+     0.001,
+     "event: cores\ndata: {\"cores\":[1.9,100.0,0.4,96.2]}\n\n"
+    ],
+    [
+     0.228,
+     "event: cores\ndata: {\"cores\":[24.1,100.0,2.3,3.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.4,3.4]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":90.2,\"memory_mb\":64,\"uptime_seconds\":1227}}\n\n"
+    ],
+    [
+     0.16,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,4.4,61.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,6.0,94.6]}\n\n"
+    ],
+    [
+     0.131,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.80,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1228}}\n\n"
+    ],
+    [
+     0.069,
+     "event: cores\ndata: {\"cores\":[0.3,100.0,2.9,3.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.3,3.5]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1228}}\n\n"
+    ],
+    [
+     0.16,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,3.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.9,1.2]}\n\n"
+    ],
+    [
+     0.14,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1229}}\n\n"
+    ],
+    [
+     0.201,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,5.1,88.6]}\n\n"
+    ],
+    [
+     0.034,
+     "event: cores\ndata: {\"cores\":[78.0,100.0,2.1,3.8]}\n\n"
+    ],
+    [
+     0.225,
+     "event: cores\ndata: {\"cores\":[7.4,100.0,1.9,4.2]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1229}}\n\n"
+    ],
+    [
+     0.16,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.3,3.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,5.5,84.5]}\n\n"
+    ],
+    [
+     0.14,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1230}}\n\n"
+    ],
+    [
+     0.06,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,4.3,61.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.4,3.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.9,3.8]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1230}}\n\n"
+    ],
+    [
+     0.16,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.5,3.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.6,3.3]}\n\n"
+    ],
+    [
+     0.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1231}}\n\n"
+    ],
+    [
+     0.046,
+     "event: cores\ndata: {\"cores\":[44.1,100.0,2.0,12.2]}\n\n"
+    ],
+    [
+     0.224,
+     "event: cores\ndata: {\"cores\":[12.4,100.0,2.0,4.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.5,6.0]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1231}}\n\n"
+    ],
+    [
+     0.16,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,3.3]}\n\n"
+    ],
+    [
+     0.14,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1232}}\n\n"
+    ],
+    [
+     0.06,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.9,3.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.4,3.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,3.4]}\n\n"
+    ],
+    [
+     0.04,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1232}}\n\n"
+    ],
+    [
+     0.16,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,3.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,4.3]}\n\n"
+    ],
+    [
+     0.14,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.81,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1233}}\n\n"
+    ],
+    [
+     0.035,
+     "event: cores\ndata: {\"cores\":[2.9,100.0,2.0,11.5]}\n\n"
+    ],
+    [
+     0.225,
+     "event: cores\ndata: {\"cores\":[22.1,100.0,3.0,18.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.0,2.9]}\n\n"
+    ],
+    [
+     0.03,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1233}}\n\n"
+    ],
+    [
+     0.17,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.9,2.0]}\n\n"
+    ],
+    [
+     0.14,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1234}}\n\n"
+    ],
+    [
+     0.85,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1235}}\n\n"
+    ],
+    [
+     0.02,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,0.2,80.8]}\n\n"
+    ],
+    [
+     0.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1235}}\n\n"
+    ],
+    [
+     0.96,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":104.3,\"memory_mb\":64,\"uptime_seconds\":1236}}\n\nevent: cores\ndata: {\"cores\":[0.2,100.0,0.4,98.2]}\n\n"
+    ],
+    [
+     0.01,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":33.4,\"memory_mb\":64,\"uptime_seconds\":1236}}\n\n"
+    ],
+    [
+     2.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.76,\"five\":1.58,\"fifteen\":0.98,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.5,\"memory_mb\":64,\"uptime_seconds\":1238}}\n\n"
+    ],
+    [
+     0.013,
+     "event: cores\ndata: {\"cores\":[3.9,100.0,0.3,99.9]}\n\n"
+    ],
+    [
+     0.227,
+     "event: cores\ndata: {\"cores\":[24.3,100.0,2.4,2.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.0,2.5]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":98.0,\"memory_mb\":64,\"uptime_seconds\":1239}}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,36.1]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,1.9]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1239}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,11.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,51.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.0,2.5]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1240}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.9,23.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.5,18.6]}\n\n"
+    ],
+    [
+     0.13,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1240}}\n\n"
+    ],
+    [
+     0.048,
+     "event: cores\ndata: {\"cores\":[24.5,100.0,2.1,8.7]}\n\n"
+    ],
+    [
+     0.222,
+     "event: cores\ndata: {\"cores\":[1.0,100.0,1.5,31.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.4,14.7]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1241}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.0,6.4]}\n\n"
+    ],
+    [
+     0.175,
+     "event: cores\ndata: {\"cores\":[13.5,100.0,3.0,30.0]}\n\n"
+    ],
+    [
+     0.175,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1241}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[19.7,100.0,2.3,4.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.0,2.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.9,27.1]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1242}}\n\n"
+    ],
+    [
+     0.142,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.0,2.9]}\n\n"
+    ],
+    [
+     0.198,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.1,2.8]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1242}}\n\n"
+    ],
+    [
+     0.052,
+     "event: cores\ndata: {\"cores\":[0.3,100.0,2.2,25.1]}\n\n"
+    ],
+    [
+     0.198,
+     "event: cores\ndata: {\"cores\":[28.2,100.0,2.3,3.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,3.8]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1243}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.0,2.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.8,2.6]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.77,\"five\":1.58,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1243}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,4.4]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.9,3.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.4,3.4]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1244}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.9,2.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.8,3.0]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1244}}\n\n"
+    ],
+    [
+     0.036,
+     "event: cores\ndata: {\"cores\":[0.3,100.0,3.3,15.6]}\n\n"
+    ],
+    [
+     0.204,
+     "event: cores\ndata: {\"cores\":[27.2,100.0,2.1,3.6]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.5,3.3]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1245}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,3.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.6,3.3]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1245}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,3.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.9,3.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.6,3.3]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1246}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,4.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[33.2,100.0,1.9,9.1]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1246}}\n\n"
+    ],
+    [
+     0.021,
+     "event: cores\ndata: {\"cores\":[0.3,100.0,2.4,4.0]}\n\n"
+    ],
+    [
+     0.219,
+     "event: cores\ndata: {\"cores\":[25.3,100.0,1.9,3.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,5.4]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1247}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.0,2.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,3.8]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1247}}\n\n"
+    ],
+    [
+     0.033,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.8,13.1]}\n\n"
+    ],
+    [
+     0.208,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,1.9,10.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.9,2.8]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1248}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.6,3.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.4,3.5]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.72,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1248}}\n\n"
+    ],
+    [
+     0.03,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.3]}\n\n"
+    ],
+    [
+     0.21,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,3.9,26.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.4,3.3]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1249}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.6,3.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.1,3.8]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1249}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.6,3.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.6,3.3]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1250}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.9,2.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,3.0,2.8]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1250}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,2.9,5.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.0,3.0]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1251}}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,3.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[55.7,100.0,3.3,7.7]}\n\n"
+    ],
+    [
+     0.15,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1251}}\n\n"
+    ],
+    [
+     0.05,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.3,3.7]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,6.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.9,3.0]}\n\n"
+    ],
+    [
+     0.05,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1252}}\n\n"
+    ],
+    [
+     0.15,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,3.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.9,2.9]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1252}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.0,2.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,2.4,5.9]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.8,2.9]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1253}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.5,3.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.8,2.9]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.67,\"five\":1.57,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1253}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.6,3.8]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.4,3.3]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.63,\"five\":1.56,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1254}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.6,3.4]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.63,\"five\":1.56,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1254}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,3.4,2.5]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.2,100.0,2.2,6.2]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,1.9,3.8]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.63,\"five\":1.56,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1255}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.6,3.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.1,100.0,2.9,3.0]}\n\n"
+    ],
+    [
+     0.16,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.63,\"five\":1.56,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1255}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.3,3.3]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.6,4.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.5]}\n\n"
+    ],
+    [
+     0.06,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.63,\"five\":1.56,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1256}}\n\n"
+    ],
+    [
+     0.14,
+     "event: cores\ndata: {\"cores\":[0.2,100.0,2.4,3.3]}\n\n"
+    ],
+    [
+     0.177,
+     "event: cores\ndata: {\"cores\":[29.4,100.0,2.7,20.4]}\n\n"
+    ],
+    [
+     0.183,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.63,\"five\":1.56,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1256}}\n\n"
+    ],
+    [
+     0.04,
+     "event: cores\ndata: {\"cores\":[10.0,100.0,1.9,4.0]}\n\n"
+    ],
+    [
+     0.2,
+     "event: cores\ndata: {\"cores\":[25.3,100.0,2.8,3.4]}\n\n"
+    ],
+    [
+     0.177,
+     "event: cores\ndata: {\"cores\":[34.0,100.0,4.6,36.2]}\n\n"
+    ],
+    [
+     0.073,
+     "event: rest\ndata: {\"model\":\"Raspberry Pi 4 Model B\",\"board\":\"pi4\",\"load\":{\"one\":1.63,\"five\":1.56,\"fifteen\":0.99,\"cores\":4},\"memory\":{\"total_mb\":960,\"available_mb\":622},\"emulator\":{\"cpu_percent\":100.0,\"memory_mb\":64,\"uptime_seconds\":1257}}\n\n"
+    ]
+   ],
+   "type": "text/event-stream"
+  },
+  "GET /api/dimension-rom": {
+   "json": {
+    "error": "not found"
+   },
+   "status": 404,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/files": {
+   "json": {
+    "entries": [
+     {
+      "entries": [
+       {
+        "icon": "Monitor",
+        "kind": "application",
+        "label": "app.activity-monitor",
+        "name": "Activity Monitor.app",
+        "opens": "activity",
+        "path": "/Apps/Activity Monitor.app",
+        "version": "1.1.0"
+       },
+       {
+        "icon": "defaultAppIcon",
+        "kind": "application",
+        "label": "app.config-editor",
+        "name": "Config Editor.app",
+        "opens": "editor",
+        "path": "/Apps/Config Editor.app",
+        "version": "1.0.2"
+       },
+       {
+        "icon": "Grab",
+        "kind": "application",
+        "label": "app.grab",
+        "name": "Grab.app",
+        "opens": "grab",
+        "path": "/Apps/Grab.app",
+        "version": "1.0.3"
+       },
+       {
+        "icon": "Installer",
+        "kind": "application",
+        "label": "app.installer",
+        "name": "Installer.app",
+        "opens": "installer",
+        "path": "/Apps/Installer.app",
+        "version": "1.1.2"
+       },
+       {
+        "icon": "Preferences",
+        "kind": "application",
+        "label": "app.preferences",
+        "name": "Preferences.app",
+        "opens": "preferences",
+        "path": "/Apps/Preferences.app",
+        "version": "1.0.1"
+       },
+       {
+        "icon": "tiff",
+        "kind": "application",
+        "label": "app.preview",
+        "name": "Preview.app",
+        "opens": "preview",
+        "path": "/Apps/Preview.app",
+        "version": "1.1.0"
+       },
+       {
+        "icon": "Terminal",
+        "kind": "application",
+        "label": "app.terminal",
+        "name": "Terminal.app",
+        "opens": "terminal",
+        "path": "/Apps/Terminal.app",
+        "version": "1.0.1"
+       }
+      ],
+      "icon": "folder",
+      "kind": "folder",
+      "name": "Apps",
+      "path": "/Apps",
+      "writable": true
+     },
+     {
+      "entries": [
+       {
+        "booting": true,
+        "bytes": 0,
+        "icon": "winchester",
+        "id": "nextstep-3.3",
+        "kind": "disk",
+        "name": "NeXTSTEP 3.3",
+        "path": "/Disks/nextstep-3.3"
+       }
+      ],
+      "icon": "folder",
+      "kind": "folder",
+      "name": "Disks",
+      "path": "/Disks",
+      "writable": true
+     },
+     {
+      "entries": [
+       {
+        "entries": [],
+        "icon": "folder",
+        "kind": "folder",
+        "name": "Pictures",
+        "path": "/Documents/Pictures",
+        "writable": true
+       }
+      ],
+      "icon": "folder",
+      "kind": "folder",
+      "name": "Documents",
+      "path": "/Documents",
+      "writable": true
+     },
+     {
+      "entries": [
+       {
+        "entries": [
+         {
+          "banks": [
+           16,
+           16,
+           16,
+           16
+          ],
+          "colour": false,
+          "configuration": {
+           "banks": [
+            16,
+            16,
+            16,
+            16
+           ],
+           "colour": false,
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 24,
+           "ethernet": true,
+           "floppy": false,
+           "kind": 0,
+           "mhz": 25,
+           "optical": true,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": false
+          },
+          "cpu": "68030",
+          "dimension": false,
+          "enclosure": "cube",
+          "id": "next-computer",
+          "kind": "machine",
+          "memory_mb": 64,
+          "mhz": 25,
+          "model": "NeXT Computer",
+          "name": "NeXT Computer",
+          "nbic": true,
+          "nitro": false,
+          "path": "/Machines/System/next-computer",
+          "rtc": "MC68HC68T1",
+          "scsi": "NCR53C90",
+          "set": "system",
+          "turbo": false
+         },
+         {
+          "banks": [
+           16,
+           16,
+           16,
+           16
+          ],
+          "colour": false,
+          "configuration": {
+           "banks": [
+            16,
+            16,
+            16,
+            16
+           ],
+           "colour": false,
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 1,
+           "mhz": 25,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": false
+          },
+          "cpu": "68040",
+          "dimension": false,
+          "enclosure": "cube",
+          "id": "nextcube",
+          "kind": "machine",
+          "memory_mb": 64,
+          "mhz": 25,
+          "model": "NeXTcube",
+          "name": "NeXTcube",
+          "nbic": true,
+          "nitro": false,
+          "path": "/Machines/System/nextcube",
+          "rtc": "MC68HC68T1",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": false
+         },
+         {
+          "banks": [
+           16,
+           16,
+           16,
+           16
+          ],
+          "colour": false,
+          "configuration": {
+           "banks": [
+            16,
+            16,
+            16,
+            16
+           ],
+           "colour": false,
+           "dimensions": [
+            32,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 1,
+           "mhz": 25,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": false
+          },
+          "cpu": "68040",
+          "dimension": true,
+          "enclosure": "cube",
+          "id": "nextcube-dimension",
+          "kind": "machine",
+          "memory_mb": 64,
+          "mhz": 25,
+          "model": "NeXTcube",
+          "name": "NeXTcube with NeXTdimension",
+          "nbic": true,
+          "nitro": false,
+          "path": "/Machines/System/nextcube-dimension",
+          "rtc": "MC68HC68T1",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": false
+         },
+         {
+          "banks": [
+           32,
+           32,
+           32,
+           32
+          ],
+          "colour": false,
+          "configuration": {
+           "banks": [
+            32,
+            32,
+            32,
+            32
+           ],
+           "colour": false,
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 1,
+           "mhz": 33,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": true
+          },
+          "cpu": "68040",
+          "dimension": false,
+          "enclosure": "cube",
+          "id": "nextcube-turbo",
+          "kind": "machine",
+          "memory_mb": 128,
+          "mhz": 33,
+          "model": "NeXTcube",
+          "name": "NeXTcube Turbo",
+          "nbic": true,
+          "nitro": false,
+          "path": "/Machines/System/nextcube-turbo",
+          "rtc": "MCCS1850",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": true
+         },
+         {
+          "banks": [
+           32,
+           32,
+           32,
+           32
+          ],
+          "colour": false,
+          "configuration": {
+           "banks": [
+            32,
+            32,
+            32,
+            32
+           ],
+           "colour": false,
+           "dimensions": [
+            32,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 1,
+           "mhz": 33,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": true
+          },
+          "cpu": "68040",
+          "dimension": true,
+          "enclosure": "cube",
+          "id": "nextcube-turbo-dimension",
+          "kind": "machine",
+          "memory_mb": 128,
+          "mhz": 33,
+          "model": "NeXTcube",
+          "name": "NeXTcube Turbo with NeXTdimension",
+          "nbic": true,
+          "nitro": false,
+          "path": "/Machines/System/nextcube-turbo-dimension",
+          "rtc": "MCCS1850",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": true
+         },
+         {
+          "banks": [
+           32,
+           32,
+           32,
+           32
+          ],
+          "colour": false,
+          "configuration": {
+           "banks": [
+            32,
+            32,
+            32,
+            32
+           ],
+           "colour": false,
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 1,
+           "mhz": 40,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": true
+          },
+          "cpu": "68040",
+          "dimension": false,
+          "enclosure": "cube",
+          "id": "nextcube-turbo-nitro",
+          "kind": "machine",
+          "memory_mb": 128,
+          "mhz": 40,
+          "model": "NeXTcube",
+          "name": "NeXTcube Turbo Nitro",
+          "nbic": true,
+          "nitro": true,
+          "path": "/Machines/System/nextcube-turbo-nitro",
+          "rtc": "MCCS1850",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": true
+         },
+         {
+          "banks": [
+           16,
+           16,
+           0,
+           0
+          ],
+          "colour": false,
+          "configuration": {
+           "banks": [
+            16,
+            16,
+            0,
+            0
+           ],
+           "colour": false,
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 2,
+           "mhz": 25,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": false
+          },
+          "cpu": "68040",
+          "dimension": false,
+          "enclosure": "station",
+          "id": "nextstation",
+          "kind": "machine",
+          "memory_mb": 32,
+          "mhz": 25,
+          "model": "NeXTstation",
+          "name": "NeXTstation",
+          "nbic": false,
+          "nitro": false,
+          "path": "/Machines/System/nextstation",
+          "rtc": "MC68HC68T1",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": false
+         },
+         {
+          "banks": [
+           8,
+           8,
+           8,
+           8
+          ],
+          "colour": true,
+          "configuration": {
+           "banks": [
+            8,
+            8,
+            8,
+            8
+           ],
+           "colour": true,
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 2,
+           "mhz": 25,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": false
+          },
+          "cpu": "68040",
+          "dimension": false,
+          "enclosure": "station",
+          "id": "nextstation-color",
+          "kind": "machine",
+          "memory_mb": 32,
+          "mhz": 25,
+          "model": "NeXTstation",
+          "name": "NeXTstation Color",
+          "nbic": false,
+          "nitro": false,
+          "path": "/Machines/System/nextstation-color",
+          "rtc": "MC68HC68T1",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": false
+         },
+         {
+          "banks": [
+           32,
+           32,
+           32,
+           32
+          ],
+          "colour": false,
+          "configuration": {
+           "banks": [
+            32,
+            32,
+            32,
+            32
+           ],
+           "colour": false,
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 2,
+           "mhz": 33,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": true
+          },
+          "cpu": "68040",
+          "dimension": false,
+          "enclosure": "station",
+          "id": "nextstation-turbo",
+          "kind": "machine",
+          "memory_mb": 128,
+          "mhz": 33,
+          "model": "NeXTstation",
+          "name": "NeXTstation Turbo",
+          "nbic": false,
+          "nitro": false,
+          "path": "/Machines/System/nextstation-turbo",
+          "rtc": "MCCS1850",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": true
+         },
+         {
+          "banks": [
+           32,
+           32,
+           32,
+           32
+          ],
+          "colour": true,
+          "configuration": {
+           "banks": [
+            32,
+            32,
+            32,
+            32
+           ],
+           "colour": true,
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 2,
+           "mhz": 33,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": true
+          },
+          "cpu": "68040",
+          "dimension": false,
+          "enclosure": "station",
+          "id": "nextstation-turbo-color",
+          "kind": "machine",
+          "memory_mb": 128,
+          "mhz": 33,
+          "model": "NeXTstation",
+          "name": "NeXTstation Turbo Color",
+          "nbic": false,
+          "nitro": false,
+          "path": "/Machines/System/nextstation-turbo-color",
+          "rtc": "MCCS1850",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": true
+         },
+         {
+          "banks": [
+           32,
+           32,
+           32,
+           32
+          ],
+          "colour": true,
+          "configuration": {
+           "banks": [
+            32,
+            32,
+            32,
+            32
+           ],
+           "colour": true,
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "dsp": "plain",
+           "dsp_memory": 96,
+           "ethernet": true,
+           "floppy": true,
+           "kind": 2,
+           "mhz": 40,
+           "optical": false,
+           "printer": false,
+           "socket": "thin-wire",
+           "turbo": true
+          },
+          "cpu": "68040",
+          "dimension": false,
+          "enclosure": "station",
+          "id": "nextstation-turbo-color-nitro",
+          "kind": "machine",
+          "memory_mb": 128,
+          "mhz": 40,
+          "model": "NeXTstation",
+          "name": "NeXTstation Turbo Color Nitro",
+          "nbic": false,
+          "nitro": true,
+          "path": "/Machines/System/nextstation-turbo-color-nitro",
+          "rtc": "MCCS1850",
+          "scsi": "NCR53C90A",
+          "set": "system",
+          "turbo": true
+         }
+        ],
+        "icon": "folder",
+        "kind": "folder",
+        "name": "System",
+        "path": "/Machines/System",
+        "writable": false
+       }
+      ],
+      "icon": "folder",
+      "kind": "folder",
+      "name": "Machines",
+      "path": "/Machines",
+      "writable": true
+     }
+    ],
+    "icon": "home",
+    "kind": "folder",
+    "name": "Previously",
+    "path": "/",
+    "writable": true
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/machine/settled": {
+   "json": {
+    "configuration": {
+     "banks": [
+      4,
+      4,
+      0,
+      0
+     ],
+     "colour": false,
+     "dimensions": [
+      0,
+      0,
+      0
+     ],
+     "dsp": "plain",
+     "dsp_memory": 96,
+     "ethernet": false,
+     "floppy": false,
+     "kind": 1,
+     "mhz": 25,
+     "optical": false,
+     "printer": false,
+     "socket": "thin-wire",
+     "turbo": false
+    },
+    "machine": {
+     "banks": [
+      4,
+      4,
+      0,
+      0
+     ],
+     "colour": false,
+     "cpu": "68040",
+     "dimension": false,
+     "enclosure": "cube",
+     "kind": 1,
+     "memory_mb": 8,
+     "mhz": 25,
+     "model": "NeXTcube",
+     "nbic": true,
+     "nitro": false,
+     "rtc": "MC68HC68T1",
+     "scsi": "NCR53C90A",
+     "turbo": false
+    },
+    "offers": {
+     "banks": [
+      [
+       4,
+       16
+      ],
+      [
+       0,
+       1,
+       4,
+       16
+      ],
+      [
+       0,
+       1,
+       4,
+       16
+      ],
+      [
+       0,
+       1,
+       4,
+       16
+      ]
+     ],
+     "clocks": [
+      16,
+      20,
+      25,
+      33
+     ],
+     "colour": false,
+     "dimension_memory": [
+      4,
+      16,
+      32,
+      64
+     ],
+     "dimension_slots": [
+      2,
+      4,
+      6
+     ],
+     "dsp_memory": [
+      24,
+      96
+     ],
+     "dsps": [
+      "none",
+      "plain",
+      "with-rom"
+     ],
+     "ethernet": true,
+     "floppy": true,
+     "kinds": [
+      {
+       "kind": 0,
+       "model": "NeXT Computer"
+      },
+      {
+       "kind": 1,
+       "model": "NeXTcube"
+      },
+      {
+       "kind": 2,
+       "model": "NeXTstation"
+      }
+     ],
+     "memory": [
+      8,
+      16,
+      32,
+      64
+     ],
+     "optical": true,
+     "printer": true,
+     "sockets": [],
+     "turbo": true
+    }
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/machine/settled?kind=2&turbo=0&colour=0&mhz=25&memory=32": {
+   "json": {
+    "configuration": {
+     "banks": [
+      16,
+      16,
+      0,
+      0
+     ],
+     "colour": false,
+     "dimensions": [
+      0,
+      0,
+      0
+     ],
+     "dsp": "plain",
+     "dsp_memory": 96,
+     "ethernet": false,
+     "floppy": false,
+     "kind": 2,
+     "mhz": 25,
+     "optical": false,
+     "printer": false,
+     "socket": "thin-wire",
+     "turbo": false
+    },
+    "machine": {
+     "banks": [
+      16,
+      16,
+      0,
+      0
+     ],
+     "colour": false,
+     "cpu": "68040",
+     "dimension": false,
+     "enclosure": "station",
+     "kind": 2,
+     "memory_mb": 32,
+     "mhz": 25,
+     "model": "NeXTstation",
+     "nbic": false,
+     "nitro": false,
+     "rtc": "MC68HC68T1",
+     "scsi": "NCR53C90A",
+     "turbo": false
+    },
+    "offers": {
+     "banks": [
+      [
+       4,
+       16
+      ],
+      [
+       0,
+       1,
+       4,
+       16
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "clocks": [
+      16,
+      20,
+      25,
+      33
+     ],
+     "colour": true,
+     "dimension_memory": [
+      4,
+      16,
+      32,
+      64
+     ],
+     "dimension_slots": [],
+     "dsp_memory": [
+      24,
+      96
+     ],
+     "dsps": [
+      "none",
+      "plain",
+      "with-rom"
+     ],
+     "ethernet": true,
+     "floppy": true,
+     "kinds": [
+      {
+       "kind": 0,
+       "model": "NeXT Computer"
+      },
+      {
+       "kind": 1,
+       "model": "NeXTcube"
+      },
+      {
+       "kind": 2,
+       "model": "NeXTstation"
+      }
+     ],
+     "memory": [
+      8,
+      16,
+      32
+     ],
+     "optical": false,
+     "printer": true,
+     "sockets": [],
+     "turbo": true
+    }
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/notifications": {
+   "json": {
+    "notifications": []
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/pi": {
+   "json": {
+    "board": "pi4",
+    "crashes": null,
+    "disk": {
+     "free_mb": 26637,
+     "total_mb": 30512,
+     "used_percent": 13
+    },
+    "emulator": {
+     "cpu_percent": 73.7,
+     "memory_mb": 64,
+     "uptime_seconds": 1256
+    },
+    "memory": {
+     "available_mb": 622,
+     "total_mb": 960
+    },
+    "model": "Raspberry Pi 4 Model B",
+    "product": "Previously",
+    "sound": {
+     "card": "vc4-hdmi-0",
+     "playing": false
+    },
+    "temperature_c": 66.2,
+    "temperature_limit_c": 80,
+    "throttling": {
+     "now": [],
+     "raw": 0,
+     "since_boot": []
+    },
+    "uptime_seconds": 1258,
+    "version": "1.13.0"
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/session": {
+   "json": {
+    "claimed": false,
+    "largest": 128,
+    "signed_in": false,
+    "smallest": 8
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/setup": {
+   "json": {
+    "capabilities": {
+     "dimension_rom": false,
+     "setup": [
+      "install",
+      "update",
+      "update-tool",
+      "remove",
+      "fetch",
+      "forget",
+      "back-up",
+      "restore"
+     ],
+     "software": false,
+     "terminal": true
+    },
+    "default": "nextstep-3.3",
+    "emulator": {
+     "here": false,
+     "newer": false,
+     "newest": null,
+     "version": null
+    },
+    "needs": 2512774400,
+    "progress": null,
+    "room": 26846420992,
+    "systems": [
+     {
+      "booting": false,
+      "here": false,
+      "identifier": "nextstep-2.2",
+      "name": "NeXTSTEP 2.2",
+      "size": 23459626,
+      "unpacked": 2012774400
+     },
+     {
+      "booting": false,
+      "here": false,
+      "identifier": "nextstep-3.0",
+      "name": "NeXTSTEP 3.0",
+      "size": 25500729,
+      "unpacked": 2012774400
+     },
+     {
+      "booting": false,
+      "here": false,
+      "identifier": "nextstep-3.2",
+      "name": "NeXTSTEP 3.2",
+      "size": 39160503,
+      "unpacked": 2012774400
+     },
+     {
+      "booting": true,
+      "here": true,
+      "identifier": "nextstep-3.3",
+      "name": "NeXTSTEP 3.3",
+      "size": 60508875,
+      "unpacked": 2012774400
+     },
+     {
+      "booting": false,
+      "here": false,
+      "identifier": "openstep-4.0",
+      "name": "OPENSTEP 4.0",
+      "size": 74558432,
+      "unpacked": 2012774400
+     },
+     {
+      "booting": false,
+      "here": false,
+      "identifier": "openstep-4.2",
+      "name": "OPENSTEP 4.2",
+      "size": 75010299,
+      "unpacked": 2012774400
+     }
+    ]
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/software": {
+   "json": {
+    "error": "not found"
+   },
+   "status": 404,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/status": {
+   "json": {
+    "boot": "710ef287aea35690170df2357d3186b5",
+    "capabilities": {
+     "dimension_rom": false,
+     "setup": [
+      "install",
+      "update",
+      "update-tool",
+      "remove",
+      "fetch",
+      "forget",
+      "back-up",
+      "restore"
+     ],
+     "software": false,
+     "terminal": true
+    },
+    "configuration": {
+     "banks": [
+      16,
+      16,
+      0,
+      0
+     ],
+     "catalogue": "nextstation",
+     "colour": false,
+     "cpu": "68040",
+     "dimension": false,
+     "disk": "nextstep-3.3.dd",
+     "enclosure": "station",
+     "kind": 2,
+     "memory_mb": 32,
+     "mhz": 25,
+     "model": "NeXTstation",
+     "nbic": false,
+     "nitro": false,
+     "rtc": "MC68HC68T1",
+     "scsi": "NCR53C90A",
+     "turbo": false
+    },
+    "console_active": true,
+    "file": {
+     "changed_at": 1797164245.39672,
+     "newer_than_the_machine": false,
+     "written_by_us": true
+    },
+    "held": false,
+    "ready": {
+     "configuration": true,
+     "emulator": true,
+     "set_up": true,
+     "system": true
+    },
+    "running": true,
+    "uptime_seconds": 1255
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/update": {
+   "json": {
+    "installed": null,
+    "newer": false,
+    "progress": null,
+    "published": "1.13.0"
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/update/notes": {
+   "json": {
+    "installed": null,
+    "newer": [],
+    "notes": "This release lets you choose the system when you write a card, shows Previously BM's boot screen with the NeXT you run, and brings the admin closer to NeXTSTEP.\n\n## New\n\n- **Raspberry Pi Imager offers every system.** After choosing the board, you choose NeXTSTEP 2.2, 3.0, 3.2 or 3.3, or OPENSTEP 4.0 or 4.2. The card already holds that system and starts it as a NeXTcube Turbo, with no network needed. You switch to another machine later in the admin.\n- **The boot and shutdown screens are Previously BM's.** They show the same gradient and the PREVIOUSLY wordmark, with the NeXTcube or NeXTstation your configuration names fading in. When the Pi shuts down, the same screen says \"Shutting down...\".\n- **The admin says when the Pi restarts or switches off.** A band says so while the Pi is away, and the admin connects again on its own once it is back. This also works when you restart or switch off from Previous's own message after the NeXT has shut down.\n- **The About panel names the product and the Web Admin's version.** The release notes list the version of Previously and of the Web Admin, and say which of them changed.\n\n## Fixed\n\n- **Menus look like NeXTSTEP's own.** Each entry and the title are raised cells without a black frame around the menu, and a lit or pressed entry is white with black words.\n- **Windows behind the front one look like NeXTSTEP's.** They wear the ordinary light gray title bar, every title bar ends on the right as in NeXTSTEP 3.3, and the grays are NeXTSTEP's own.",
+    "since": false,
+    "version": "1.13.0",
+    "versions": [
+     {
+      "first": "1.13.0",
+      "last": "1.13.0"
+     },
+     {
+      "first": "1.12.6",
+      "last": "1.12.6"
+     },
+     {
+      "first": "1.12.5",
+      "last": "1.12.5"
+     },
+     {
+      "first": "1.12.4",
+      "last": "1.12.4"
+     },
+     {
+      "first": "1.12.3",
+      "last": "1.12.3"
+     },
+     {
+      "first": "1.12.2",
+      "last": "1.12.2"
+     },
+     {
+      "first": "1.12.1",
+      "last": "1.12.1"
+     },
+     {
+      "first": "1.12.0",
+      "last": "1.12.0"
+     },
+     {
+      "first": "1.11.0",
+      "last": "1.11.0"
+     },
+     {
+      "first": "1.10.1",
+      "last": "1.10.1"
+     },
+     {
+      "first": "1.9.0",
+      "last": "1.9.0"
+     },
+     {
+      "first": "1.8.0",
+      "last": "1.8.0"
+     },
+     {
+      "first": "1.7.1",
+      "last": "1.7.1"
+     },
+     {
+      "first": "1.7.0",
+      "last": "1.7.0"
+     },
+     {
+      "first": "1.6.0",
+      "last": "1.6.0"
+     },
+     {
+      "first": "1.5.2",
+      "last": "1.5.2"
+     },
+     {
+      "first": "1.5.1",
+      "last": "1.5.1"
+     },
+     {
+      "first": "1.5.0",
+      "last": "1.5.0"
+     },
+     {
+      "first": "1.4.0",
+      "last": "1.4.0"
+     },
+     {
+      "first": "1.3.1",
+      "last": "1.3.1"
+     },
+     {
+      "first": "1.3.0",
+      "last": "1.3.0"
+     },
+     {
+      "first": "1.2.6",
+      "last": "1.2.6"
+     },
+     {
+      "first": "1.2.5",
+      "last": "1.2.5"
+     },
+     {
+      "first": "1.2.4",
+      "last": "1.2.4"
+     },
+     {
+      "first": "1.2.3",
+      "last": "1.2.3"
+     },
+     {
+      "first": "1.0.0",
+      "last": "1.2.1"
+     },
+     {
+      "first": "0.1.3",
+      "last": "0.1.3"
+     },
+     {
+      "first": "0.1.2",
+      "last": "0.1.2"
+     },
+     {
+      "first": "0.1.1",
+      "last": "0.1.1"
+     },
+     {
+      "first": "0.1.0",
+      "last": "0.1.0"
+     }
+    ]
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/update?check=1": {
+   "json": {
+    "installed": null,
+    "newer": false,
+    "progress": null,
+    "published": "1.13.0"
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  },
+  "GET /api/updates": {
+   "json": {
+    "automatic": true
+   },
+   "status": 200,
+   "type": "application/json; charset=utf-8"
+  }
+ }
+}
