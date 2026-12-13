@@ -37,8 +37,9 @@ import urllib.parse
 
 HERE = pathlib.Path(__file__).parent
 
-#: Where the recordings live, one JSON file for each version.
-RECORDINGS = HERE / "recordings"
+#: Where the recordings live, one JSON file for each version: beside site/
+#: rather than in it, since every file in site/ but code is published.
+RECORDINGS = HERE.parent / "recordings"
 
 #: The repository the interface comes from, which every backend pins as a
 #: submodule at the folder of the same name.

@@ -17,7 +17,7 @@ goes on in three steps:
                  previously-admin. That commit is fetched, with the `web/`
                  folder a backend serves and the contract of what it answers.
   The shot       site/admin_replay.py serves that interface and answers it
-                 from the version's recording in site/recordings/, and
+                 from the version's recording in recordings/, and
                  site/shot.py takes the picture in WebKit without a window.
   The commit     The picture, and the page with its data-release and stamps,
                  are committed and pushed to main, which publishes the site.
