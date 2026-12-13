@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 """Writes nextfiles/index.html, the page at https://previous.li/nextfiles/.
 
-The folder systems/ beside that page holds the system archives Previously
-installs, each `<name>.7z` with `<name>.7z.sha256` beside it in the format
-`shasum -a 256 -c` reads. The page lists every archive with its size and
-SHA-256 and downloads each one on its own.
-
 The folder cards/ beside it holds the card images of each version of
 Previously, one per system, which Raspberry Pi Imager writes. The page lists
 those of the newest release of each version, taken from the list for Raspberry
@@ -16,10 +11,15 @@ Pi Imager that the release attaches on GitHub.
     python3 nextfiles/build.py
     python3 nextfiles/build.py --check
 
-Only the import reads private archives. It updates archives.json after all
-six files match their sidecars. The card import asks GitHub for the newest
-releases and updates cards.json. Generation and checking use that metadata and
-need neither the network nor the files.
+The folder systems/ beside the page holds the system archives the admin of
+Previously fetches, each `<name>.7z` with `<name>.7z.sha256` beside it in the
+format `shasum -a 256 -c` reads. The page does not list them. The archive
+import checks the six files against their sidecars and records them in
+archives.json, which the mirror's parity check reads.
+
+The card import asks GitHub for the newest releases and updates cards.json.
+Generation and checking read cards.json and need neither the network nor the
+files.
 
 The page looks like previous.li because it is made of previous.li: its links
 to the stylesheets, fonts and scripts, its wordmark and its foot are taken from
@@ -62,9 +62,6 @@ SITE_ROOT = "/"
 
 #: Where the page itself is served.
 PAGE_ADDRESS = f"{SITE_ADDRESS}nextfiles/"
-
-#: The folder that holds the archives, relative to the page.
-ARCHIVE_FOLDER = "systems/"
 
 #: Where cards.json lies, the card images of the newest releases as
 #: `--import-cards` writes them.
@@ -117,34 +114,27 @@ GITHUB_TIMEOUT_SECONDS = 30
 CARD_SYSTEM = re.compile(r"-(?P<system>[a-z]+-\d+(?:\.\d+)*)" + re.escape(CARD_SUFFIX) + "$")
 
 #: The page's title, which search results and link previews show as well.
-PAGE_TITLE = "NeXTSTEP and OPENSTEP archives for Previously"
+PAGE_TITLE = "Card images of Previously for Raspberry Pi Imager"
 
 #: What the page offers, for search results and link previews.
 PAGE_DESCRIPTION = (
-    "The NeXTSTEP and OPENSTEP disks Previously installs, each packed with the "
-    "NeXT ROMs that start it, and the card images of Previously for Raspberry Pi "
-    "Imager, to download one by one with its SHA-256."
+    "The card images of Previously that Raspberry Pi Imager writes, one for each "
+    "NeXTSTEP and OPENSTEP system, to download one by one with its SHA-256."
 )
-
-#: The media type of a 7-Zip archive.
-ARCHIVE_MEDIA_TYPE = "application/x-7z-compressed"
 
 #: What an archive's file name ends in, and what its checksum file adds to that.
 ARCHIVE_SUFFIX = ".7z"
 CHECKSUM_SUFFIX = ".sha256"
 
 #: The systems the page knows, by the word their archives' names start with,
-#: in the order the page shows them. Each has the name its group is headed
-#: with and how its name is written from a version
-#: on, newest first: NeXTStep up to 3.0, NeXTSTEP from 3.1 and NEXTSTEP for
+#: in the order the page shows them. Each has how its name is written from a
+#: version on, newest first: NeXTStep up to 3.0, NeXTSTEP from 3.1 and NEXTSTEP for
 #: 3.3, as https://layered.work/nextstep-naming/ sets them out.
 SYSTEMS = {
     "nextstep": {
-        "group": "NeXTSTEP",
         "names": (((3, 3), "NEXTSTEP"), ((3, 1), "NeXTSTEP"), ((0, 0), "NeXTStep")),
     },
     "openstep": {
-        "group": "OPENSTEP",
         "names": (((0, 0), "OPENSTEP"),),
     },
 }
@@ -362,12 +352,6 @@ def system_name(system):
     return f"{name} {system.partition('-')[2]}"
 
 
-def archive_system(archive):
-    """@returns str - The system an archive such as `nextstep-3.3.7z` holds,
-    `nextstep-3.3`."""
-    return archive.removesuffix(ARCHIVE_SUFFIX)
-
-
 def card_system(image):
     """@returns str - The system a card image holds, `nextstep-3.3` for
     `previously-bm-nextstep-3.3.img.xz`.
@@ -396,11 +380,10 @@ def release_number(release):
     return release.removeprefix("v")
 
 
-def structured_data(archives, cards):
+def structured_data(cards):
     """@returns str - The JSON-LD that describes the downloads to search
-    engines: a dataset whose downloads are the archives and the card images.
+    engines: a dataset whose downloads are the card images.
 
-    @param archives - What archives_in returns.
     @param cards - What validated_cards returns.
     """
     data = {
@@ -413,15 +396,6 @@ def structured_data(archives, cards):
         "creator": {"@type": "Person", "name": "phranck", "url": "https://github.com/phranck"},
         "isPartOf": {"@type": "WebSite", "name": "Previously", "url": SITE_ADDRESS},
         "distribution": [
-            {
-                "@type": "DataDownload",
-                "name": system_name(archive_system(archive)),
-                "contentUrl": f"{PAGE_ADDRESS}{ARCHIVE_FOLDER}{archive}",
-                "encodingFormat": ARCHIVE_MEDIA_TYPE,
-                "contentSize": f"{size} B",
-            }
-            for archive, size, _ in archives
-        ] + [
             {
                 "@type": "DataDownload",
                 "name": f"{version['name']} {release_number(release)} with "
@@ -481,18 +455,6 @@ def download_card(title, name, href, size, digest, code_id, subject):
         </article>"""
 
 
-def archive_card(archive, size, digest):
-    """@returns str - The card of one system archive, which Umami's events
-    name after its system.
-
-    @param archive, size, digest - One entry of what archives_in returns.
-    """
-    system = archive_system(archive)
-    title = system_name(system)
-    return download_card(title, archive, f"{ARCHIVE_FOLDER}{archive}", size, digest,
-                         f"sha256-{system}", title)
-
-
 def image_card(version, release, image, size, digest):
     """@returns str - The card of one card image, which Umami's events name
     after its system and its version of Previously.
@@ -524,12 +486,11 @@ def group(heading, cards):
       </div>"""
 
 
-def page(site, sprite, archives, cards):
+def page(site, sprite, cards):
     """The whole page.
 
     @param site - str, index.html of previous.li.
     @param sprite - str, site/icons.svg.
-    @param archives - What archives_in returns.
     @param cards - What validated_cards returns.
     @returns str, nextfiles/index.html.
     """
@@ -545,12 +506,6 @@ def page(site, sprite, archives, cards):
     wordmark = shared.required("wordmark")
     foot = shared.required("foot")
     copy_script = shared.required("script tag for site/copy.js")
-    groups = "\n\n".join(
-        group(f"{SYSTEMS[word]['group']} Versions",
-              [archive_card(*archive) for archive in archives if system_of(archive[0]) == word])
-        for word in SYSTEMS
-        if any(system_of(archive[0]) == word for archive in archives)
-    )
     card_groups = "\n\n".join(
         group(f"{version['name']} {release_number(release)}",
               [image_card(version, release, *image) for image in images])
@@ -574,25 +529,6 @@ def page(site, sprite, archives, cards):
 </header>
 
 <main id="top">
-
-  <section class="section section--sunk">
-    <div class="measure">
-      <div class="section__head">
-        <p class="section__kicker">
-          <svg class="icon" aria-hidden="true"><use href="#download-simple"></use></svg>
-          System archives
-        </p>
-        <h2>The NeXT systems Previously installs</h2>
-        <p class="section__lead">Each archive holds the disk of one system and the three
-          NeXT ROMs that start it, packed with 7-Zip. Its SHA-256 lies beside it in a file
-          of the same name ending in .sha256, which
-          <code><span class="syntax__command">shasum</span> <span class="syntax__flag">-a</span> 256 <span class="syntax__flag">-c</span></code>
-          checks the archive against.</p>
-      </div>
-
-{groups}
-    </div>
-  </section>
 
   <section class="section">
     <div class="measure">
@@ -644,7 +580,7 @@ def page(site, sprite, archives, cards):
 {head_tags}
 
 <script type="application/ld+json">
-{structured_data(archives, cards)}
+{structured_data(cards)}
 </script>
 </head>
 <body>
@@ -826,7 +762,7 @@ def import_cards(fetch=latest_release):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Build the system archive page.")
+    parser = argparse.ArgumentParser(description="Build the card image page.")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--import-archives", type=pathlib.Path, metavar="FOLDER",
                        help="verify the archives and update archives.json only")
@@ -841,17 +777,16 @@ def main(argv=None):
         import_cards()
         return
 
-    archives = validated_archives(json.loads(METADATA.read_text(encoding="utf-8")))
     cards = validated_cards(json.loads(CARDS.read_text(encoding="utf-8")))
     output = page(SITE_PAGE.read_text(encoding="utf-8"), SPRITE.read_text(encoding="utf-8"),
-                  archives, cards)
+                  cards)
     if args.check:
         if not PAGE.is_file() or PAGE.read_bytes() != output.encode("utf-8"):
             raise SystemExit("Stale nextfiles/index.html. Run python3 nextfiles/build.py.")
         return
     PAGE.write_bytes(output.encode("utf-8"))
     images = sum(len(version_images) for _, _, version_images in cards)
-    print(f"{PAGE.relative_to(ROOT)}: {len(archives)} archives, {images} card images")
+    print(f"{PAGE.relative_to(ROOT)}: {images} card images")
 
 
 if __name__ == "__main__":
