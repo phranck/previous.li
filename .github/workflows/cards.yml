@@ -1,0 +1,58 @@
+# Keeps the archive page's list of card images on the newest release of each
+# version of Previously. nextfiles/build.py --import-cards reads the list for
+# Raspberry Pi Imager that the newest release attaches, so a new release
+# reaches https://previous.li/nextfiles/ within the hour without anybody
+# copying sizes or digests.
+
+name: Card images
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+# actions: write lets the job start the Publish workflow, because the push it
+# makes with this token starts no workflow by itself.
+permissions:
+  contents: write
+  actions: write
+
+# Two runs writing cards.json at once would race on the same commit.
+concurrency:
+  group: cards-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Read the newest releases and write the page
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 nextfiles/build.py --import-cards
+          python3 nextfiles/build.py
+
+      - name: Commit the page when it changed, and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add nextfiles/cards.json nextfiles/index.html
+          if git diff --cached --quiet; then
+            echo "The card images are current."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Chore: List the card images of the newest releases"
+          git push
+          # Only main is published, so a list on another branch stays there.
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            gh workflow run publish.yml --ref main
+          fi

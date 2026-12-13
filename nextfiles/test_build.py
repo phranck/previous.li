@@ -16,6 +16,13 @@ import build
 #: Two archives with made-up content, by file name.
 ARCHIVES = {"nextstep-3.3.7z": b"three point three", "openstep-4.2.7z": b"four point two"}
 
+#: The systems each made-up release offers, out of the page's order, because
+#: the page sorts them.
+CARD_SYSTEMS = ("openstep-4.2", "nextstep-3.3", "nextstep-2.2")
+
+#: The made-up release of each version, by repository.
+RELEASES = {"phranck/previously": "v1.13.0", "phranck/previously-bm": "v0.3.0"}
+
 
 def write_archive(folder, name, content, digest=None):
     """Writes an archive and its .sha256 file into folder, with the digest of
@@ -25,15 +32,63 @@ def write_archive(folder, name, content, digest=None):
     (folder / (name + build.CHECKSUM_SUFFIX)).write_text(f"{digest}  {name}\n")
 
 
+def image_name(version, system):
+    """@returns str - The file name a version gives the image of a system,
+    such as `previously-bm-nextstep-3.3.img.xz`."""
+    return f"{version['manifest'].removesuffix('.rpi-imager-manifest')}-{system}{build.CARD_SUFFIX}"
+
+
+def image_digest(version, system):
+    """@returns str - A made-up SHA-256 of one version's image of a system."""
+    return hashlib.sha256(f"{version['folder']} {system}".encode()).hexdigest()
+
+
+def manifest(version, release, systems=CARD_SYSTEMS):
+    """@returns dict - A list for Raspberry Pi Imager as a release of version
+    attaches it, naming each image once for the Pi 4 and once for the Pi 5."""
+    return {"os_list": [
+        {
+            "url": f"{build.PAGE_ADDRESS}{build.card_path(version, release, image_name(version, system))}",
+            "image_download_size": 1000 + index,
+            "extract_sha256": image_digest(version, system),
+            "devices": [device],
+        }
+        for device in ("pi4-64bit", "pi5-64bit")
+        for index, system in enumerate(systems)
+    ]}
+
+
+def fetch_releases(version):
+    """Answers for latest_release with the made-up release of a version."""
+    release = RELEASES[version["repository"]]
+    return release, manifest(version, release)
+
+
+def card_records():
+    """@returns list - What import_cards writes for the made-up releases."""
+    return [
+        {
+            "repository": version["repository"],
+            "release": RELEASES[version["repository"]],
+            "images": [
+                {"name": name, "size": size, "sha256": digest}
+                for name, size, digest in build.images_in(version, *fetch_releases(version))
+            ],
+        }
+        for version in build.CARD_VERSIONS
+    ]
+
+
 class BuildTest(unittest.TestCase):
     def setUp(self):
         root = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.folder = root / "systems"
         self.folder.mkdir()
         self.enterContext(patch.multiple(build, ROOT=root, METADATA=root / "archives.json",
-                                         PAGE=root / "index.html"))
+                                         CARDS=root / "cards.json", PAGE=root / "index.html"))
         for name in build.ARCHIVE_NAMES:
             write_archive(self.folder, name, name.encode())
+        build.CARDS.write_text(json.dumps(card_records()))
 
     def test_builds_and_checks_without_private_archives(self):
         build.main(["--import-archives", str(self.folder)])
@@ -71,6 +126,75 @@ class BuildTest(unittest.TestCase):
                 build.validated_archives([{**records[0], field: value}, *records[1:]])
 
 
+class CardsTest(unittest.TestCase):
+    """How the card images of the newest releases reach cards.json."""
+
+    def setUp(self):
+        root = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(build, "CARDS", root / "cards.json"))
+        self.version = build.CARD_VERSIONS[1]
+
+    def test_imports_every_image_once_in_the_page_order(self):
+        build.import_cards(fetch_releases)
+        records = json.loads(build.CARDS.read_text())
+        self.assertEqual(records, card_records())
+        for version, record in zip(build.CARD_VERSIONS, records):
+            self.assertEqual(record["release"], RELEASES[version["repository"]])
+            self.assertEqual(
+                [image["name"] for image in record["images"]],
+                [image_name(version, system) for system in ("nextstep-2.2", "nextstep-3.3", "openstep-4.2")],
+            )
+            self.assertEqual(record["images"][0]["sha256"], image_digest(version, "nextstep-2.2"))
+
+    def test_failed_import_preserves_cards(self):
+        build.CARDS.write_text("original")
+
+        def outside(version):
+            release, listed = fetch_releases(version)
+            listed["os_list"][0]["url"] = "https://example.com/" + image_name(version, "nextstep-3.3")
+            return release, listed
+
+        with self.assertRaisesRegex(ValueError, "lies outside"):
+            build.import_cards(outside)
+        self.assertEqual(build.CARDS.read_text(), "original")
+
+    def test_refuses_an_image_of_another_release_or_version(self):
+        for release, folder in [("v0.2.2", "bm"), ("v0.3.0", "linux")]:
+            listed = manifest({**self.version, "folder": folder}, release)
+            with self.subTest(release=release, folder=folder), self.assertRaisesRegex(ValueError, "lies outside"):
+                build.images_in(self.version, "v0.3.0", listed)
+
+    def test_refuses_one_image_with_two_digests(self):
+        listed = manifest(self.version, "v0.3.0")
+        listed["os_list"][0]["extract_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "two sizes or digests"):
+            build.images_in(self.version, "v0.3.0", listed)
+
+    def test_refuses_a_release_without_images_or_with_an_unknown_system(self):
+        with self.assertRaisesRegex(ValueError, "lists no card image"):
+            build.images_in(self.version, "v0.3.0", manifest(self.version, "v0.3.0", ()))
+        with self.assertRaisesRegex(ValueError, "no system"):
+            build.images_in(self.version, "v0.3.0", manifest(self.version, "v0.3.0", ("rhapsody-5.1",)))
+
+    def test_rejects_invalid_cards(self):
+        records = card_records()
+        image = records[0]["images"][0]
+        for change in [
+            {"repository": "phranck/elsewhere"},
+            {"release": "latest"},
+            {"images": []},
+            {"images": [image, image]},
+            {"images": [{**image, "size": True}]},
+            {"images": [{**image, "sha256": "bad"}]},
+            {"images": [{**image, "name": "../" + image["name"]}]},
+            {"extra": "private"},
+        ]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                build.validated_cards([{**records[0], **change}, *records[1:]])
+        with self.assertRaises(ValueError):
+            build.validated_cards(records[:1])
+
+
 class PageTest(unittest.TestCase):
     """The page written from a folder of archives and the real index.html."""
 
@@ -80,8 +204,10 @@ class PageTest(unittest.TestCase):
         self.folder = pathlib.Path(directory.name)
         for name, content in ARCHIVES.items():
             write_archive(self.folder, name, content)
+        self.cards = build.validated_cards(card_records())
         self.page = build.page(
-            build.SITE_PAGE.read_text(), build.SPRITE.read_text(), build.archives_in(self.folder)
+            build.SITE_PAGE.read_text(), build.SPRITE.read_text(), build.archives_in(self.folder),
+            self.cards,
         )
 
     def test_shared_markup_survives_attribute_reordering(self):
@@ -101,7 +227,7 @@ class PageTest(unittest.TestCase):
         <script data-website-id="home" src="https://umami.example/script.js" defer></script>
         """
         sprite = build.SPRITE.read_text().replace('<symbol id="github"', '<symbol x="0" id="github"')
-        result = build.page(site, sprite, build.archives_in(self.folder))
+        result = build.page(site, sprite, build.archives_in(self.folder), self.cards)
         for fragment in [
             '<meta content="dark" name="color-scheme">',
             '<meta content="en_US" property="og:locale">',
@@ -124,6 +250,23 @@ class PageTest(unittest.TestCase):
             self.assertIn(f'href="{build.ARCHIVE_FOLDER}{name}" download', self.page)
         self.assertIn("NEXTSTEP 3.3", self.page)
         self.assertIn("OPENSTEP 4.2", self.page)
+
+    def test_lists_the_card_images_of_each_version_under_its_release(self):
+        headings = [self.page.index(f"{version['name']} {RELEASES[version['repository']].removeprefix('v')}\n        </h3>")
+                    for version in build.CARD_VERSIONS]
+        self.assertLess(self.page.index("The cards Raspberry Pi Imager writes"), headings[0])
+        self.assertLess(headings[0], headings[1])
+        for version, start, end in zip(build.CARD_VERSIONS, headings, [*headings[1:], len(self.page)]):
+            release = RELEASES[version["repository"]]
+            section = self.page[start:end]
+            for system in CARD_SYSTEMS:
+                name = image_name(version, system)
+                with self.subTest(name=name):
+                    self.assertIn(f'href="cards/{version["folder"]}/{release}/{name}" download', section)
+                    self.assertIn(f'title="{image_digest(version, system)}"', section)
+                    self.assertIn(f'data-copy="sha256-{version["folder"]}-{system}"', section)
+            self.assertIn(f'data-umami-event="Download NEXTSTEP 3.3 card of {version["name"]}"', section)
+            self.assertLess(section.index("NeXTStep 2.2\n"), section.index("OPENSTEP 4.2\n"))
 
     def test_every_icon_is_in_the_page(self):
         defined = set(re.findall(r'<symbol id="([\w-]+)"', self.page))
@@ -149,7 +292,9 @@ class PageTest(unittest.TestCase):
         self.assertEqual(data["@type"], "Dataset")
         self.assertEqual(
             [download["contentUrl"] for download in data["distribution"]],
-            [f"{build.PAGE_ADDRESS}{build.ARCHIVE_FOLDER}{name}" for name in sorted(ARCHIVES)],
+            [f"{build.PAGE_ADDRESS}{build.ARCHIVE_FOLDER}{name}" for name in sorted(ARCHIVES)]
+            + [f"{build.PAGE_ADDRESS}{build.card_path(version, release, name)}"
+               for version, release, images in self.cards for name, _, _ in images],
         )
 
     def test_counts_its_visits_under_its_own_host(self):
@@ -170,15 +315,20 @@ class SystemNameTest(unittest.TestCase):
 
     def test_follows_the_spelling_of_each_version(self):
         names = {
-            "nextstep-2.2.7z": "NeXTStep 2.2",
-            "nextstep-3.0.7z": "NeXTStep 3.0",
-            "nextstep-3.2.7z": "NeXTSTEP 3.2",
-            "nextstep-3.3.7z": "NEXTSTEP 3.3",
-            "openstep-4.0.7z": "OPENSTEP 4.0",
-            "openstep-4.2.7z": "OPENSTEP 4.2",
+            "nextstep-2.2": "NeXTStep 2.2",
+            "nextstep-3.0": "NeXTStep 3.0",
+            "nextstep-3.2": "NeXTSTEP 3.2",
+            "nextstep-3.3": "NEXTSTEP 3.3",
+            "openstep-4.0": "OPENSTEP 4.0",
+            "openstep-4.2": "OPENSTEP 4.2",
         }
-        for archive, name in names.items():
-            self.assertEqual(build.system_name(archive), name)
+        for system, name in names.items():
+            self.assertEqual(build.system_name(system), name)
+
+    def test_reads_the_system_from_archives_and_card_images(self):
+        self.assertEqual(build.archive_system("nextstep-3.3.7z"), "nextstep-3.3")
+        self.assertEqual(build.card_system("previously-bm-openstep-4.2.img.xz"), "openstep-4.2")
+        self.assertEqual(build.card_system("previously-nextstep-2.2.img.xz"), "nextstep-2.2")
 
 
 class ArchivesTest(unittest.TestCase):
