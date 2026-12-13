@@ -1,0 +1,74 @@
+[
+  {
+    "repository": "phranck/previously",
+    "release": "v1.13.0",
+    "images": [
+      {
+        "name": "previously-nextstep-2.2.img.xz",
+        "size": 763415564,
+        "sha256": "2693926c723285bb837e8285eb77cc2df084a5261a6c3087e7a154f65712753c"
+      },
+      {
+        "name": "previously-nextstep-3.0.img.xz",
+        "size": 771357992,
+        "sha256": "77804b7e9172858733ba8e3655bd67af855a698b77eb99fadf101c4a82d5ab94"
+      },
+      {
+        "name": "previously-nextstep-3.2.img.xz",
+        "size": 805459712,
+        "sha256": "c081230713d8c3bab063c543ebac4b00f42f901d75615dc2f90a9fb61fe0065c"
+      },
+      {
+        "name": "previously-nextstep-3.3.img.xz",
+        "size": 818693656,
+        "sha256": "48d69b7bda8c81793c78c072dd619624ca0d5b250dd2ada8529626c25523ca86"
+      },
+      {
+        "name": "previously-openstep-4.0.img.xz",
+        "size": 825377780,
+        "sha256": "205c876f6e417c4e53898864d3306b3c64837175e676f39536202202e6fd85fc"
+      },
+      {
+        "name": "previously-openstep-4.2.img.xz",
+        "size": 817235340,
+        "sha256": "3d0cc2a709195eb879b3bd55689b7e547ab09408cc675dcc144a5151d0b257b4"
+      }
+    ]
+  },
+  {
+    "repository": "phranck/previously-bm",
+    "release": "v0.3.0",
+    "images": [
+      {
+        "name": "previously-bm-nextstep-2.2.img.xz",
+        "size": 28893736,
+        "sha256": "52aef81adf0ceee262aff300a35b5f7da966b71b3301a7f08a4f9576baa81ca8"
+      },
+      {
+        "name": "previously-bm-nextstep-3.0.img.xz",
+        "size": 30829964,
+        "sha256": "dfb4a499c88eed69113593ec022f0a1f88c956ab94587e9c3608bcf8c2b9b632"
+      },
+      {
+        "name": "previously-bm-nextstep-3.2.img.xz",
+        "size": 44495120,
+        "sha256": "398abf0399a5b986f1b9d7b894b9497cbe22584cd43d77b501e06e1a93f043c0"
+      },
+      {
+        "name": "previously-bm-nextstep-3.3.img.xz",
+        "size": 72954440,
+        "sha256": "6d3c90e88f2041da94255bce2f12a796e346b21ec20ca3e9ebf9dcb8acef7006"
+      },
+      {
+        "name": "previously-bm-openstep-4.0.img.xz",
+        "size": 80685912,
+        "sha256": "c6b1d5d4ba3a4b2de826416faad8b450aea617dd2e32727a9d457c2c0466d5c7"
+      },
+      {
+        "name": "previously-bm-openstep-4.2.img.xz",
+        "size": 81510656,
+        "sha256": "b3d675275c3dd8979195e62a4b119a7c2151e8172249ff95d25789f087322857"
+      }
+    ]
+  }
+]

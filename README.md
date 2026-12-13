@@ -90,11 +90,19 @@ The copy holds the suite `wmlive-trixie` with its signed files and its arm64 ind
 
 `mirror/copy_wmlive.py` makes the copy. It checks the signature against the archive's key in `mirror/wmlive.rumbero.org.asc` and refuses any other key. It checks every file against the SHA-256 in the index, and it writes nothing unless everything checks out. The workflow `Mirror Window Maker Live` runs it every six hours and commits what changed.
 
-## The page of system archives
+## The page of system archives and card images
 
 `https://previous.li/nextfiles/systems/` holds the NeXTSTEP and OPENSTEP archives Previously installs, each `<name>.7z` with its `<name>.7z.sha256` beside it. They are uploaded by hand into `website/nextfiles/systems/` and are not in the repository. The page at `https://previous.li/nextfiles/` lists every archive with its size and SHA-256, and downloads each one on its own.
 
-Run `python3 nextfiles/build.py` to regenerate the page from `nextfiles/archives.json`. Run `python3 nextfiles/build.py --check` to compare it without writing. Neither command needs the archives.
+`https://previous.li/nextfiles/cards/<linux|bm>/v<version>/` holds the card images of each version of Previously, one per system, which the releases of [phranck/previously](https://github.com/phranck/previously) and [phranck/previously-bm](https://github.com/phranck/previously-bm) upload. The page lists those of the newest release of each version with their size and the SHA-256 of the unpacked image. It takes them from the list for Raspberry Pi Imager that the release attaches on GitHub, so nobody copies a value.
+
+```bash
+python3 nextfiles/build.py --import-cards
+```
+
+That command asks GitHub for the newest releases and writes `nextfiles/cards.json`. It refuses an image that lies outside its release's folder. The workflow `Card images` runs it every hour, commits the page when it changed, and starts `Publish`.
+
+Run `python3 nextfiles/build.py` to regenerate the page from `nextfiles/archives.json` and `nextfiles/cards.json`. Run `python3 nextfiles/build.py --check` to compare it without writing. Neither command needs the archives, the images or the network.
 
 When replacing archives, import the complete set first. The importer checks all six files against their SHA-256 sidecars before writing only names, byte counts and hashes. Commit the metadata and generated page together.
 
