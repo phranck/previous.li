@@ -128,7 +128,7 @@ VERSIONS = (
     Version(key="linux", repository="phranck/previously", product="Previously",
             picture="workspace-linux.png", name="Previously for Raspberry Pi OS"),
     Version(key="bm", repository="phranck/previously-bm", product="Previously BM",
-            picture="workspace-bm.png", name="Previously on bare metal"),
+            picture="workspace-bm.png", name="Previously BM"),
 )
 
 

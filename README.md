@@ -13,7 +13,7 @@
 
 # previous.li
 
-The website for Previously, a Raspberry Pi that boots directly into NeXTSTEP. It offers both versions: [Previously for Raspberry Pi OS](https://github.com/phranck/previously) and [Previously on bare metal](https://github.com/phranck/previously-bm). What each one is and how to install it is explained there.
+The website for Previously, a Raspberry Pi that boots directly into NeXTSTEP. It offers both versions: [Previously for Raspberry Pi OS](https://github.com/phranck/previously) and [Previously BM](https://github.com/phranck/previously-bm). What each one is and how to install it is explained there.
 
 There is no build step. Open `index.html` and it is the page.
 
@@ -46,7 +46,7 @@ To update the drawings, review the source and license at a specific commit, copy
 
 ## The pictures of the admin
 
-The page shows a picture of the web admin for each version, `site/shots/workspace-linux.png` and `site/shots/workspace-bm.png`, and the install tab picked decides which. Each picture's `<img>` in `index.html` says in `data-release` which release it shows.
+The page shows a picture of the Web Admin for each version, `site/shots/workspace-linux.png` and `site/shots/workspace-bm.png`, and the install tab picked decides which. Each picture's `<img>` in `index.html` says in `data-release` which release it shows.
 
 `site/refresh_shots.py` keeps them current, and no Raspberry Pi takes part. It asks GitHub for the newest release of [previously](https://github.com/phranck/previously) and [previously-bm](https://github.com/phranck/previously-bm). For a picture that shows an older release, it fetches the commit of [previously-admin](https://github.com/phranck/previously-admin) that the release pins as its submodule. That commit holds the built `web/` folder a backend serves. `site/admin_replay.py` serves that folder on the loopback address and answers every question of the interface from the version's recording in `recordings/`. `/api/pi` names the release being pictured. `site/shot.py` takes the picture in WebKit without a window, at 1120 by 832 points and two device pixels to the point. The run compresses it with Oxipng, writes `data-release`, runs `site/stamp.py`, and commits and pushes to main, which publishes the site.
 

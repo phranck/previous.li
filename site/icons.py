@@ -33,7 +33,7 @@ PHOSPHOR = {
     "sliders-horizontal": "the admin tool, which configures the machine",
     "arrow-counter-clockwise": "a step that fails puts back what it changed",
     "clock-counter-clockwise": "a copy of a disk, to go back to",
-    "terminal-window": "the tab of Previously on bare metal",
+    "terminal-window": "the tab of Previously BM",
     "download-simple": "the install section, and each download",
     "shield-check": "what Previously does to the Pi, read before writing the card",
     "key": "the password, and the one program that runs as root",

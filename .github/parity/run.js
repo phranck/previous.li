@@ -241,7 +241,7 @@ async function releases() {
   const date = new Date("2026-03-10T12:00:00Z").toLocaleDateString("en-GB", {
     day: "numeric", month: "short", year: "numeric",
   });
-  const expected = ["Previously 1.2.3 · 13 MB · " + date, "Previously on bare metal 1.2.3 · " + date];
+  const expected = ["Previously 1.2.3 · 13 MB · " + date, "Previously BM 1.2.3 · " + date];
   for (const mode of ["ok", "offline", "http", "json", "missing", "date"]) {
     const first = mode === "ok" ? 0 : 1;
     const hash = first ? "#install-bm" : "#install-os";

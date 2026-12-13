@@ -93,7 +93,7 @@ CARD_VERSIONS = (
     },
     {
         "repository": "phranck/previously-bm",
-        "name": "Previously on bare metal",
+        "name": "Previously BM",
         "folder": "bm",
         "manifest": "previously-bm.rpi-imager-manifest",
     },
