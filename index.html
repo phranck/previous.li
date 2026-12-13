@@ -36,7 +36,7 @@
 
 <link rel="preload" href="site/fonts/barlow-400-latin.woff2?v=b0a8ad37" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="site/fonts/bitcount-grid-single-variable-latin.woff2?v=04cd4c4a" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/site.css?v=9de20370">
+<link rel="stylesheet" href="site/site.css?v=b6d83888">
 <link rel="stylesheet" href="site/motion.css?v=0d424087">
 
 <script type="application/ld+json">
@@ -478,62 +478,115 @@
           Before you write it
         </p>
         <h2>What Previously does to your Pi, and how it comes off again</h2>
-        <p class="section__lead">This is about Previously for Raspberry Pi OS. On bare
-          metal there is nothing to install and nothing to take off, because the card
-          Raspberry Pi Imager writes is all of it.</p>
+        <p class="section__lead">Previously for Raspberry Pi OS installs into the system
+          and can be taken out of it again. On bare metal the card is all there is.</p>
       </div>
 
-      <div class="cards cards--pairs">
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#shield-check"></use></svg>
-            Read it first
-          </h3>
-          <p class="card__text">The image is Raspberry Pi OS Lite with the admin tool on it
-            as a Debian package. The tool's helper, <code><span class="syntax__path">setup.py</span></code> in
-            phranck/previously, set up everything else, and it is one file to read.</p>
-        </article>
+      <div class="version" data-for-version="install-os">
+        <h3 class="version__head">Previously for Raspberry Pi OS</h3>
+        <div class="cards cards--pairs">
+          <article class="card">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#shield-check"></use></svg>
+              Read it first
+            </h4>
+            <p class="card__text">The image is Raspberry Pi OS Lite with the admin tool on
+              it as a Debian package. The package's install script and the tool's helper,
+              <code><span class="syntax__path">setup.py</span></code>, set up everything else, and both are in
+              phranck/previously to read. SSH takes a password as well as a key, because the
+              admin's Terminal signs in through it.</p>
+          </article>
 
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#key"></use></svg>
-            What runs as root
-          </h3>
-          <p class="card__text">The admin runs as your user on port 8810, plain HTTP, for
-            your home network only; reading is open, every change needs the password. Only
-            the helper runs as root, and all the admin hands it is a short request of names
-            it looks up in its own tables, never a path or a command.</p>
-        </article>
+          <article class="card">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#key"></use></svg>
+              What runs as root
+            </h4>
+            <p class="card__text">The admin runs as your user on port 8810, plain HTTP, for
+              your home network only. Reading is open, and a change needs the password the
+              first browser to arrive chooses. What needs root runs in units of its own, and
+              the helper takes only a short request of names it looks up in its own tables,
+              never a path or a command.</p>
+          </article>
 
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#arrow-counter-clockwise"></use></svg>
-            A step that fails puts itself back
-          </h3>
-          <p class="card__text">Each step records how to undo itself, and a failure
-            reverses what was done. The Installer window says which step stopped and why,
-            and Install starts it again.</p>
-        </article>
+          <article class="card">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#arrow-counter-clockwise"></use></svg>
+              A step that fails puts itself back
+            </h4>
+            <p class="card__text">Each step of an installation or a download records how to
+              undo itself, and a failure reverses what was done. An update or Remove that
+              stops is started again instead. The Installer window says which step stopped
+              and why.</p>
+          </article>
 
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#arrows-clockwise"></use></svg>
-            Safe to run again
-          </h3>
-          <p class="card__text">A job in the Installer window skips every step whose work is
-            done, so it can run again. Updates come from the admin: the Info window updates
-            the tool, the Installer window the emulator.</p>
-        </article>
+          <article class="card">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#arrows-clockwise"></use></svg>
+              Safe to run again
+            </h4>
+            <p class="card__text">A job in the Installer window skips every step whose work
+              is done, so it can run again. Updates come from the admin: the Info window
+              updates the tool, the Installer window the emulator.</p>
+          </article>
 
-        <article class="card">
-          <h3 class="card__title">
-            <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#trash-simple"></use></svg>
-            Taking it off again
-          </h3>
-          <p class="card__text">Remove in the Installer window gives the console and the
-            boot back and removes the emulator; the disks and your configurations stay.
-            <code><span class="syntax__command">sudo</span> <span class="syntax__command">apt</span> purge previously</code> removes the admin tool.</p>
-        </article>
+          <article class="card">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#trash-simple"></use></svg>
+              Taking it off again
+            </h4>
+            <p class="card__text">Remove in the Installer window gives the console and the
+              boot back and removes the emulator; the disks and your configurations stay.
+              <code><span class="syntax__command">sudo</span> <span class="syntax__command">apt</span> purge previously</code> removes the admin tool.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="version" data-for-version="install-bm">
+        <h3 class="version__head">Previously on bare metal</h3>
+        <div class="cards cards--pairs">
+          <article class="card">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#shield-check"></use></svg>
+              The card is all of it
+            </h4>
+            <p class="card__text">Previously is a kernel the Pi starts straight from the
+              card, with no operating system under it. Its settings, the ROMs and the
+              system's disk lie beside it as files. There is nothing to install.</p>
+          </article>
+
+          <article class="card">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#key"></use></svg>
+              What listens on your network
+            </h4>
+            <p class="card__text">The Web Admin answers on port 8810, plain HTTP, for your
+              home network only. It takes its password only together with a code of eight
+              digits from the Pi's screen. What the board measures is open to read, and
+              everything else needs the password.</p>
+          </article>
+
+          <article class="card">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#arrows-clockwise"></use></svg>
+              Updates only when you ask
+            </h4>
+            <p class="card__text">The Web Admin asks GitHub for a new release, once an hour
+              at most, and installs one only when you click. An update replaces the kernel
+              alone, after checking the release's signature. Your settings, ROMs and disks
+              stay.</p>
+          </article>
+
+          <article class="card">
+            <h4 class="card__title">
+              <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=743b927a#trash-simple"></use></svg>
+              Taking it off again
+            </h4>
+            <p class="card__text">Write anything else onto the card, and Previously is gone.
+              Your disks, ROMs and settings are files on it, so copy them to a computer
+              first if you want to keep them.</p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -954,7 +1007,7 @@
 </footer>
 
 <script src="site/copy.js?v=0f6672db"></script>
-<script src="site/site.js?v=31b028e9"></script>
+<script src="site/site.js?v=f792691b"></script>
 
 <script defer src="https://umami.layered.work/script.js" data-website-id="490691ab-30ee-4131-87d3-ca58d8da2d5a" data-domains="previous.li"></script>
 </body>
