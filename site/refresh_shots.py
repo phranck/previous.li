@@ -41,6 +41,8 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 
+from shot import NETCAT, relayed
+
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
 PAGE = ROOT / "index.html"
@@ -200,6 +202,9 @@ def newest_release(version):
 def answering_address(candidates, seconds=CONNECT_SECONDS):
     """The first of a Pi's addresses that takes a connection.
 
+    Each is tried with NETCAT, which reaches the local network from the
+    job's launchd daemon, where this Python does not.
+
     Args:
         candidates: What socket.getaddrinfo answers for the Pi and its port.
         seconds: How long each address may take to take the connection.
@@ -208,14 +213,13 @@ def answering_address(candidates, seconds=CONNECT_SECONDS):
         The address and an empty list, or None and why each address failed.
     """
     reasons = []
-    for family, kind, protocol, _, place in candidates:
-        try:
-            with socket.socket(family, kind, protocol) as probe:
-                probe.settimeout(seconds)
-                probe.connect(place)
-            return place[0], []
-        except OSError as error:
-            reasons.append(f"{place[0]}: {error}")
+    for *_, place in candidates:
+        address, port = place[0], place[1]
+        tried = subprocess.run([NETCAT, "-z", "-G", str(seconds), address, str(port)],
+                               capture_output=True, text=True, check=False)
+        if tried.returncode == 0:
+            return address, []
+        reasons.append(f"{address}: {tried.stderr.strip() or 'no connection'}")
     return None, reasons
 
 
@@ -285,7 +289,8 @@ def pi_ready(version, url, newest, password):
 
     Args:
         version: The version.
-        url: Where its test Pi's admin answers, as admin() gives it.
+        url: Where its test Pi's admin answers, through shot.py's relay on the
+            loopback address, which reaches the Pi where this Python does not.
         newest: Its newest release.
         password: The test Pis' admin password, or None.
 
@@ -365,7 +370,7 @@ def main():
                   f"so {version.name} waits for the next run")
             continue
         password = admin_password()
-        if not pi_ready(version, url, newest, password):
+        if not pi_ready(version, relayed(url), newest, password):
             continue
 
         (SHOTS / version.picture).write_bytes(shot(version, url, password).read_bytes())
