@@ -203,7 +203,7 @@ def answering_address(candidates, seconds=CONNECT_SECONDS):
     """The first of a Pi's addresses that takes a connection.
 
     Each is tried with NETCAT, which reaches the local network from the
-    job's launchd daemon, where this Python does not.
+    job's launchd daemon, where this Python does not (shot.NETCAT says when).
 
     Args:
         candidates: What socket.getaddrinfo answers for the Pi and its port.
