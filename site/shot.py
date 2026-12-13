@@ -372,7 +372,8 @@ RELAY_CHUNK_BYTES = 65536
 
 #: The program that opens each of the relay's connections to the admin:
 #: macOS's own netcat, which reaches the local network from the shot job's
-#: launchd daemon, where this Python does not (README.md says more).
+#: launchd daemon, where this Python does not, as long as this Python is
+#: macOS's own /usr/bin/python3 (README.md says more).
 NETCAT = "/usr/bin/nc"
 
 
