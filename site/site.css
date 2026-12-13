@@ -25,9 +25,9 @@
    of the source:
 
      Where it lives     index.html sits in the repository root rather than in a
-                        folder, because the line it carries fetches install.sh
-                        from the same host and that script belongs beside the
-                        repository it installs from. `.nojekyll` next to it
+                        folder, beside install.sh and install-bm.sh, which the
+                        READMEs of both versions fetch from this host by one
+                        line in a terminal. `.nojekyll` next to it
                         keeps Pages from building anything and hands every file
                         over untouched, which a shell script has to be.
      One scheme         `color-scheme: dark` and a single theme colour, because
