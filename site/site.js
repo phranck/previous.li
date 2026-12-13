@@ -172,9 +172,12 @@ function pageMotion() {
    The versions are the tabs of a folder whose panel holds their install
    blocks. Without the script each tab links to its block, and the panel holds
    both, one under the other. The script makes them tabs and hides the block
-   that is not picked, so the page shows one way of installing at a time. The
-   answers further down follow the tabs: those for the version picked show,
-   with those for both, and those for the other version are hidden.
+   that is not picked, so the page shows one way of installing at a time. What
+   holds for one version only further down follows the tabs: the admin's
+   picture, the words of its caption that name the version, and the answers.
+   That of the version picked shows, with what holds for both, and that of the
+   other version is hidden. Without the script the page shows the first
+   version's picture and every answer.
 
    Each block's id is also the address that picks it, such as #install-bm, so
    a link elsewhere on the page or from another site opens the folder with
@@ -204,18 +207,22 @@ const TAB_MOVES = {
   End: (index, count) => count - 1,
 };
 
-/** The groups of answers that hold for one version only, each naming its version's install block. */
-const versionAnswers = [...document.querySelectorAll("[data-answers-for]")];
+/**
+ * What holds for one version only, each naming its version's install block:
+ * the admin's picture and the words of its caption that name the version, and
+ * the groups of answers.
+ */
+const versionOnly = [...document.querySelectorAll("[data-for-version]")];
 
 /**
- * The version a group of answers belongs to, for an element inside one.
+ * The version a part of the page belongs to, for an element inside one.
  *
  * @param {Element | null} element Any element of the page, or none.
  * @returns {object | undefined} The version, or none where the element holds for both or lies elsewhere.
  */
 function versionHolding(element) {
-  const group = element?.closest("[data-answers-for]");
-  return versions.find((version) => version.block.id === group?.dataset.answersFor);
+  const part = element?.closest("[data-for-version]");
+  return versions.find((version) => version.block.id === part?.dataset.forVersion);
 }
 
 /** Whether somebody asked for less motion, which makes a switch instant. */
@@ -266,8 +273,8 @@ function showVersion(picked, crossFade) {
     version.tab.setAttribute("aria-selected", String(isPicked));
     version.tab.tabIndex = isPicked ? 0 : -1;
   }
-  for (const group of versionAnswers) {
-    group.hidden = group.dataset.answersFor !== picked.block.id;
+  for (const part of versionOnly) {
+    part.hidden = part.dataset.forVersion !== picked.block.id;
   }
   if (!crossFade || !leaving || leaving === picked || lessMotion.matches) {
     endSwitch(picked);
@@ -392,9 +399,11 @@ window.addEventListener("hashchange", () => {
 });
 
 /* The page opens with the version its address names, and otherwise with the
-   first, and the answers follow the version from then on. */
+   first, and the answers follow the version from then on. The groups of
+   answers are the parts that are a .version, and their list is what
+   site.css reads as following the version. */
 const opening = placeAt(location.hash);
-document.querySelector("[data-answers-for]").parentElement.toggleAttribute("data-follows-version", true);
+document.querySelector(".version[data-for-version]").parentElement.toggleAttribute("data-follows-version", true);
 showVersion(opening.version ?? versions[0], false);
 new ResizeObserver(keepTabsInView).observe(versionList);
 if (opening.version) {
