@@ -33,12 +33,15 @@ import json
 import os
 import pathlib
 import re
+import socket
 import subprocess
 import sys
 import tempfile
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+
+from shot import NETCAT, relayed
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -60,6 +63,12 @@ ADMIN_PORT = 8810
 
 #: How long a question to GitHub or to a Pi may take, in seconds.
 ASK_SECONDS = 20
+
+#: How long a connection to one of a Pi's addresses may take to open before
+#: the next address is tried, in seconds. A router names a Pi with IPv6
+#: addresses it no longer has as well, and each takes seven seconds to fail on
+#: the MacServer, so every connection by name would wait for them first.
+CONNECT_SECONDS = 3
 
 #: The digits a release starts with, such as 1.12.6 in 1.12.6+8.gfbec0b2,
 #: which is how the admin of Previously for Raspberry Pi OS names a build.
@@ -190,9 +199,48 @@ def newest_release(version):
     return release_of(answer.get("tag_name")) if answer else None
 
 
+def answering_address(candidates, seconds=CONNECT_SECONDS):
+    """The first of a Pi's addresses that takes a connection.
+
+    Each is tried with NETCAT, which reaches the local network from the
+    job's launchd daemon, where this Python does not.
+
+    Args:
+        candidates: What socket.getaddrinfo answers for the Pi and its port.
+        seconds: How long each address may take to take the connection.
+
+    Returns:
+        The address and an empty list, or None and why each address failed.
+    """
+    reasons = []
+    for *_, place in candidates:
+        address, port = place[0], place[1]
+        tried = subprocess.run([NETCAT, "-z", "-G", str(seconds), address, str(port)],
+                               capture_output=True, text=True, check=False)
+        if tried.returncode == 0:
+            return address, []
+        reasons.append(f"{address}: {tried.stderr.strip() or 'no connection'}")
+    return None, reasons
+
+
 def admin(version):
-    """Where a version's test Pi answers, ending in a slash."""
-    return f"http://{version.host}:{ADMIN_PORT}/"
+    """Where a version's test Pi answers, by the address of it that takes a
+    connection, so neither a question nor the browser's relay waits for an
+    address the router names but the Pi no longer has.
+
+    Returns:
+        The admin's address ending in a slash, and an empty list; or None and
+        why the Pi could not be reached.
+    """
+    try:
+        candidates = socket.getaddrinfo(version.host, ADMIN_PORT, type=socket.SOCK_STREAM)
+    except OSError as error:
+        return None, [f"{version.host}: {error}"]
+    address, reasons = answering_address(candidates)
+    if address is None:
+        return None, reasons
+    host = f"[{address}]" if ":" in address else address
+    return f"http://{host}:{ADMIN_PORT}/", []
 
 
 def admin_password():
@@ -209,8 +257,12 @@ def admin_password():
         return None
 
 
-def session_cookie(version, password):
+def session_cookie(url, password):
     """Signs in to a Pi's admin and returns the cookie it answers with.
+
+    Args:
+        url: Where the Pi's admin answers, as admin() gives it.
+        password: The test Pis' admin password, or None.
 
     Returns:
         The cookie as a Cookie header holds it, or None where the admin keeps
@@ -218,7 +270,7 @@ def session_cookie(version, password):
     """
     if not password:
         return None
-    url = admin(version) + "api/session"
+    url = url + "api/session"
     request = urllib.request.Request(url, method="POST",
                                      data=json.dumps({"password": password}).encode(),
                                      headers={"Content-Type": "application/json",
@@ -231,16 +283,23 @@ def session_cookie(version, password):
     return "; ".join(cookie.split(";", 1)[0] for cookie in cookies) or None
 
 
-def pi_ready(version, newest, password):
+def pi_ready(version, url, newest, password):
     """Whether a version's test Pi runs its newest release, after asking it
     to update where it runs an older one.
+
+    Args:
+        version: The version.
+        url: Where its test Pi's admin answers, through shot.py's relay on the
+            loopback address, which reaches the Pi where this Python does not.
+        newest: Its newest release.
+        password: The test Pis' admin password, or None.
 
     Returns:
         True where the Pi runs the newest release. False where it does not
         answer, runs the other version or another release, or was just asked
         to update, which the next run looks at again.
     """
-    reading = asked(admin(version) + "api/pi")
+    reading = asked(url + "api/pi")
     if reading is None:
         print(f"{version.host} does not answer, so {version.name} waits for the next run")
         return False
@@ -252,8 +311,8 @@ def pi_ready(version, newest, password):
     if running == newest:
         return True
     if running and running < newest:
-        answer = asked(admin(version) + "api/update", method="POST",
-                       cookie=session_cookie(version, password))
+        answer = asked(url + "api/update", method="POST",
+                       cookie=session_cookie(url, password))
         print(f"{version.host} runs {spelled(running)} and was asked to update to "
               f"{spelled(newest)}: {answer}")
         return False
@@ -262,8 +321,13 @@ def pi_ready(version, newest, password):
     return False
 
 
-def shot(version, password):
+def shot(version, url, password):
     """Takes a version's picture with site/shot.py and compresses it.
+
+    Args:
+        version: The version.
+        url: Where its test Pi's admin answers, as admin() gives it.
+        password: The test Pis' admin password, or None.
 
     Returns:
         The path of the new picture in a temporary folder.
@@ -272,7 +336,7 @@ def shot(version, password):
     environment = dict(os.environ)
     if password:
         environment[PASSWORD_VARIABLE] = password
-    subprocess.run([sys.executable, str(HERE / "shot.py"), "shoot", admin(version),
+    subprocess.run([sys.executable, str(HERE / "shot.py"), "shoot", url,
                     str(destination)], env=environment, check=True)
     subprocess.run(["oxipng", "-o", "4", "--strip", "safe", str(destination)], check=True)
     return destination
@@ -300,11 +364,16 @@ def main():
         if not version.host:
             print(f"{version.host_variable} names no Pi, so {version.name} is left as it is")
             continue
+        url, reasons = admin(version)
+        if url is None:
+            print(f"{version.host} does not answer ({'; '.join(reasons)}), "
+                  f"so {version.name} waits for the next run")
+            continue
         password = admin_password()
-        if not pi_ready(version, newest, password):
+        if not pi_ready(version, relayed(url), newest, password):
             continue
 
-        (SHOTS / version.picture).write_bytes(shot(version, password).read_bytes())
+        (SHOTS / version.picture).write_bytes(shot(version, url, password).read_bytes())
         PAGE.write_text(with_release(PAGE.read_text(), version, newest))
         subprocess.run([sys.executable, str(HERE / "stamp.py")], check=True)
         print(f"{version.picture} shows {version.name} {spelled(newest)}")

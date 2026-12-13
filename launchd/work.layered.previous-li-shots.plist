@@ -4,10 +4,10 @@
      job's own clone of previous.li in ~/previous-li-shots, which README.md
      says how to set up. A run that finds every picture current asks GitHub
      two questions and ends. It is a daemon in /Library/LaunchDaemons that
-     runs as phranck rather than an agent, because macOS keeps a launchd
-     agent off the local network where the test Pis are and lets a launchd
-     daemon reach it (Apple's TN3179). HOME is set, because a daemon starts
-     without it and the job reads the password file under it. -->
+     runs as phranck. macOS keeps its Python off the local network where the
+     test Pis are, so every connection to a Pi goes through /usr/bin/nc,
+     which reaches them (README.md says more). HOME is set, because a daemon
+     starts without it and the job reads the password file under it. -->
 <plist version="1.0">
 <dict>
   <key>Label</key>

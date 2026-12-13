@@ -370,6 +370,11 @@ def thing_named(name):
 #: How many bytes the relay moves at a time between the browser and the admin.
 RELAY_CHUNK_BYTES = 65536
 
+#: The program that opens each of the relay's connections to the admin:
+#: macOS's own netcat, which reaches the local network from the shot job's
+#: launchd daemon, where this Python does not (README.md says more).
+NETCAT = "/usr/bin/nc"
+
 
 async def piped(reader, writer):
     """Copies one direction of a connection until it ends, then closes it."""
@@ -386,6 +391,9 @@ async def piped(reader, writer):
 async def relay(host, port, ready):
     """Serves a port on the loopback address that leads to host and port.
 
+    Each connection to it is carried to the admin by a NETCAT of its own,
+    which ends when either side closes.
+
     Args:
         host: The admin's host.
         port: The admin's port.
@@ -393,12 +401,19 @@ async def relay(host, port, ready):
     """
     async def connected(browser_reader, browser_writer):
         try:
-            admin_reader, admin_writer = await asyncio.open_connection(host, port)
+            netcat = await asyncio.create_subprocess_exec(
+                NETCAT, host, str(port), stdin=asyncio.subprocess.PIPE,
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
         except OSError:
             browser_writer.close()
             return
-        await asyncio.gather(piped(browser_reader, admin_writer),
-                             piped(admin_reader, browser_writer))
+        sending = asyncio.ensure_future(piped(browser_reader, netcat.stdin))
+        receiving = asyncio.ensure_future(piped(netcat.stdout, browser_writer))
+        await asyncio.wait({sending, receiving}, return_when=asyncio.FIRST_COMPLETED)
+        if netcat.returncode is None:
+            with contextlib.suppress(ProcessLookupError):
+                netcat.kill()
+        await asyncio.gather(sending, receiving, netcat.wait())
 
     server = await asyncio.start_server(connected, LOOPBACK, 0)
     ready.append(server.sockets[0].getsockname()[1])
@@ -409,14 +424,12 @@ def relayed(url):
     """The address on the loopback interface that leads to the admin at url.
 
     WebKit loads its pages in a networking process of its own, which macOS
-    does not count as a child of whatever started the browser. Apple's
-    TN3179 allows local network access to daemons started by launchd, to
-    programs running as root, and to command-line tools run from Terminal or
-    over SSH with their children, so on the MacServer that process is kept
-    off the network where the Pis are, while this one is not. A relay in a
+    keeps off the network where the Pis are on the MacServer, and the shot
+    job's launchd daemon keeps this Python off it as well. A relay in a
     thread of this process carries the page's connections, HTTP and the
-    admin's streams alike, and the browser only ever reaches the loopback
-    address, which local network privacy leaves alone.
+    admin's streams alike, each through a NETCAT, which reaches the Pis from
+    there. The browser only ever reaches the loopback address, which local
+    network privacy leaves alone.
 
     Args:
         url: Where the admin answers, such as http://next4.fritz.box:8810/.
