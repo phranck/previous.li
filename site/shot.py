@@ -120,9 +120,16 @@ ACTIVITY_SECONDS = 180
 DEVICE_PIXELS_PER_NEXT_PIXEL = 4
 
 
-#: How long to wait for Chrome to answer with a tab, as tries half a second
-#: apart.
+#: How long to wait for Chrome to answer with a tab, or for the page to be
+#: ready, as tries half a second apart.
 WAIT_TRIES = 60
+
+#: How often the page is loaded before the File Viewer must stand in PLACE,
+#: and how long each load may take to get there, as looks half a second
+#: apart. The tree answers in milliseconds, so a load that has not arrived
+#: there in five seconds stands somewhere else.
+PLACE_TRIES = 8
+PLACE_WAIT_TRIES = 10
 
 
 def chrome_page():
@@ -385,6 +392,13 @@ def shoot_page(url, destination):
             }})()""")
             page = context.new_page()
             page.goto(url)
+            # The admin writes the folder it stands in over PLACE where the
+            # status answers before the tree does, so the page is loaded again
+            # until the File Viewer stands in PLACE.
+            for _ in range(PLACE_TRIES - 1):
+                if reached(page, f"Boolean({thing_named(EDITED)})"):
+                    break
+                page.reload()
             waited_for(page, f"Boolean({thing_named(EDITED)})",
                        f"the File Viewer shows no machine named {EDITED} in {PLACE}")
             time.sleep(READINGS_SECONDS)
@@ -426,6 +440,16 @@ def shoot_page(url, destination):
             browser.close()
 
 
+def reached(page, expression, tries=PLACE_WAIT_TRIES):
+    """Whether an expression in the page comes to true within tries looks
+    half a second apart."""
+    for _ in range(tries):
+        if page.evaluate(expression) is True:
+            return True
+        time.sleep(0.5)
+    return False
+
+
 def waited_for(page, expression, failure):
     """Waits until an expression in the page comes to true.
 
@@ -434,11 +458,8 @@ def waited_for(page, expression, failure):
         expression: JavaScript whose value is true once the page is ready.
         failure: What to stop with where it never is, within WAIT_TRIES tries.
     """
-    for _ in range(WAIT_TRIES):
-        if page.evaluate(expression) is True:
-            return
-        time.sleep(0.5)
-    raise SystemExit(failure)
+    if not reached(page, expression, WAIT_TRIES):
+        raise SystemExit(failure)
 
 
 def open_browser(url):
