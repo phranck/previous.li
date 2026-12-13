@@ -44,6 +44,44 @@ git diff --exit-code -- site promo/assets
 
 To update the drawings, review the source and license at a specific commit, copy all four `web/parts/board-*.svg` files, update the revision above and use `shasum -a 256 site/boards/*.svg` to update the pins. Review any regenerated differences before refreshing stamps.
 
+## The pictures of the admin
+
+The page shows a picture of the web admin for each version, `site/shots/workspace-linux.png` and `site/shots/workspace-bm.png`, and the install tab picked decides which. Each picture's `<img>` in `index.html` says in `data-release` which release it shows.
+
+`site/refresh_shots.py` keeps them current. It asks GitHub for the newest release of [previously](https://github.com/phranck/previously) and [previously-bm](https://github.com/phranck/previously-bm). For a picture that shows an older release, it waits until the version's test Pi runs the new one, and asks the Pi's admin to update where it does not. Then `site/shot.py` takes the picture in WebKit without a window, at 1120 by 832 points and two device pixels to the point. The run compresses it with Oxipng, writes `data-release`, runs `site/stamp.py`, and commits and pushes to main, which publishes the site. `PRVSLY_SHOT_HOST_BM` names the test Pi for bare metal, `next4.fritz.box` where it is unset. `PRVSLY_SHOT_HOST_LINUX` names the one for Raspberry Pi OS, and while it is unset the job leaves that picture as it is. Set either in the property list's `EnvironmentVariables`. A Pi whose admin names itself as the other version in `/api/pi` is left alone.
+
+The job runs on the MacServer, because GitHub's runners cannot reach the test Pis. launchd starts it every 15 minutes from its own clone, as [the property list](launchd/work.layered.previous-li-shots.plist) says. It is a daemon that runs as phranck, because macOS keeps a launchd agent off the local network and lets a daemon reach it, as Apple's [TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy) says. The browser reaches the Pi through a relay on the loopback address that `site/shot.py` runs itself, because macOS keeps WebKit's own networking process off the local network on the MacServer when the browser starts over SSH. The job writes what it did to `refresh.log` in that clone. The clone pushes over the SSH host `github-previous-li`, with a deploy key of this repository that has write access, and signs its commits with the MacServer's `~/.ssh/id_rsa`, which needs no passphrase. The admin password of the test Pis is read the way the test tools of previously-bm read it: from `PRVSLY_ADMIN_PASSWORD`, or the first line of the file `PRVSLY_ADMIN_PASSWORD_FILE` names, or the first line of `~/.local/share/previously/test-admin-password`.
+
+To set it up on the MacServer, add the host to `~/.ssh/config`:
+
+```text
+Host github-previous-li
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/previous_li_deploy
+  IdentitiesOnly yes
+```
+
+Then make the key, give it to the repository, and install the job:
+
+```bash
+ssh-keygen -t ed25519 -N "" -C "previous.li shots" -f ~/.ssh/previous_li_deploy
+gh repo deploy-key add ~/.ssh/previous_li_deploy.pub --repo phranck/previous.li --allow-write --title "MacServer admin pictures"
+git clone git@github-previous-li:phranck/previous.li.git ~/previous-li-shots
+cd ~/previous-li-shots
+git config gpg.format ssh
+git config user.signingkey ~/.ssh/id_rsa.pub
+git config commit.gpgsign true
+/opt/homebrew/bin/python3.11 -m venv .venv
+.venv/bin/pip install playwright
+.venv/bin/python -m playwright install webkit
+brew install oxipng
+sudo install -o root -g wheel -m 644 launchd/work.layered.previous-li-shots.plist /Library/LaunchDaemons/
+sudo launchctl bootstrap system /Library/LaunchDaemons/work.layered.previous-li-shots.plist
+```
+
+Run `.venv/bin/python site/refresh_shots.py --local` in a checkout to take the pictures without committing anything.
+
 ## The copy of the Window Maker Live archive
 
 Previously installs the emulator Previous from the [Window Maker Live](https://wmlive.sourceforge.net/) archive at `wmlive.rumbero.org`. Some networks cannot reach that server, so `apt/wmlive/` holds a copy that Previously falls back to. The site serves it at `https://previous.li/apt/wmlive/`.

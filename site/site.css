@@ -1683,6 +1683,12 @@ kbd {
   height: auto;
 }
 
+/* One picture for each version, of which site.js shows the one of the version
+   picked in the folder. */
+.shot img[hidden] {
+  display: none;
+}
+
 .shot__caption {
   font-size: var(--text-sm);
   color: var(--ink-soft);

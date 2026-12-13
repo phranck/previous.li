@@ -50,7 +50,8 @@ site/og-image.svg
 site/og.html
 site/shots/og.png
 site/shots/readme-hero.png
-site/shots/workspace.png
+site/shots/workspace-bm.png
+site/shots/workspace-linux.png
 site/site.css
 site/site.js
 site/site.webmanifest
