@@ -1,8 +1,9 @@
 /* Four of the things on this page that do anything: the film's power
    button, saying which release each download fetches, showing the install
-   steps and the answers of the version picked, and folding the answers under
-   their questions. Copying a command is site/copy.js, which this page loads
-   first. Everything else the page does is layout and a link. */
+   steps, the cards and the answers of the version picked, and folding the
+   answers under their questions. Copying a command is site/copy.js, which
+   this page loads first. Everything else the page does is layout and a
+   link. */
 
 /* --- the film's power button ----------------------------------------------
 
@@ -174,10 +175,11 @@ function pageMotion() {
    both, one under the other. The script makes them tabs and hides the block
    that is not picked, so the page shows one way of installing at a time. What
    holds for one version only further down follows the tabs: the admin's
-   picture, the words of its caption that name the version, and the answers.
-   That of the version picked shows, with what holds for both, and that of the
-   other version is hidden. Without the script the page shows the first
-   version's picture and every answer.
+   picture, the words of its caption that name the version, the cards about
+   what it does to the Pi, and the answers. That of the version picked shows,
+   with what holds for both, and that of the other version is hidden. Without
+   the script the page shows the first version's picture, and every card and
+   answer under a heading that names its version.
 
    Each block's id is also the address that picks it, such as #install-bm, so
    a link elsewhere on the page or from another site opens the folder with
@@ -210,7 +212,7 @@ const TAB_MOVES = {
 /**
  * What holds for one version only, each naming its version's install block:
  * the admin's picture and the words of its caption that name the version, and
- * the groups of answers.
+ * the groups of cards and of answers.
  */
 const versionOnly = [...document.querySelectorAll("[data-for-version]")];
 
@@ -399,11 +401,13 @@ window.addEventListener("hashchange", () => {
 });
 
 /* The page opens with the version its address names, and otherwise with the
-   first, and the answers follow the version from then on. The groups of
-   answers are the parts that are a .version, and their list is what
-   site.css reads as following the version. */
+   first, and the cards and the answers follow the version from then on. Their
+   groups are the parts that are a .version, and each block that holds such
+   groups is what site.css reads as following the version. */
 const opening = placeAt(location.hash);
-document.querySelector(".version[data-for-version]").parentElement.toggleAttribute("data-follows-version", true);
+for (const group of document.querySelectorAll(".version[data-for-version]")) {
+  group.parentElement.toggleAttribute("data-follows-version", true);
+}
 showVersion(opening.version ?? versions[0], false);
 new ResizeObserver(keepTabsInView).observe(versionList);
 if (opening.version) {

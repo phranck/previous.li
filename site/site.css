@@ -772,12 +772,29 @@ kbd {
   padding-inline-start: var(--card-padding);
 }
 
+/* Above cards the heading takes the inset a section's head takes above them. */
+.version:has(.cards) .version__head {
+  padding-inline-start: var(--card-text-inset);
+}
+
 /* The first group of answers follows the section's head, which keeps its own
    distance already. In the folder a version begins at the panel's padding
    when it is the first, and always once the panel shows one at a time. */
 .section__head + .version,
 .folder__panel > .version:first-child,
 .folder__panel > [role="tabpanel"] {
+  margin-top: 0;
+}
+
+/* Once site.js shows only the groups of the version picked in the folder, they
+   read as one run: the picked version's cards, or its answers and then those
+   for both. The headings that told the versions apart go, and so does the
+   space between the groups. */
+[data-follows-version] .version__head {
+  display: none;
+}
+
+[data-follows-version] .version {
   margin-top: 0;
 }
 
@@ -1420,17 +1437,6 @@ kbd {
    towards. The marker a browser draws in front of a summary goes, because the
    caret says the same. A question stands nearer its own answer than the
    answer above it, which is what tells the two apart without a rule. */
-/* Once site.js shows only the answers of the version picked in the folder,
-   the groups read as one list: the picked version's answers, then those for
-   both. The headings that told the versions apart go, and so does the space
-   between the groups. */
-[data-follows-version] .version__head {
-  display: none;
-}
-
-[data-follows-version] .version {
-  margin-top: 0;
-}
 
 /* A question is set a step larger than the other small headings, at the size
    of a card's title, and the caret beside it takes the same size. Two answers
