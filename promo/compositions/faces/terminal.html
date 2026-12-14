@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>The cube's face: one line</title>
+    <title>The cube's face: Raspberry Pi Imager</title>
   </head>
   <body>
     <template>
@@ -20,7 +20,7 @@
           font-weight: 700;
         }
 
-        /* The Terminal lies on the NeXTSTEP workspace, as it does on a
+        /* The instruction window lies on the NeXTSTEP workspace, as it does on a
            NeXTSTEP screen, so its black bar stands out from what is behind
            it, which the cube's black face would swallow. */
         #terminal {
@@ -43,7 +43,7 @@
           line-height: 1;
         }
 
-        /* A NeXTSTEP Terminal at a little over its own size, after the
+        /* A NeXTSTEP text window at a little over its own size, after the
            admin's kit: a one pixel black frame, the bar on its gray ledge, the
            window's own gray, and a sunken white text view. */
         #terminal-window {
@@ -133,18 +133,16 @@
       </style>
 
       <div id="terminal" data-composition-id="terminal" data-width="546" data-height="546">
-        <p id="terminal-title">One line.</p>
+        <p id="terminal-title">Write the card.</p>
         <div id="terminal-window">
           <div class="nx-bar">
             <img class="nx-button" src="assets/next/wbtn-mini.png" alt="" />
-            <span class="nx-title">Terminal</span>
+            <span class="nx-title">Installation</span>
             <img class="nx-button" src="assets/next/wbtn-close.png" alt="" />
           </div>
           <div class="nx-face">
-            <!-- What install.sh prints, cut down to what can be read at a
-                 glance: its name, three of its steps in the order it takes
-                 them, and that NeXTSTEP starts. -->
-            <div class="nx-text"><div class="tty-row">$ <span id="terminal-typed">curl -fsSL https://previous.li/install.sh | bash</span><span id="terminal-caret"></span></div><div class="tty-row tty-out tty-banner"> </div><div class="tty-row tty-out tty-banner tty-bold">  Previously</div><div class="tty-row tty-out tty-step">  <span class="tty-check">✓</span> Admin</div><div class="tty-row tty-out tty-step">  <span class="tty-check">✓</span> Emulator</div><div class="tty-row tty-out tty-step">  <span class="tty-check">✓</span> NeXTSTEP</div><div class="tty-row tty-out tty-done"> </div><div class="tty-row tty-out tty-done tty-bold">  NeXTSTEP starts.</div></div>
+            <!-- The Imager workflow, timed to the existing keyboard cues. -->
+            <div class="nx-text"><div class="tty-row"><span id="terminal-typed">Open the manifest file with Raspberry Pi Imager.</span><span id="terminal-caret"></span></div><div class="tty-row tty-out tty-banner"> </div><div class="tty-row tty-out tty-banner tty-bold">  Choose your</div><div class="tty-row tty-out tty-step">  <span class="tty-check">✓</span> Raspberry Pi</div><div class="tty-row tty-out tty-step">  <span class="tty-check">✓</span> NeXT system</div><div class="tty-row tty-out tty-step">  <span class="tty-check">✓</span> SD card</div><div class="tty-row tty-out tty-done"> </div><div class="tty-row tty-out tty-done tty-bold">  Write the card and boot your Pi.</div></div>
           </div>
         </div>
       </div>
@@ -155,9 +153,8 @@
           const cues = window.CUES;
 
           // A cell of Inconsolata is half an em, so at the Terminal's size of
-          // 17 pixels a character is 8.5 wide, and the prompt is two of them.
+          // 17 pixels a character is 8.5 wide.
           const CELL = 8.5;
-          const PROMPT_CELLS = 2;
 
           // The line, typed one character per keystroke, with the caret ahead
           // of it. The cue sheet holds one time per character, and
@@ -169,15 +166,15 @@
           if (cues.keys.length !== characters) {
             console.error(`The cue sheet has ${cues.keys.length} keystrokes for a line of ${characters} characters.`);
           }
-          tl.set("#terminal-caret", { opacity: 1, x: CELL * PROMPT_CELLS }, at(cues.keys[0] - 0.15));
+          tl.set("#terminal-caret", { opacity: 1, x: 0 }, at(cues.keys[0] - 0.15));
           cues.keys.forEach((filmTime, index) => {
             const typed = index + 1;
             tl.set("#terminal-typed", { clipPath: `inset(0 ${CELL * (characters - typed)}px 0 0)` }, at(filmTime - HALF_FRAME));
-            tl.set("#terminal-caret", { x: CELL * (PROMPT_CELLS + typed) }, at(filmTime - HALF_FRAME));
+            tl.set("#terminal-caret", { x: CELL * typed }, at(filmTime - HALF_FRAME));
           });
           tl.set("#terminal-caret", { opacity: 0 }, at(cues.enter - HALF_FRAME));
 
-          // What the installer prints, as it prints it.
+          // Reveal the choices in Imager order.
           const appear = (targets, filmTime) => tl.to(targets, { opacity: 1, duration: 0.08 }, at(filmTime));
           appear("#terminal-window .tty-banner", cues.banner);
           document.querySelectorAll("#terminal-window .tty-step").forEach((line, index) => appear(line, cues.steps[index]));
