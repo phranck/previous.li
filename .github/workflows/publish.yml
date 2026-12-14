@@ -41,11 +41,10 @@ jobs:
         with:
           python-version-file: .python-version
 
-      - name: Validate the site and installer pointers
+      - name: Validate the site
         run: |
           python3 site/stamp.py --check
           python3 nextfiles/build.py --check
-          python3 -m unittest discover -s .github/installers
 
       - name: Install lftp
         run: sudo apt-get install --yes --no-install-recommends lftp

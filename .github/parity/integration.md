@@ -40,7 +40,6 @@ python3 site/stamp.py --check
 python3 nextfiles/build.py --check
 python3 -m unittest discover -s nextfiles
 python3 -m unittest discover -s mirror
-python3 .github/installers/test_pointers.py
 python3 .github/publish/test_publish.py
 python3 promo/test_build.py
 python3 site/test_board.py
@@ -48,14 +47,10 @@ python3 site/test_board.py
 
 The publication rehearsal used a private file destination. The mirror tests
 verified the pinned signer, matching signed payloads, index hashes, package
-reuse and rejection of mixed snapshots and unsafe paths. The pointer tests
-used harmless fixtures for forwarding, closed stdin, failures and tampering.
+reuse and rejection of mixed snapshots and unsafe paths.
 
 ## Public delivery
 
-- Both public shell pointers matched Git. The two immutable upstream HTTPS
-  responses matched the [reviewed SHA-256 pins](../installers/README.md).
-  No installer was run.
 - Both latest Imager links returned 302, 302, 200. The attachments were
   `previously.rpi-imager-manifest` (v1.12.6) and
   `previously-bm.rpi-imager-manifest` (v0.2.2). Both parsed as JSON with

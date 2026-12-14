@@ -7,8 +7,6 @@ apt/wmlive/dists/wmlive-trixie/main/binary-arm64/Packages
 apt/wmlive/dists/wmlive-trixie/main/binary-arm64/Packages.gz
 apt/wmlive/dists/wmlive-trixie/main/binary-arm64/Release
 index.html
-install-bm.sh
-install.sh
 nextfiles/archives.json
 nextfiles/index.html
 nextfiles/systems/index.php

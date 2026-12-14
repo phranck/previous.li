@@ -24,12 +24,9 @@
    is served as it is written and nothing in it should be addressed to a reader
    of the source:
 
-     Where it lives     index.html sits in the repository root rather than in a
-                        folder, beside install.sh and install-bm.sh, which the
-                        READMEs of both versions fetch from this host by one
-                        line in a terminal. `.nojekyll` next to it
-                        keeps Pages from building anything and hands every file
-                        over untouched, which a shell script has to be.
+     Where it lives     The public site starts at index.html in the repository
+                        root. The Publish workflow stages the files listed in
+                        .github/publish/public.txt.
      One scheme         `color-scheme: dark` and a single theme colour, because
                         NeXTSTEP ran on black hardware.
      Structured data    The JSON-LD block names no price and no rating. The
@@ -47,8 +44,7 @@
 
 /* --- the type ------------------------------------------------------------ */
 
-/* Served from here rather than from a font host, because this page hands out
-   an install script and has no business telling a third party who fetched it.
+/* Serving fonts locally keeps requests on this host.
    The latin subset alone, because the page is English. The range is the one
    Fontsource states for the file.
 

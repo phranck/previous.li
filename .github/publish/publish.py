@@ -63,7 +63,7 @@ def retirement(files, manifest=HERE / "retired.txt"):
             or ".." in name
             or name.startswith("promo/site/")
             or not re.fullmatch(
-                r"README\.md|(?:promo|mirror)/[\w./-]+|(?:site|nextfiles)/[\w-]+\.py",
+                r"README\.md|install(?:-bm)?\.sh|(?:promo|mirror)/[\w./-]+|(?:site|nextfiles)/[\w-]+\.py",
                 name,
             )
             or name.endswith(("/", ".7z", ".sha256"))
