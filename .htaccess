@@ -1,11 +1,3 @@
-# The webspace runs a .sh file as a program. The install lines download
-# install.sh and install-bm.sh and run them, so the server hands them out as
-# text.
-<FilesMatch "\.sh$">
-  SetHandler default-handler
-  ForceType "text/plain; charset=utf-8"
-</FilesMatch>
-
 # A browser keeps a file for ten minutes and then asks again. A file named
 # with the stamp site/stamp.py writes, such as site/site.css?v=1a2b3c4d,
 # changes its address whenever it changes, so that address is kept for a year

@@ -1,4 +1,6 @@
 README.md
+install-bm.sh
+install.sh
 mirror/copy_wmlive.py
 mirror/test_copy_wmlive.py
 mirror/wmlive.rumbero.org.asc

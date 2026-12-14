@@ -19,6 +19,8 @@ class PublishTests(unittest.TestCase):
                 "site/splash-pi4.png",
                 "promo/site/logo.svg",
                 "promo/../index.html",
+                "other.sh",
+                "install-test.sh",
                 "promo/*",
                 "promo/unsafe;quit",
                 "README.md",
@@ -39,8 +41,6 @@ class PublishTests(unittest.TestCase):
             required = {
                 ".htaccess",
                 "index.html",
-                "install.sh",
-                "install-bm.sh",
                 "robots.txt",
                 "sitemap.xml",
                 "nextfiles/archives.json",
@@ -74,6 +74,9 @@ class PublishTests(unittest.TestCase):
                 "unmanaged",
             }
             retired = retirement(files)
+            installers = {"install.sh", "install-bm.sh"}
+            self.assertTrue(installers.isdisjoint(files))
+            self.assertTrue(installers <= retired)
             for name in keep | retired:
                 path = remote / name
                 path.parent.mkdir(parents=True, exist_ok=True)

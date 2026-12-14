@@ -17,15 +17,15 @@ symlink or recursively delete directories.
 Checked GitHub code references and the published pages at 9c00b0f.
 GitHub search cannot identify private downloads or unindexed clients.
 
-- Previously and previously-bm installation guides use the two root shell
-  pointers. Keep .htaccess for plain text and stamped asset caching.
+- Both installation guides link directly to Raspberry Pi Imager manifests.
+  Retire the two former shell pointers. Keep .htaccess for asset caching.
 - Previously setup and archive clients use apt/wmlive. The bare-metal system
   fetcher uses nextfiles/systems. Keep the 302 index and leave manual 7z
   files and SHA-256 sidecars outside both upload and removal lists.
 - Project READMEs embed site/shots/readme-hero.png. Social previews use
   site/shots/og.png. Keep all site artwork, the pixel editor, preview,
   fonts, licenses, manifest icons, film and poster at their existing paths.
-- Both packaging/splashes.py clients, previously-admin design/mark.py and
+- The Raspberry Pi OS packaging tools, previously-admin design/mark.py and
   previously-bm scripts/build/docs_logo.py fetch artwork from raw GitHub.
   Keep those Git paths and the web copies of all eight splashes, logo and hero.
 - No indexed web consumers were found for promo production sources, mirror
