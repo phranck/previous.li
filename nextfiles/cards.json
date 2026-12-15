@@ -37,37 +37,37 @@
   },
   {
     "repository": "phranck/previously-bm",
-    "release": "v0.4.0",
+    "release": "v0.4.1",
     "images": [
       {
         "name": "previously-bm-nextstep-2.2.img.xz",
-        "size": 28928284,
-        "sha256": "1c518531a12f45383d50b27d9c5233203a311ad01cc77b94e947e108dc8568f5"
+        "size": 28927492,
+        "sha256": "b27b0c6fbad85b2c4b6d3c3bad34d893841352bd36f27cb51bb03b410935bad1"
       },
       {
         "name": "previously-bm-nextstep-3.0.img.xz",
-        "size": 30863584,
-        "sha256": "fb67f36a2fa3202cda2c06d1be46963afed736ab6d9b35eef59a8a49867d2c62"
+        "size": 30864156,
+        "sha256": "37ea0cb9fa14164f53dbcd7eb80bf6defb9c5fda9474da04c6d0676a95dd1934"
       },
       {
         "name": "previously-bm-nextstep-3.2.img.xz",
-        "size": 44526480,
-        "sha256": "f2835e42e535a6afaac095374eb56ad1da71dd156f07531b23b2033e36285d90"
+        "size": 44527208,
+        "sha256": "30e2821924dc6eab7d2112deed21a2f04ac74ccb4483d5c9aaf083449008ada6"
       },
       {
         "name": "previously-bm-nextstep-3.3.img.xz",
-        "size": 72988900,
-        "sha256": "d5f90ee17d3af7a93ade0c6b89f568a7fb1ec4a7c343561d1402de6495bbb9ab"
+        "size": 72991404,
+        "sha256": "6f46a7708031aeff49dd6db1fbd828d85a4c511b16b07ff61c336832d440d2c7"
       },
       {
         "name": "previously-bm-openstep-4.0.img.xz",
-        "size": 80719932,
-        "sha256": "d34f9024151e85e31332f5c9ad341331b5ad3988c2f66ebe0b160f5f2ca699ba"
+        "size": 80721612,
+        "sha256": "e055f8a1f4f998c4eea6431180d925cf3a17a53e5e0ad85a34a8a981a10786ed"
       },
       {
         "name": "previously-bm-openstep-4.2.img.xz",
-        "size": 81546176,
-        "sha256": "607411c4ec6c51e5904770b5fd6b4da2142b2058f27d686e94ece9ae95702790"
+        "size": 81539392,
+        "sha256": "5c6958bfe51b7a5f5549eb7396c55c366e4281d3a4a4821e948d9354d0397b87"
       }
     ]
   }
