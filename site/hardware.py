@@ -16,11 +16,14 @@ class Report:
 class Test:
     board: str
     medium: str
-    linux: Report | None
-    bare: Report | None
+    linux: Report | None = None
+    bare: Report | None = None
 
 
 PI4 = "Pi 4 Model B"
+PI400 = "Pi 400"
+PI500 = "Pi 500"
+PLUS = "Pi 500+"
 PI5 = "Pi 5"
 DUAL = "CM4-DUAL-ETH-BASE"
 IO = "CM4-IO-BASE-B Rev4"
@@ -30,34 +33,52 @@ TESTS = (
                 "image from run 48985017360. The test stopped there."),
          Report(797, 7748488433, "The signed update and rollback test reached Workspace "
                 "on six starts with build 3eacdfe30.")),
-    Test(PI4, "USB",
+    Test(PI4, "USB stick",
          Report(658, 7268961323, "The earlier Imager image from PR 663 booted into NeXTSTEP "
                 "from a USB stick. Web Admin answered after first setup."), None),
+    Test(PI4, "USB SSD"),
+    Test(PI400, "microSD"),
+    Test(PI400, "USB stick"),
+    Test(PI400, "USB SSD"),
     Test(PI5, "microSD",
          Report(813, 7658123029, "Model B Rev 1.1 reached Workspace with Ethernet connected "
                 "and returned after restart using the same image as the Pi 4 card."),
          Report(797, 7746602057, "Build 3eacdfe30 rejected a mismatched update, kept a valid "
                 "one after restart and reached Workspace on six starts.")),
-    Test(PI5, "USB", None,
+    Test(PI5, "USB stick", None,
          Report(858, 7701103694, "The USB test reached the emulator with a rescue SD card "
                 "still inserted. Boot without a card and upgrades on USB remain unverified.", True)),
-    Test("Pi 500", "microSD", None,
+    Test(PI5, "USB SSD"),
+    Test(PI5, "NVMe"),
+    Test(PI500, "microSD", None,
          Report(797, 7747759883, "Six starts reached Workspace on 3eacdfe30. Switching "
                 "between kernel slots and back preserved the settings and test disk.")),
+    Test(PI500, "USB stick"),
+    Test(PI500, "USB SSD"),
+    Test(PLUS, "microSD"),
+    Test(PLUS, "USB stick"),
+    Test(PLUS, "USB SSD"),
+    Test(PLUS, "NVMe"),
     Test(DUAL, "eMMC",
          Report(826, 7732417747, "Version 1.14.0 reached NeXTSTEP 3.3 Workspace on two "
                 "cold starts without a Mac or USB stick. The guest shut down cleanly."),
          Report(880, 7745183064, "Build ebd384a2b reached Workspace. Keyboard, mouse and F12 "
                 "worked through the external USB controller. HDMI 1 and Web Admin worked.")),
-    Test(DUAL, "USB",
+    Test(DUAL, "USB stick",
          Report(826, 7718574697, "A Mac supplied the boot files to RAM. Linux 1.14.0 ran "
                 "from USB with eMMC disabled. Both Ethernet ports, HDMI hotplug, input, sound "
                 "and Web Admin worked. Standalone USB boot and warm restart remain unverified.", True),
          None),
+    Test(DUAL, "USB SSD"),
+    Test(DUAL, "microSD (Lite)"),
     Test(IO, "eMMC", None,
          Report(877, 7744661564, "The same module and ebd384a2b kernel reached Workspace "
                 "after a cold start using the internal USB controller. No Mac, USB drive "
                 "or microSD card was connected.")),
+    Test(IO, "USB stick"),
+    Test(IO, "USB SSD"),
+    Test(IO, "microSD (Lite)"),
+    Test(IO, "NVMe"),
 )
 
 EDITIONS = ("Raspberry Pi OS", "Bare metal")
@@ -106,7 +127,8 @@ def matrix():
                          f'<span class="result">{status}</span></a></td>')
             reports.append(f'<p><a href="{url}">{edition}</a> · {escape(report.result)}</p>')
         rows.append(f'<tr><th scope="row">{board} <small>{medium}</small></th>{"".join(cells)}</tr>')
-        notes.append(f'<dt>{board} · {medium}</dt><dd>{"".join(reports)}</dd>')
+        if reports:
+            notes.append(f'<dt>{board} · {medium}</dt><dd>{"".join(reports)}</dd>')
     return "\n".join(rows), "\n".join(notes)
 
 
@@ -143,8 +165,8 @@ def page(home, css_stamp):
     <div class="measure">
       <div class="section__head">
         <h1>Hardware</h1>
-        <p class="section__lead">Follow a result to the test report. Both Waveshare carriers
-          used the same Compute Module 4 Rev 1.1.</p>
+        <p class="section__lead">Follow a check mark or an exclamation mark to its test report.
+          The Pi 400 and Pi 500+ are untested.</p>
       </div>
       <div class="window matrix">
         <div class="window__title" id="matrix-title">Previously · Hardware tests</div>
@@ -174,9 +196,19 @@ def page(home, css_stamp):
 {notes}
       </dl>
       <div class="limits">
-        <h3>USB boot on the Pi 5</h3>
+        <h3>Which drives count?</h3>
+        <p>Both Waveshare carriers used the same CM4 Rev 1.1 with eMMC. Their microSD slots
+          require a CM4 Lite. NVMe requires a Pi 5 with an M.2 adapter, a Pi 500+ or the
+          IO-BASE-B here. The <a href="https://github.com/phranck/previously-bm/issues/17">bare metal NVMe path</a>
+          is still pending. A USB stick result covers neither USB SSDs nor NVMe.</p>
+        <p>Question marks mean no verified boot for that combination. Other carriers,
+          CM5 and network boot are outside this comparison.</p>
+        <h3>USB sticks on the Pi 4 and Pi 5</h3>
+        <p>Both boards still need the <a href="https://github.com/phranck/previously/issues/816">Pi OS image check</a>
+          without a card, including Workspace, Web Admin and sound. On bare metal, fresh installs
+          and upgrades without a card remain open on both boards.</p>
         <p>The <a href="https://github.com/phranck/previously-bm/issues/858#issuecomment-7685532363">bare metal test build from PR 862</a>
-          reported USB boot mode. The later check with the released 0.4.1 kernel ran from microSD.</p>
+          reported USB boot mode on the Pi 5. The later check with the released 0.4.1 kernel ran from microSD.</p>
         <h3>Web Admin</h3>
         <p><a href="https://github.com/phranck/previously-admin">Web Admin</a> runs with either version. On the Pi 4 card,
           <a href="https://github.com/phranck/previously-bm/issues/797#issuecomment-7749853047">BM build b20cface3</a>
@@ -192,7 +224,7 @@ def page(home, css_stamp):
         <p>On Dual ETH, <a href="https://github.com/phranck/previously-bm/issues/564#issuecomment-7735078070">f30dd64b9</a>
           played USB audio despite initialization warnings. The
           <a href="https://github.com/phranck/previously-bm/issues/566">eMMC tests</a> on the board
-          stopped at the previews. They did not format the free space. SSD boot and
+          stopped at the previews. They did not format the free space. Automatic Ethernet failover and
           <a href="https://github.com/phranck/previously/issues/827">Linux on IO-BASE-B</a> remain unverified.</p>
       </div>
     </div>
