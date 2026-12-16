@@ -689,7 +689,7 @@ kbd {
   content: "";
   position: absolute;
   inset-inline-start: var(--marker-offset, -1em);
-  top: calc(.5lh - 5px);
+  top: calc(.5lh + var(--cap-center-drop) - 5px);
   width: 10px;
   height: 10px;
   background: var(--next-light);
