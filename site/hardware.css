@@ -1,0 +1,155 @@
+/* The NeXT workspace and the site's window title surround a recessed list. */
+.matrix {
+  --raised: inset 1px 1px white, inset -1px -1px var(--next-dark);
+  --window-radius: 0;
+  background: var(--next-light);
+  color: var(--next-black);
+  border: 1px solid;
+  box-shadow: 3px 4px 0 #0008;
+  font: 1rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding: 0 7px 7px;
+}
+
+.matrix .window__title {
+  margin: 0 -7px 7px;
+  height: 32px;
+  box-shadow: inset 1px 1px var(--next-dark);
+  font-size: 1rem;
+}
+
+.matrix table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+  background: white;
+  border: 2px solid;
+  border-color: var(--next-dark) white white var(--next-dark);
+}
+
+.matrix th, .matrix td {
+  padding: 0;
+  border-right: 1px solid #888;
+  border-bottom: 1px solid #aaa;
+  text-align: center;
+}
+
+.matrix th {
+  padding: 8px;
+  background: #ccc;
+  box-shadow: var(--raised);
+}
+
+.matrix th:first-child {
+  text-align: left;
+  width: 48%;
+}
+
+.matrix tbody th {
+  background: #eee;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.matrix small {
+  display: inline-block;
+  color: #444;
+  font-size: .9em;
+  float: right;
+}
+
+.matrix td a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration-color: #555;
+}
+
+.matrix td a:is(:hover, :focus-visible) {
+  color: white;
+  background: var(--next-desktop);
+  text-decoration-color: white;
+  outline-offset: -3px;
+  outline-color: white;
+}
+
+.lamp {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font: bold 16px/1 Helvetica, Arial, sans-serif;
+  color: white;
+  background: var(--next-dark);
+  border: 1px solid black;
+  box-shadow: inset 1px 1px #fff9, inset -2px -2px #0005;
+}
+
+.lamp--booted {
+  background: var(--next-live);
+}
+
+.lamp--limited {
+  background: #ffbf24;
+  color: black;
+}
+
+#legend, #legend > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#legend {
+  padding: 10px 4px 3px;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  font-size: .9em;
+  font-weight: bold;
+}
+
+.reports {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.reports dt {
+  font-weight: 700;
+}
+
+.reports dd {
+  margin: 0;
+}
+
+.reports dd, .limits {
+  max-width: var(--measure-text);
+  color: var(--ink-soft);
+}
+
+.limits h3 {
+  color: var(--ink);
+  margin-block: var(--space-6) var(--space-2);
+}
+
+.reports p + p, .limits p + p {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .matrix { font-size: .875rem; }
+  .matrix th { padding: 5px; }
+  .matrix small { display: block; float: none; }
+  .matrix .result { display: none; }
+  .matrix th:first-child { width: 44%; }
+  .matrix thead th { overflow-wrap: anywhere; }
+  #legend { align-items: start; justify-content: start; }
+  .reports { display: block; }
+  .reports dt { margin-block: var(--space-4) var(--space-1); }
+}
+
+@media (max-width: 374px) {
+  .matrix .raspberry { display: none; }
+}

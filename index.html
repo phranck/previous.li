@@ -75,6 +75,14 @@
   "codeRepository": "https://github.com/phranck/previously-bm"
 }
 </script>
+<style>
+#hardware .section__head { margin-bottom: 0; }
+/* Fit the fifth section link before the bar switches to the wordmark alone. */
+@media (min-width: 852px) and (max-width: 1010px) {
+  .bar__links a { padding-inline: var(--space-1); }
+  .bar__links a .icon { display: none; }
+}
+</style>
 </head>
 <body>
 
@@ -96,6 +104,10 @@
       <a href="#admin">
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=4a780ddb#sliders-horizontal"></use></svg>
         The admin
+      </a>
+      <a href="#hardware">
+        <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=4a780ddb#monitor"></use></svg>
+        Hardware
       </a>
       <a href="#questions">
         <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=4a780ddb#question"></use></svg>
@@ -591,6 +603,23 @@
     </div>
   </section>
 
+  <section class="section section--workspace" id="hardware">
+    <div class="measure">
+      <div class="section__head">
+        <p class="section__kicker">
+          <svg class="icon" aria-hidden="true"><use href="site/icons.svg?v=4a780ddb#monitor"></use></svg>
+          Hardware
+        </p>
+        <h2>Which Raspberry Pi has run Previously?</h2>
+        <!-- Hardware summary -->
+        <p class="section__lead"><strong>Raspberry Pi OS</strong> · Pi 4 Model B, Pi 5 and Compute Module 4 on Waveshare CM4-DUAL-ETH-BASE</p>
+        <p class="section__lead"><strong>Bare metal</strong> · Pi 4 Model B, Pi 5, Pi 500 and Compute Module 4 on Waveshare CM4-DUAL-ETH-BASE or CM4-IO-BASE-B Rev4</p>
+        <!-- End hardware summary -->
+        <p class="section__lead"><a href="/hardware/">See the test matrix and boot media</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--sunk" id="questions">
     <div class="measure">
       <div class="section__head">
@@ -780,8 +809,9 @@
             </summary>
             <div class="answer__body">
               <div class="answer__content">
-                <p class="answer__text">A Raspberry Pi 4 Model B, a Pi 5 or a Pi 500, which are the boards it is tested
-                  on. A Pi 400 or a Pi 500+ starts the same kernels, but neither has run it yet.
+                <p class="answer__text">A Raspberry Pi 4 Model B, Pi 5 or Pi 500 with a microSD card, or a
+                  Compute Module 4 with eMMC on the <a href="/hardware/">tested carriers</a>.
+                  The Pi 400 and Pi 500+ are untested.
                   A Pi 3 or older is far too slow for the NeXT's 68030 and 68040.</p>
               </div>
             </div>

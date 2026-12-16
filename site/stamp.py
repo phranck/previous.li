@@ -6,7 +6,7 @@ and the first eight hex digits of the SHA-256 of the file it names. The address
 changes exactly when the file does, so a browser fetches a changed file at once
 and keeps one that has not changed.
 
-    python3 site/stamp.py            writes the stamps
+    python3 site/stamp.py            updates hardware pages and writes the stamps
     python3 site/stamp.py --check    writes nothing, and fails where one is stale
 
 The stylesheets go first. The page preloads the font a stylesheet loads, under
@@ -18,6 +18,8 @@ import hashlib
 import pathlib
 import re
 import sys
+
+import hardware
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -89,7 +91,10 @@ def main():
         (PAGE, PAGE_ADDRESS),
     ):
         before = path.read_text()
-        after = with_stamps(before, pattern, path.parent)
+        source = hardware.with_summary(before) if path == PAGE else before
+        after = with_stamps(source, pattern, path.parent)
+        if path == PAGE:
+            home = after
         if after == before:
             continue
         name = path.relative_to(ROOT)
@@ -99,10 +104,20 @@ def main():
             path.write_text(after)
             print(f"{name}: stamped")
 
+    detail = ROOT / "hardware/index.html"
+    content = hardware.page(home, stamp_of(HERE / "hardware.css"))
+    if not detail.exists() or detail.read_text() != content:
+        if checking:
+            stale.append(detail.relative_to(ROOT))
+        else:
+            detail.parent.mkdir(exist_ok=True)
+            detail.write_text(content)
+            print("hardware/index.html: generated")
+
     if stale:
         names = ", ".join(str(name) for name in stale)
         print(
-            f"Stale stamps in {names}. Run python3 site/stamp.py and commit what it changes."
+            f"Stale generated content or stamps in {names}. Run python3 site/stamp.py and commit what it changes."
         )
         sys.exit(1)
 
