@@ -118,12 +118,13 @@ def matrix():
         for edition, repo, report in zip(EDITIONS, ("previously", "previously-bm"),
                                          (test.linux, test.bare)):
             if report is None:
-                cells.append(f'<td aria-label="Unverified">{indicator("Unverified")}</td>')
+                cells.append(f'<td aria-label="Unverified"><span class="status">{indicator("Unverified")}'
+                             '<span class="result">Unverified</span></span></td>')
                 continue
             status = "Limited" if report.limited else "Booted"
             url = f"https://github.com/phranck/{repo}/issues/{report.issue}#issuecomment-{report.comment}"
             label = f"{board}, {medium}, {edition}: {status}. Read test report"
-            cells.append(f'<td><a href="{url}" aria-label="{label}">{indicator(status)}'
+            cells.append(f'<td><a class="status" href="{url}" aria-label="{label}">{indicator(status)}'
                          f'<span class="result">{status}</span></a></td>')
             reports.append(f'<p><a href="{url}">{edition}</a> · {escape(report.result)}</p>')
         rows.append(f'<tr><th scope="row">{board} <small>{medium}</small></th>{"".join(cells)}</tr>')

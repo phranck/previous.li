@@ -57,12 +57,20 @@
   float: right;
 }
 
-.matrix td a {
+.matrix .status {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 44px;
+}
+
+.matrix .result {
+  width: 5em;
+  text-align: left;
+}
+
+.matrix td a {
   text-decoration-color: #555;
 }
 
@@ -77,9 +85,9 @@
 .lamp {
   display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  font: bold 16px/1 Helvetica, Arial, sans-serif;
+  width: 18px;
+  height: 18px;
+  font: bold 14px/1 Helvetica, Arial, sans-serif;
   color: white;
   background: var(--next-dark);
   border: 1px solid black;
