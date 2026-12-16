@@ -1,68 +1,35 @@
-/* The NeXT workspace and the site's window title surround a recessed list. */
-.matrix {
-  --raised: inset 1px 1px white, inset -1px -1px var(--next-dark);
-  --window-radius: 0;
-  background: var(--next-light);
-  color: var(--next-black);
-  border: 1px solid;
-  box-shadow: 3px 4px 0 #0008;
-  font: 1rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  padding: 0 7px 7px;
+.matrix .board-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pane-pad);
+  font-weight: bold;
 }
 
-.matrix .window__title {
-  margin: 0 -7px 7px;
-  height: 32px;
-  box-shadow: inset 1px 1px var(--next-dark);
-  font-size: 1rem;
+.matrix table { table-layout: fixed; }
+#test-matrix thead button {
+  white-space: normal;
+  min-height: 44px;
 }
 
-.matrix table {
-  width: 100%;
-  border-spacing: 0;
-  table-layout: fixed;
-  background: white;
-  border: 2px solid;
-  border-color: var(--next-dark) white white var(--next-dark);
-}
+.matrix thead th:first-child { width: 30%; }
+.matrix thead th:nth-child(2) { width: 18%; }
+.matrix tbody th, .matrix .medium { overflow-wrap: anywhere; }
 
-.matrix th, .matrix td {
-  padding: 0;
-  border-right: 1px solid #888;
-  border-bottom: 1px solid #aaa;
-  text-align: center;
-}
-
-.matrix th {
-  padding: 8px;
-  background: #ccc;
-  box-shadow: var(--raised);
-}
-
-.matrix th:first-child {
-  text-align: left;
-  width: 48%;
-}
-
-.matrix tbody th {
-  background: #eee;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-.matrix small {
-  display: inline-block;
-  color: #444;
-  font-size: .9em;
-  float: right;
-}
-
-.matrix .status {
+.matrix .status, .matrix .status:not(:disabled):active {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 44px;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: help;
 }
 
 .matrix .result {
@@ -70,24 +37,55 @@
   text-align: left;
 }
 
-.matrix td a {
-  text-decoration-color: #555;
+/* A result takes keyboard focus without selecting its row. Keep the
+   kit's focus ring and the stripe of each visible row. */
+#test-matrix tbody tr:focus-within {
+  background: var(--list-face);
 }
 
-.matrix td a:is(:hover, :focus-visible) {
-  color: white;
-  background: var(--next-desktop);
-  text-decoration-color: white;
-  outline-offset: -3px;
-  outline-color: white;
+#test-matrix tbody tr:focus-within:nth-child(even of tr:not([hidden])) {
+  background: var(--list-stripe);
+}
+
+/* Let the pointer cross the gap without leaving the active cell. */
+.matrix .status:has(+ .tip:popover-open)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 8px;
+}
+
+.matrix .status:has(+ .tip--below:popover-open)::after {
+  top: 100%;
+  bottom: auto;
+}
+
+.matrix .tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(23em, 100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: 9px 11px;
+  background: var(--next-light);
+  color: var(--next-black);
+  border: 1px solid;
+  border-image: var(--raised);
+  box-shadow: 3px 4px 0 #0008;
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
 }
 
 .lamp {
   display: inline-grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
-  font: bold 14px/1 Helvetica, Arial, sans-serif;
+  flex: none;
+  width: calc(1.5 * var(--text-size));
+  aspect-ratio: 1;
+  font: bold 1.15em/1 var(--font);
   color: white;
   background: var(--next-dark);
   border: 1px solid black;
@@ -113,28 +111,25 @@
   padding: 10px 4px 3px;
   justify-content: space-evenly;
   flex-wrap: wrap;
-  font-size: .9em;
   font-weight: bold;
 }
 
-.reports {
+.board-links {
+  margin-top: var(--space-4);
+  color: var(--on-workspace-soft);
+}
+
+.board-links p { margin-top: var(--space-1); }
+
+/* Keep the original heading measure while paragraphs use the whole section as their reference. */
+.limits {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: var(--space-4);
-  margin: 0;
-}
-
-.reports dt {
-  font-weight: 700;
-}
-
-.reports dd {
-  margin: 0;
-}
-
-.reports dd, .limits {
-  max-width: var(--measure-text);
+  grid-template-columns: minmax(0, var(--measure-text)) 1fr;
   color: var(--ink-soft);
+}
+
+.limits > p {
+  grid-column: 1 / -1;
 }
 
 .limits h3 {
@@ -142,22 +137,18 @@
   margin-block: var(--space-6) var(--space-2);
 }
 
-.reports p + p, .limits p + p {
+.limits p + p {
   margin-top: var(--space-2);
 }
 
 @media (max-width: 720px) {
-  .matrix { font-size: .875rem; }
-  .matrix th { padding: 5px; }
-  .matrix small { display: block; float: none; }
+  .matrix thead th:nth-child(2) { width: 27%; }
+  #test-matrix thead button { --button-pad-inline: 2px; }
+  .matrix nx-table { --choice-pad-inline: 2px; }
   .matrix .result { display: none; }
-  .matrix th:first-child { width: 44%; }
-  .matrix thead th { overflow-wrap: anywhere; }
   #legend { align-items: start; justify-content: start; }
-  .reports { display: block; }
-  .reports dt { margin-block: var(--space-4) var(--space-1); }
 }
 
-@media (max-width: 374px) {
+@media (max-width: 480px) {
   .matrix .raspberry { display: none; }
 }
