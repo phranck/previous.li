@@ -105,7 +105,7 @@ def main():
             print(f"{name}: stamped")
 
     detail = ROOT / "hardware/index.html"
-    content = hardware.page(home, stamp_of(HERE / "hardware.css"))
+    content = hardware.page(home, lambda name: stamp_of(HERE / name))
     if not detail.exists() or detail.read_text() != content:
         if checking:
             stale.append(detail.relative_to(ROOT))

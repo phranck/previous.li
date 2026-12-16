@@ -284,13 +284,9 @@
   --text-2xl: 36px;
   --text-3xl: 56px;
 
-  /* The prose a reader reads through, in a card, in a step and in an answer,
-     at one size wherever it stands. The narrow block states a phone's. */
-  --text-prose: 19px;
-
-  /* The lead under a section's heading, and everything an install block says,
-     which reads at the same size whether it stands in a window or not. */
-  --text-lead: var(--text-lg);
+  /* Paragraphs keep one size across sections and screen widths. */
+  --text-prose: var(--text-lg);
+  --text-detail: 19px;
 
   /* The name in a window's title bar. It stands between the lead the window
      holds and a card's title, a step above the one and below the other. The
@@ -298,15 +294,14 @@
      says. */
   --text-window-title: 22px;
 
-  /* A card's title, a step above the prose under it at every width. */
+  /* Card titles follow the heading scale. */
   --text-card-title: var(--text-xl);
 
   --line-tight: 1.15;
   --line-normal: 1.6;
 
-  /* Code, in a line of prose and in a box alike, a pixel below the prose, so
-     its wider letters do not read larger than the words around it. */
-  --code-size: calc(var(--text-prose) - 1px);
+  /* Keep code and file details on their own compact scale. */
+  --code-size: calc(var(--text-detail) - 1px);
 
   /* Barlow's x-height in em, read from its file with fontTools. Code is sized
      so its own x-height meets this one at its size, in Fira Code and in any
@@ -618,12 +613,12 @@ kbd {
    pulled the card away from. Only above a card: the sections whose content is
    a picture, a window or a list of answers have no curve to clear, and taking
    the inset there would turn a derived value back into an arbitrary one. */
-.section:has(.cards) .section__head {
-  padding-inline-start: var(--card-text-inset);
+:where(.section:has(.cards)) .section__head > * {
+  margin-inline-start: var(--card-text-inset);
 }
 
-.section:has(.folder) .section__head {
-  padding-inline-start: var(--folder-text-inset);
+:where(.section:has(.folder)) .section__head > * {
+  margin-inline-start: var(--folder-text-inset);
 }
 
 /* The same glyph the bar carries for this section, so the entry a reader
@@ -650,16 +645,62 @@ kbd {
   color: var(--on-workspace-soft);
 }
 
-/* Two thirds of the column on a wide screen, because it is prose; the narrow
-   block gives a phone the whole of it. */
+/* Measure standalone prose against the whole column, before any heading inset. */
+.hero__lead,
+.section__lead,
+.limits > p {
+  font-size: var(--text-prose);
+  width: calc(100% * 2 / 3);
+}
+
 .section__lead {
-  max-width: calc(100% * 2 / 3);
-  font-size: var(--text-lead);
   color: var(--ink-soft);
 }
 
 .section--workspace .section__lead {
   color: var(--on-workspace-soft);
+}
+
+/* The hardware lists share the two-column layout without a card surface. */
+.hardware-summary {
+  color: var(--ink-soft);
+  font-size: var(--text-prose);
+}
+
+.hardware-summary h3 {
+  font: inherit;
+  font-weight: 700;
+}
+
+.hardware-summary ul {
+  margin: var(--space-1) 0 0;
+  padding-inline-start: 1.25em;
+}
+
+#hardware .hardware-summary ul {
+  --marker-offset: calc(-1 * var(--space-2));
+  padding-inline-start: var(--space-2);
+}
+
+.hardware-summary li { position: relative; }
+.hardware-summary li::marker { content: ""; }
+
+.hardware-summary li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--marker-offset, -1em);
+  top: calc(.5lh + var(--cap-center-drop) - 5px);
+  width: 10px;
+  height: 10px;
+  background: var(--next-light);
+  border: 1px solid;
+  border-color: var(--next-white) var(--next-black) var(--next-black) var(--next-white);
+  box-shadow: inset -1px -1px var(--next-dark);
+}
+
+/* Keep the carrier name and revision together. */
+.hardware-summary li span {
+  display: inline-block;
 }
 
 /* --- the hero ------------------------------------------------------------ */
@@ -728,10 +769,8 @@ kbd {
 }
 
 .hero__lead {
-  font-size: var(--text-xl);
   line-height: 1.4;
   color: var(--ink-soft);
-  max-width: 52ch;
 }
 
 /* --- the install block --------------------------------------------------- */
@@ -821,13 +860,13 @@ kbd {
 .way__text,
 .step__text,
 .download__release {
-  font-size: var(--text-lead);
+  font-size: var(--text-prose);
 }
 
 /* Code in the panel keeps its pixel below the text around it, which here is
    the lead. */
 .folder__panel {
-  --code-size: calc(var(--text-lead) - 1px);
+  --code-size: calc(var(--text-prose) - 1px);
 }
 
 /* --- the folder of the versions ------------------------------------------ */
@@ -992,7 +1031,7 @@ kbd {
    bold white on black still sets it apart. */
 @media (max-width: 349px) {
   :root {
-    --text-window-title: var(--text-lead);
+    --text-window-title: var(--text-prose);
   }
 
   .folder__tab {
@@ -1130,20 +1169,31 @@ kbd {
 
 /* --- cards --------------------------------------------------------------- */
 
-.cards {
+.cards,
+.hardware-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
   gap: var(--space-3);
+}
+
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
 }
 
 /* Two to a row at most: a column is never narrower than half the row, so a
    third does not fit, and never narrower than a card, so a row too narrow for
    two holds one. */
-.cards--pairs {
+.cards--pairs,
+.hardware-summary {
   grid-template-columns: repeat(
     auto-fit,
     minmax(max(var(--card-min-width), calc((100% - var(--space-3)) / 2)), 1fr)
   );
+}
+
+@media (max-width: 640px) {
+  .hardware-summary {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* A run of cards under a heading of its own, such as the versions of one
@@ -1169,6 +1219,11 @@ kbd {
   font-family: var(--font);
   font-size: var(--text-lg);
   font-weight: 600;
+}
+
+/* NeXTfiles uses the card text for filenames and download sizes. */
+.card-group .card__text {
+  font-size: var(--text-detail);
 }
 
 /* A code box in a card's body sits at a line of three steps rather than
@@ -1291,7 +1346,8 @@ kbd {
   translate: 0 var(--folder-tab-glyph-shift);
 }
 
-.card__text {
+.card__text,
+.answer__text {
   font-size: var(--text-prose);
   color: var(--ink-soft);
 }
@@ -1385,11 +1441,9 @@ kbd {
   max-width: var(--measure-text);
 }
 
-/* An address in a step is one word to the browser, and on a phone it is wider
-   than the column. The markup offers a break before and after the host name,
-   and only where those do not fit does it break anywhere rather than widen the
-   window. */
-.step__text code {
+/* Allow long addresses in instructions and answers to wrap on phones. */
+.step__text code,
+.answer__text code {
   overflow-wrap: anywhere;
 }
 
@@ -1514,11 +1568,6 @@ kbd {
   padding: var(--card-padding);
   border-radius: var(--card-radius);
   background: var(--paper-raised);
-}
-
-.answer__text {
-  font-size: var(--text-prose);
-  color: var(--ink-soft);
 }
 
 /* --- a code box ---------------------------------------------------------- */
@@ -2036,9 +2085,7 @@ kbd {
     --text-3xl: 38px;
     --text-2xl: 28px;
     --text-xl: 21px;
-    /* The prose steps down to the body's size, as the headings above it step
-       down. */
-    --text-prose: var(--text-base);
+    --text-detail: var(--text-base);
   }
 
   /* The name steps down with the headings, to three pixels to a dot, so the
@@ -2052,8 +2099,11 @@ kbd {
     padding-block: var(--space-8);
   }
 
-  .section__lead {
-    max-width: none;
+  .hero__lead,
+  .section__head > .section__lead,
+  .limits > p {
+    width: 100%;
+    margin-inline-start: 0;
   }
 
   .hero {
