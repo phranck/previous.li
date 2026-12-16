@@ -41,6 +41,8 @@ class PublishTests(unittest.TestCase):
             required = {
                 ".htaccess",
                 "index.html",
+                "hardware/index.html",
+                "site/hardware.css",
                 "robots.txt",
                 "sitemap.xml",
                 "nextfiles/archives.json",

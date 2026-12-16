@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The homepage and the system archive index. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://previous.li/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://previous.li/hardware/</loc>
     <changefreq>monthly</changefreq>
   </url>
   <url>

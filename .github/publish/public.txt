@@ -6,6 +6,7 @@ apt/wmlive/dists/wmlive-trixie/Release.gpg
 apt/wmlive/dists/wmlive-trixie/main/binary-arm64/Packages
 apt/wmlive/dists/wmlive-trixie/main/binary-arm64/Packages.gz
 apt/wmlive/dists/wmlive-trixie/main/binary-arm64/Release
+hardware/index.html
 index.html
 nextfiles/archives.json
 nextfiles/index.html
@@ -36,6 +37,7 @@ site/fonts/fira-code-nerd-font-400-latin.woff2
 site/fonts/fira-code-nerd-font-OFL.txt
 site/fonts/inter-OFL.txt
 site/fonts/inter-variable-latin.woff2
+site/hardware.css
 site/hero.svg
 site/icon-192.png
 site/icon-512.png
