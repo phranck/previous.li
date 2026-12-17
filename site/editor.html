@@ -3,15 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Pixel editor</title>
-<!-- A workbench rather than a page. It ships with the site because it is what
-     draws the site's own pixel art, and it stays out of the index because
-     nobody searching for this project is looking for it. -->
 <meta name="robots" content="noindex">
 <style>
-  /* A tool rather than a page, so it says what it is and gets out of the way.
-     The one thing it owes the work is an honest ground: the picture being drawn
-     will sit on the site's own colour, and a swatch judged on white is judged
-     against something it will never be seen on. */
   :root {
     --page: #1b1b23;
     --ink: #f2f2f6;
@@ -67,8 +60,6 @@
   button.quiet { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
   button:active { transform: translateY(1px); }
 
-  /* The palette. The chosen swatch is named by a ring rather than by a shade,
-     because several of the colours are themselves shades. */
   .palette { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .swatch {
     width: 30px; height: 30px; padding: 0;
@@ -87,8 +78,6 @@
 
   .stage { display: flex; gap: calc(var(--step) * 3); align-items: flex-start; flex-wrap: wrap; }
 
-  /* The canvas itself. The checkerboard shows through wherever a cell is
-     empty, so transparent never looks like a colour. */
   #grid {
     display: grid;
     background-image:
@@ -102,9 +91,6 @@
   #grid div { width: 100%; height: 100%; }
   #grid.lines div { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 7%); }
 
-  /* What the lasso has caught. The tint says which cells are held and the
-     lines say where the edge of the catch runs, which a tint alone cannot: a
-     hole inside a selection looks the same as the ground around it. */
   #grid div.caught { box-shadow: inset 0 0 0 999px rgb(143 143 196 / 32%); }
   #grid.lines div.caught { box-shadow: inset 0 0 0 999px rgb(143 143 196 / 32%); }
   #grid div.edge-t { border-top: 2px solid var(--accent); }
@@ -173,15 +159,9 @@
 <textarea id="text" spellcheck="false"></textarea>
 
 <script>
-/* The picture is a grid of characters. One character per colour, a full stop
-   for nothing, which is what the build script already reads and what survives
-   being pasted into a message. */
 
 const EMPTY = ".";
 
-/** The colours on offer, and the character each one exports as. Every one of
- *  them is measured off the 1996 original rather than chosen. The cursor uses
- *  black and white; the rest belong to the button. */
 const palette = [
   { key: EMPTY, colour: null, name: "nothing" },
   { key: "#", colour: "#000000", name: "black" },
@@ -192,9 +172,6 @@ const palette = [
   { key: "H", colour: "#6d7482", name: "light edge" },
   { key: "B", colour: "#aaaaaa", name: "lit corner" },
 ];
-
-/* Both drawings are what the merge hero is built from, so the editor opens on
-   the thing it last produced rather than on an empty grid. */
 
 const SEED_CURSOR = [
   "............",
@@ -248,8 +225,6 @@ let cells = [];
 let chosen = "#";
 let drawing = 0;
 
-/* What has been drawn, so a stroke can be taken back. A snapshot carries its
-   own size, because resizing is one of the things worth undoing. */
 const past = [];
 const ahead = [];
 const REMEMBERED = 200;
@@ -258,7 +233,6 @@ function snapshot() {
   return { wide, high, cells: cells.map((row) => [...row]) };
 }
 
-/** Called before anything that changes the picture, never after. */
 function remember() {
   past.push(snapshot());
   if (past.length > REMEMBERED) past.shift();
@@ -286,13 +260,11 @@ function redo() {
   restore(ahead.pop());
 }
 
-/** Looks a character up in the palette. */
 function colourOf(key) {
   const found = palette.find((entry) => entry.key === key);
   return found ? found.colour : null;
 }
 
-/** Draws the palette, and marks which colour the next stroke uses. */
 function drawPalette() {
   const bar = document.getElementById("palette");
   bar.replaceChildren(...palette.map((entry) => {
@@ -306,7 +278,6 @@ function drawPalette() {
   }));
 }
 
-/** Lays out the grid at the current size, keeping whatever is already drawn. */
 function layout(keep = true) {
   const before = keep ? cells : [];
   const size = Number(document.getElementById("cell").value);
@@ -331,11 +302,9 @@ function layout(keep = true) {
   }
   grid.replaceChildren(...boxes);
   paint();
-  // The cells are new elements, so whatever the lasso holds is marked again.
   if (typeof caught !== "undefined") showCatch();
 }
 
-/** Puts every cell's colour on screen, and redraws the two previews. */
 function paint() {
   [...grid.children].forEach((box) => {
     const key = cells[box.dataset.y][box.dataset.x];
@@ -366,16 +335,12 @@ function preview() {
   }
 }
 
-/** One stroke. The right button always rubs out, whatever is chosen. */
 function stroke(box, button) {
   if (!box || !box.dataset.x) return;
   cells[box.dataset.y][box.dataset.x] = button === 2 ? EMPTY : chosen;
   box.style.background = colourOf(cells[box.dataset.y][box.dataset.x]) || "transparent";
   preview();
 }
-
-/* The lasso, which works the way the Finder's rubber band does: press on the
-   ground, drag, and everything the rectangle covers is caught. */
 
 let tool = "draw";
 let caught = new Set();
@@ -385,11 +350,6 @@ let lastDrawn = null;
 
 const at = (x, y) => `${x},${y}`;
 
-/** Every cell on the way from one to the other.
- *
- *  A pointer reports where it is, not every cell it crossed, so a quick drag
- *  arrives several cells on. Without this a stroke comes out dotted and a
- *  lasso ring comes out with holes the flood pours through. */
 function line([x0, y0], [x1, y1]) {
   const dx = Math.abs(x1 - x0);
   const dy = Math.abs(y1 - y0);
@@ -413,11 +373,6 @@ function cellUnder(node) {
     ? [Number(node.dataset.x), Number(node.dataset.y)] : null;
 }
 
-/** Which cell a point falls in, worked out from the grid's own geometry.
- *
- *  Hit testing cannot answer this: it returns nothing once the pointer leaves
- *  the window, so a drag that runs off the edge stops recording without
- *  saying so, and half a lasso ring is a lasso that catches nothing. */
 function cellFromPoint(clientX, clientY) {
   const box = grid.getBoundingClientRect();
   const size = Number(document.getElementById("cell").value);
@@ -426,8 +381,6 @@ function cellFromPoint(clientX, clientY) {
   return x >= 0 && y >= 0 && x < wide && y < high ? [x, y] : null;
 }
 
-/** Every cell the rubber band covers, from where it was pressed to where the
- *  pointer is now, whichever way round those two are. */
 function underBand({ from, to }) {
   const held = new Set();
   for (let y = Math.min(from[1], to[1]); y <= Math.max(from[1], to[1]); y += 1) {
@@ -438,7 +391,6 @@ function underBand({ from, to }) {
   return held;
 }
 
-/** Marks which cells are held and where the edge of the catch runs. */
 function showCatch() {
   [...grid.children].forEach((box) => {
     const x = Number(box.dataset.x);
@@ -459,7 +411,6 @@ function letGo() {
   showCatch();
 }
 
-/** Lifts the catch off the picture so it can be put down somewhere else. */
 function lift() {
   const held = [];
   for (const key of caught) {
@@ -482,7 +433,6 @@ function putDown(held, dx, dy) {
   return landed;
 }
 
-/** Moves the catch by whole cells, picture and outline together. */
 function carry(dx, dy) {
   if (!caught.size) return;
   const held = lift();
@@ -494,12 +444,11 @@ function carry(dx, dy) {
 grid.addEventListener("contextmenu", (event) => event.preventDefault());
 
 grid.addEventListener("pointerdown", (event) => {
-  try { grid.setPointerCapture(event.pointerId); } catch { /* still works */ }
+  try { grid.setPointerCapture(event.pointerId); } catch {}
   const cell = cellUnder(event.target);
 
   if (tool === "lasso") {
     if (cell && caught.has(at(cell[0], cell[1]))) {
-      // A press inside the catch carries it rather than starting a new one.
       remember();
       carrying = { from: cell, held: lift(), was: new Set(caught) };
       caught = putDown(carrying.held, 0, 0);
@@ -516,8 +465,6 @@ grid.addEventListener("pointerdown", (event) => {
     return;
   }
 
-  // One stroke is one thing to take back, so the picture is kept here and not
-  // on every cell the pointer passes over.
   remember();
   drawing = event.button === 2 ? 2 : 1;
   lastDrawn = cell;
@@ -543,8 +490,6 @@ grid.addEventListener("pointermove", (event) => {
   }
 
   if (band) {
-    // The far corner is clamped to the grid, so a drag that runs past the edge
-    // still stretches the band to it rather than stopping.
     const corner = here || [
       Math.min(Math.max(Math.floor((event.clientX - grid.getBoundingClientRect().left - 1)
         / Number(document.getElementById("cell").value)), 0), wide - 1),
@@ -570,8 +515,6 @@ grid.addEventListener("pointermove", (event) => {
 });
 
 addEventListener("pointerup", () => {
-  // A band that never left its first cell is a click on the ground, which
-  // catches nothing rather than one stray cell.
   if (band && band.from[0] === band.to[0] && band.from[1] === band.to[1]) letGo();
   band = null;
   carrying = null;
@@ -608,7 +551,6 @@ document.getElementById("clear").addEventListener("click", () => {
   paint();
 });
 
-/** Puts one of the two drawings on the grid at its own size. */
 function load(drawing) {
   remember();
   wide = Math.max(...drawing.map((row) => row.length));
@@ -647,7 +589,6 @@ addEventListener("keydown", (event) => {
 document.getElementById("add").addEventListener("click", () => {
   const colour = document.getElementById("pick").value;
   if (palette.some((entry) => entry.colour === colour)) return;
-  // A character that is not already taken and survives being pasted.
   const spare = "ABCEGIJKMNPQRSTUVWXYZ".split("")
     .find((letter) => !palette.some((entry) => entry.key === letter));
   palette.push({ key: spare, colour, name: colour });
@@ -655,7 +596,6 @@ document.getElementById("add").addEventListener("click", () => {
   drawPalette();
 });
 
-/** The export: the size, what each character means, then the picture. */
 function exported() {
   const used = new Set(cells.flat());
   const legend = palette

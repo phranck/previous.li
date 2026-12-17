@@ -12,6 +12,11 @@ Review consumers before adding entries. Unlisted stale files, including old
 packages, remain until separately reviewed. Never follow the old `promo/site`
 symlink or recursively delete directories.
 
+Keep published HTML, CSS, JavaScript and SVG free of comments, including
+inline styles, scripts and embedded SVG images. Publish license notices
+separately in `LICENSE`, `site/NOTICE.txt` and the font license files.
+Run the publication tests after regenerating assets or pages.
+
 ## Consumer inventory
 
 Checked GitHub code references and the published pages at 9c00b0f.

@@ -12,6 +12,7 @@ nextfiles/archives.json
 nextfiles/index.html
 nextfiles/systems/index.php
 robots.txt
+site/NOTICE.txt
 site/apple-touch-icon.png
 site/board.svg
 site/boards/board-cm4.svg

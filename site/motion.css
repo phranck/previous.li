@@ -1,19 +1,6 @@
-/* ---------------------------------------------------------------------------
-   previous.li: the page's motion
-
-   What moves on the page because somebody points at it, presses it or scrolls
-   it, and what that comes down to for somebody who asked for less motion. It
-   is a stylesheet of its own because the film links site.css for the page's
-   components, and a film has no pointer and no scrolling. HyperFrames renders
-   it frame by frame, cannot seek a transition, and warns about every one it
-   can read in a stylesheet the film links.
-   --------------------------------------------------------------------------- */
-
 :root {
   --duration: 180ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  /* How long the power button takes to travel in or out, and its bulb to
-     glow up or die down. */
   --power-travel-time: 90ms;
   --power-glow-time: 260ms;
 }
@@ -32,8 +19,6 @@ a {
     transform var(--duration) var(--ease);
 }
 
-/* A tab's surface, label and glyph come and go by their opacity alone, so a
-   switch is drawn by the compositor. */
 .folder__tab::before,
 .folder__tab::after,
 .folder__tab > .folder__label,
@@ -41,8 +26,6 @@ a {
   transition: opacity var(--duration) var(--ease);
 }
 
-/* The power button travels in quickly, as a switch does, and its bulb glows
-   up and dies down more slowly, as a filament does. */
 .power__cap,
 .power__shadow,
 .power__edge,
@@ -62,16 +45,11 @@ a {
     border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 
-/* The caret turns as its answer opens and closes. The row's hover changes at
-   once, like the bar's entries. */
 .answer__caret {
   transition: transform var(--duration) var(--ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Shortened rather than removed, because an instant change of state reads
-     as a glitch rather than as a response. The token carries it as well,
-     because site.js reads it for the answers it folds. */
   :root {
     --duration: 60ms;
   }
@@ -87,7 +65,6 @@ a {
     animation-duration: var(--duration) !important;
   }
 
-  /* The power button is the exception: it switches at once. */
   .player__power::after,
   .power * {
     transition-duration: 0s !important;

@@ -1,6 +1,8 @@
 """Exercise the actual release plan against a private local lftp destination."""
 
+import base64
 import filecmp
+import re
 import subprocess
 import tempfile
 import unittest
@@ -8,8 +10,58 @@ from pathlib import Path
 
 from publish import ROOT, assemble, commands, retirement
 
+# Match quoted literals before comment delimiters so URLs and string
+# contents stay intact. This check covers the site's script conventions.
+JS_TOKENS = re.compile(
+    r"""'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|(/[/\*])""", re.DOTALL
+)
+
+
+def script_has_comment(script):
+    return any(match[1] for match in JS_TOKENS.finditer(script))
+
 
 class PublishTests(unittest.TestCase):
+    def test_script_comment_markers(self):
+        self.assertFalse(
+            script_has_comment("""fetch(`https://host/${id}`); x = '//'; y = "/*" """)
+        )
+        self.assertTrue(script_has_comment("case 1:// source note"))
+        self.assertTrue(script_has_comment("run(); /* source note */"))
+
+    def test_public_sources_have_no_comments(self):
+        manifest = ROOT / ".github/publish/public.txt"
+        for name in manifest.read_text().splitlines():
+            if not name.endswith((".html", ".js", ".css", ".svg", ".xml")):
+                continue
+            with self.subTest(asset=name):
+                source = (ROOT / name).read_text()
+                self.assertEqual(source.count("<!--"), 0)
+                if name.endswith(".css"):
+                    self.assertEqual(source.count("/*"), 0)
+                for style in re.findall(
+                    r"<style\b[^>]*>(.*?)</style>", source, re.IGNORECASE | re.DOTALL
+                ):
+                    self.assertEqual(style.count("/*"), 0)
+                for data in re.findall(
+                    r"data:image/svg\+xml;base64,([\w+/=]+)", source
+                ):
+                    self.assertEqual(
+                        base64.b64decode(data, validate=True).count(b"<!--"), 0
+                    )
+                scripts = (
+                    [source]
+                    if name.endswith(".js")
+                    else re.findall(
+                        r"<script\b[^>]*>(.*?)</script>",
+                        source,
+                        re.IGNORECASE | re.DOTALL,
+                    )
+                )
+                for script in scripts:
+                    self.assertFalse(script_has_comment(script))
+        self.assertNotIn("#", (ROOT / "robots.txt").read_text())
+
     def test_reject_unsafe_removals(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
             manifest = Path(temp) / "retired.txt"
@@ -40,6 +92,8 @@ class PublishTests(unittest.TestCase):
             self.assertEqual(files, planned)
             required = {
                 ".htaccess",
+                "LICENSE",
+                "site/NOTICE.txt",
                 "index.html",
                 "hardware/index.html",
                 "site/hardware.css",

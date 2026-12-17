@@ -30,10 +30,10 @@ from PIL import Image
 
 DRAWINGS = Path(__file__).with_name("boards")
 BOARD_SHA256 = {
-    "pi4": "c48e3ecd0dcf558014bc43aac16829cb41e94154fc7be03bd2104be8150db976",
-    "cm4": "4234fefab5cc92566772b48af310815e7cbcfdaae2f259a6e68c2fcea40d2a26",
-    "pi5": "3f72b82f7ac7b82ebfcf47f8797c9e49c50765898dc91e82f8ab3ea61a548297",
-    "cm5": "e1ccb82d1b8ebc94a4f5ac587874dce5348f1fd8b151bf0fffa125c897c8a4e9",
+    "pi4": "76800fb5be0c34f6816b76cbe75edc1fbe6b6f8634af8a956dbf17220835f85f",
+    "cm4": "c59806d851a09e7aa43af13fd6ad7439165f8fbb781bf0038c2c0ba0819ffe0b",
+    "pi5": "028b4782fae1da06d14618d25940f68554fff54cd1b7db13a0ebaf3aaf70cd86",
+    "cm5": "aaa9d82cd4e577317e6200da7df70168c6942a6287bf9285847d896a2a83f3ad",
 }
 PAGE_BOARD = "pi5"
 

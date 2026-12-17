@@ -347,25 +347,17 @@ def main():
     board_width, board_height = board_size()
 
     document = f"""<?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Written by site/hero.py. Change that and run it again.
--->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="{width:g}" height="{height:g}" viewBox="0 0 {width:g} {height:g}"
      data-ink-height="{ink:g}">
 
   <defs>
-    <!-- The shadow the button throws: offset, dark, barely spread, as the
-         original has it. -->
     <filter id="thrown" x="-25%" y="-25%" width="170%" height="170%">
       <feDropShadow dx="{BUTTON_SHADOW['dx']}" dy="{BUTTON_SHADOW['dy']}"
                     stdDeviation="{BUTTON_SHADOW['blur']}"
                     flood-color="#000000" flood-opacity="{BUTTON_SHADOW['opacity']}"/>
     </filter>
 
-    <!-- The cursor's, thrown further, because the cursor is above the button
-         and its shadow falls on the button rather than beside it. At the
-         button's own distance it hugs the arrow and reads as an edge. -->
     <filter id="thrown-far" x="-40%" y="-40%" width="200%" height="200%">
       <feDropShadow dx="{CURSOR_SHADOW['dx']}" dy="{CURSOR_SHADOW['dy']}"
                     stdDeviation="{CURSOR_SHADOW['blur']}"
@@ -373,8 +365,6 @@ def main():
     </filter>
   </defs>
 
-  <!-- The board, arriving from the left, and the cube from the right, each as
-       the trail it leaves. -->
   <image x="{pi['x'] - pi_reach * pi_scale:g}" y="{pi['y']:g}"
          width="{pi_trail_w:g}" height="{pi['height']}"
          opacity="{STREAK['opacity']}" xlink:href="{inline(pi_trail)}"/>
@@ -382,9 +372,6 @@ def main():
          width="{cube_trail_w:g}" height="{cube['height']}"
          opacity="{STREAK['opacity']}" xlink:href="{inline(cube_trail)}"/>
 
-  <!-- and each logo itself, sharp, at the end of its own trail. The board is
-       the admin's drawing of it, whose pixel edges stay hard and whose NeXT
-       logo stays smooth at any size this is shown at. -->
   <svg x="{pi['x']:g}" y="{pi['y']:g}" width="{pi_logo_w:g}" height="{pi['height']}"
        viewBox="0 0 {board_width} {board_height}" shape-rendering="crispEdges">
 {board_inner()}
@@ -394,14 +381,10 @@ def main():
          preserveAspectRatio="none"
          xlink:href="{inline(cube_sharp)}"/>
 
-  <!-- The button, pressed. A pressed button is recessed, so its bezel turns:
-       the shadow falls on the top and the left, the light on the bottom and
-       the right. -->
   <g filter="url(#thrown)">
     {face}
   </g>
 
-  <!-- The cursor that pressed it. -->
   <g filter="url(#thrown-far)">
     <path fill="#ffffff" d="{shape_of(white, CURSOR_UNIT, cursor['x'], cursor['y'])}"/>
     <path fill="#000000" d="{shape_of(black, CURSOR_UNIT, cursor['x'], cursor['y'])}"/>

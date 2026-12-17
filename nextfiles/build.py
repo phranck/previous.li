@@ -559,7 +559,6 @@ def page(site, sprite, cards):
     symbols = "\n".join(icons.symbol(name) for name in names)
 
     return f"""<!DOCTYPE html>
-<!-- Written by nextfiles/build.py. Do not edit: change build.py or index.html and run it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
