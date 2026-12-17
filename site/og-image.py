@@ -132,9 +132,6 @@ def main():
         for number, line in enumerate(CLAIM["lines"]))
 
     document = f"""<?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Written by site/og-image.py. Change that and run it again.
--->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">
 
@@ -144,11 +141,6 @@ def main():
       <stop offset="1" stop-color="{GROUND[1]}"/>
     </linearGradient>
 
-    <!-- The name and the claim lift off the ground the same way: a tight
-         shadow that sets the letters off it and a wide one that gives them
-         somewhere to sit. The claim takes the softer of the two, because it
-         is the quieter line. The colour is a deeper version of the ground
-         rather than black, and the picture above them carries its own. -->
     <filter id="lift" x="-20%" y="-20%" width="140%" height="160%">
       <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#10101c" flood-opacity="0.55"/>
       <feDropShadow dx="0" dy="8" stdDeviation="11" flood-color="#10101c" flood-opacity="0.6"/>
@@ -162,9 +154,6 @@ def main():
 
   <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#ground)"/>
 
-  <!-- One machine turning into another, which is the whole of what this
-       project does. The Pi is on the left because that is what somebody starts
-       with. -->
   <image x="{(WIDTH - HERO['width']) / 2:g}" y="{top:g}"
          width="{HERO['width']}" height="{hero_height:g}" xlink:href="{HERO['file']}"/>
 

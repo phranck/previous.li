@@ -37,8 +37,6 @@
   text-align: left;
 }
 
-/* A result takes keyboard focus without selecting its row. Keep the
-   kit's focus ring and the stripe of each visible row. */
 #test-matrix tbody tr:focus-within {
   background: var(--list-face);
 }
@@ -47,7 +45,6 @@
   background: var(--list-stripe);
 }
 
-/* Let the pointer cross the gap without leaving the active cell. */
 .matrix .status:has(+ .tip:popover-open)::after {
   content: "";
   position: absolute;
@@ -121,7 +118,6 @@
 
 .board-links p { margin-top: var(--space-1); }
 
-/* Keep the original heading measure while paragraphs use the whole section as their reference. */
 .limits {
   display: grid;
   grid-template-columns: minmax(0, var(--measure-text)) 1fr;

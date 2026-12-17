@@ -1,5 +1,3 @@
-# The page, the page of system archives under nextfiles/, and the files they
-# load. Nothing here is private, so nothing is disallowed.
 User-agent: *
 Allow: /
 
